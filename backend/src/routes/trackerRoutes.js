@@ -136,40 +136,14 @@ router.get('/:id', (req, res) => {
     });
   }
 
-  // If custom ID entered, generate realistic synthetic follow-up timeline
-  const syntheticRecord = {
-    applicationId: cleanId,
-    schemeName: 'Citizen Welfare Application (Verified Government Scheme)',
-    department: 'State & Central Public Welfare Administration',
-    applicantName: 'Citizen Applicant',
-    appliedDate: 'Recently Submitted',
-    estimatedCompletionDate: 'Within 15-20 Working Days',
-    status: 'IN_REVIEW',
-    statusLabel: 'Application Acknowledged & Under Initial Review',
-    statusColor: 'warning',
-    currentStep: 2,
-    totalSteps: 5,
-    officialPortalUrl: 'https://www.india.gov.in',
-    portalName: 'india.gov.in',
-    actionRequired: 'Application ID acknowledged. Ensure your active mobile number and Aadhaar are seeded with your bank account.',
-    steps: [
-      { step: 1, title: 'Application Submitted Online', date: 'Submitted', completed: true },
-      { step: 2, title: 'Initial Desk Review & Eligibility Check', date: 'In Progress', completed: true, inProgress: true },
-      { step: 3, title: 'Document & Aadhaar Verification', date: 'Pending Desk Scrutiny', completed: false },
-      { step: 4, title: 'Departmental Sanction Order', date: 'Pending', completed: false },
-      { step: 5, title: 'Direct Benefit Transfer / Card Issuance', date: 'Final Step', completed: false }
-    ],
-    reminders: [
-      'Reference ID recorded in SchemeSathi local follow-up cache.',
-      'Check official portal guidelines or consult Jan Seva Kendra for biometric updates.'
-    ]
-  };
-
-  return res.status(200).json({
-    success: true,
+  return res.status(404).json({
+    success: false,
     found: false,
-    isGenerated: true,
-    data: syntheticRecord
+    error: {
+      code: 'APPLICATION_NOT_FOUND',
+      message: `No application record found for ID "${cleanId}". Please verify your reference number or try one of the sample IDs.`
+    },
+    sampleIds: Object.keys(SAMPLE_APPLICATIONS)
   });
 });
 
