@@ -44,10 +44,10 @@ export default function FeaturedSchemes({ onSelectScheme }) {
   ];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {/* Header bar with generous breathing room */}
-      <div className="flex items-center justify-between border-b border-govborder pb-3">
-        <h2 className="text-lg sm:text-xl font-bold text-navy flex items-center space-x-2">
+      <div className="flex items-center justify-between border-b border-govborder pb-4">
+        <h2 className="text-xl sm:text-2xl font-bold text-navy flex items-center space-x-2">
           <span>Featured Schemes</span>
         </h2>
         <span className="text-[11px] font-mono text-govmuted bg-white px-2.5 py-1 rounded-md border border-govborder shadow-xs">
@@ -56,11 +56,11 @@ export default function FeaturedSchemes({ onSelectScheme }) {
       </div>
 
       {/* Grid of Scheme Cards with Roomy Padding */}
-      <div className="grid sm:grid-cols-2 gap-5">
+      <div className="grid sm:grid-cols-2 gap-6">
         {schemes.map((scheme) => (
           <div 
             key={scheme.id}
-            className="gov-card rounded-xl p-5 sm:p-6 border border-govborder flex flex-col justify-between hover:shadow-lg transition-shadow duration-200 bg-white"
+            className="gov-card rounded-xl p-6 sm:p-7 border border-govborder flex flex-col justify-between hover:shadow-lg transition-shadow duration-200 bg-white"
           >
             <div className="space-y-4">
               {/* Card Top: Scheme Logo & Verified Badge */}
@@ -82,11 +82,11 @@ export default function FeaturedSchemes({ onSelectScheme }) {
 
               {/* Title & Description */}
               <div>
-                <h3 className="text-base sm:text-lg font-bold text-navy leading-snug line-clamp-1 mb-2">
+                <h3 className="text-lg sm:text-xl font-bold text-navy leading-snug mb-3">
                   {scheme.name}
                 </h3>
                 
-                <p className="text-xs sm:text-sm text-charcoal-light leading-relaxed line-clamp-3">
+                <p className="text-sm sm:text-[15px] text-charcoal leading-relaxed">
                   {scheme.summary}
                 </p>
               </div>

@@ -30,28 +30,28 @@ export default function NewsAnnouncements({ onSelectAnnouncement }) {
   ];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {/* Section Header */}
-      <div className="flex items-center justify-between border-b border-govborder pb-3">
-        <h2 className="text-lg sm:text-xl font-bold text-navy flex items-center space-x-2">
+      <div className="flex items-center justify-between border-b border-govborder pb-4">
+        <h2 className="text-xl sm:text-2xl font-bold text-navy flex items-center space-x-2">
           <Bell className="w-5 h-5 text-saffron" />
           <span>Latest News & Announcements</span>
         </h2>
       </div>
 
       {/* Announcements List Container with Roomy Padding */}
-      <div className="gov-card rounded-xl p-4 sm:p-5 border border-govborder bg-white divide-y divide-govborder/60 shadow-xs">
+      <div className="gov-card rounded-xl p-5 sm:p-6 border border-govborder bg-white divide-y divide-govborder/60 shadow-xs">
         {announcements.map((item) => (
           <div 
             key={item.id} 
             onClick={() => onSelectAnnouncement && onSelectAnnouncement(item)}
-            className="py-3.5 first:pt-1 last:pb-1 hover:bg-alabaster/60 transition rounded-lg px-2.5 cursor-pointer group"
+            className="py-4 first:pt-1 last:pb-1 hover:bg-alabaster/60 transition rounded-lg px-3 cursor-pointer group"
           >
             <div className="flex items-start space-x-3">
               <span className="w-2 h-2 rounded-full bg-navy mt-1.5 flex-shrink-0 group-hover:bg-saffron transition"></span>
               <div className="flex-1">
                 <div className="flex justify-between items-baseline gap-2">
-                  <h4 className="text-xs sm:text-sm font-bold text-navy group-hover:text-navy-light transition line-clamp-1">
+                  <h4 className="text-sm sm:text-base font-bold text-navy group-hover:text-navy-light transition">
                     {item.title}
                   </h4>
                   <span className="text-[11px] text-govmuted whitespace-nowrap flex items-center space-x-1">
@@ -59,7 +59,7 @@ export default function NewsAnnouncements({ onSelectAnnouncement }) {
                     <span>{item.date}</span>
                   </span>
                 </div>
-                <p className="text-xs text-charcoal-light mt-1 line-clamp-2 leading-relaxed">
+                <p className="text-sm text-charcoal mt-2 leading-relaxed">
                   {item.content}
                 </p>
               </div>

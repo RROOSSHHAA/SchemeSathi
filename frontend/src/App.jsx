@@ -9,7 +9,6 @@ import ImportantLinks from './components/home/ImportantLinks.jsx';
 import PortalFooter from './components/layout/PortalFooter.jsx';
 import SchemeDetailModal from './components/home/SchemeDetailModal.jsx';
 import QuickQuestionnaireModal from './components/home/QuickQuestionnaireModal.jsx';
-import StateSchemeDirectory from './components/home/StateSchemeDirectory.jsx';
 import SchemeDirectory from './components/home/SchemeDirectory.jsx';
 import NexconnChatModal from './components/chat/NexconnChatModal.jsx';
 import NexconnChatBot from './components/chat/NexconnChatBot.jsx';
@@ -111,17 +110,17 @@ function HomePage() {
         onOpenQuestionnaire={() => setIsQuestionnaireOpen(true)} 
       />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 flex-1 w-full space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-govmuted bg-white px-4 py-3 rounded-lg border border-govborder shadow-xs">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 flex-1 w-full space-y-10">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm text-govmuted bg-white px-5 py-4 rounded-lg border border-govborder shadow-xs">
           <div className="flex items-center space-x-2.5">
             <span className={`w-2.5 h-2.5 rounded-full ${backendHealth?.status === 'operational' ? 'bg-heritage-green animate-pulse' : 'bg-govwarning'}`}></span>
-            <span className="font-semibold text-navy">
+            <span className="font-bold text-navy">
               Digital Service Engine: {backendHealth?.status === 'operational' ? 'Operational & Connected' : 'Connecting to Backend API...'}
             </span>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-7">
             <FeaturedSchemes 
               onSelectScheme={(scheme) => setSelectedScheme(scheme)} 
@@ -137,9 +136,6 @@ function HomePage() {
             />
           </div>
 
-          <div className="lg:col-span-12">
-            <StateSchemeDirectory />
-          </div>
         </div>
       </main>
 
