@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { env, serviceStatus } from '../config/env.js';
 import { FALLBACK_CSC_CENTERS } from './demoShield.js';
+import { normalizeOfficialSearchResult } from './officialSources.js';
 
 /**
  * Searches nearest Common Service Centres (CSC / Jan Seva Kendra) using SerpApi Google Maps Engine
@@ -67,4 +68,72 @@ export async function findOfficialSchemePDF(schemeTitle) {
     console.warn('⚠️ SerpApi PDF lookup failed:', err.message);
     return null;
   }
+}
+
+export async function searchQuestionWithSerpApi(query) {
+  if (!serviceStatus.serpApi) {
+    return { configured: false, results: [] };
+  }
+
+  const response = await axios.get('https://serpapi.com/search.json', {
+    params: {
+      engine: 'google',
+      q: query,
+      gl: 'in',
+      hl: 'en',
+      num: 10,
+      api_key: env.SERPAPI_KEY
+    },
+    timeout: 6500
+  });
+
+  const rawCandidates = [];
+  const answerBox = response.data?.answer_box;
+  if (answerBox) {
+    const abLink = answerBox.link || answerBox.source?.link;
+    const abTitle = answerBox.title || answerBox.source?.name || 'Official Summary';
+    const abSnippet =
+      answerBox.snippet ||
+      answerBox.answer ||
+      (Array.isArray(answerBox.list) ? answerBox.list.join(' • ') : '');
+    if (abLink && abTitle) {
+      rawCandidates.push({
+        title: abTitle,
+        url: abLink,
+        snippet: abSnippet,
+        date: answerBox.date || null,
+        provider: 'SerpAPI'
+      });
+    }
+  }
+
+  const kg = response.data?.knowledge_graph;
+  if (kg?.website && kg?.title) {
+    rawCandidates.push({
+      title: kg.title,
+      url: kg.website,
+      snippet: kg.description || '',
+      date: null,
+      provider: 'SerpAPI'
+    });
+  }
+
+  const organic = Array.isArray(response.data?.organic_results) ? response.data.organic_results : [];
+  for (const result of organic) {
+    rawCandidates.push({
+      title: result.title,
+      url: result.link,
+      snippet: result.snippet || result.description || '',
+      date: result.date || null,
+      provider: 'SerpAPI'
+    });
+  }
+
+  return {
+    configured: true,
+    results: rawCandidates
+      .map(normalizeOfficialSearchResult)
+      .filter(Boolean)
+      .slice(0, 8)
+  };
 }

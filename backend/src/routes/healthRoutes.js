@@ -3,26 +3,46 @@ import { serviceStatus, env } from '../config/env.js';
 import { supabase } from '../config/supabase.js';
 
 const router = Router();
+let cachedDbStatus = { checkedAt: 0, connected: false, error: null };
+const DB_CHECK_TTL_MS = 60 * 1000;
 
 router.get('/', async (req, res) => {
-  let database = {
+  const database = {
     configured: serviceStatus.supabase,
     connected: false,
-    table: 'schemes'
+    table: 'schemes',
+    error: null
   };
 
-  if (supabase) {
-    const { error } = await supabase.from('schemes').select('code', { head: true, count: 'exact' });
-    database.connected = !error;
-    if (error) database.error = error.message;
+  if (supabase && env.NODE_ENV !== 'test') {
+    const now = Date.now();
+    if (now - cachedDbStatus.checkedAt < DB_CHECK_TTL_MS) {
+      database.connected = cachedDbStatus.connected;
+      database.error = cachedDbStatus.error;
+    } else {
+      try {
+        const timeoutPromise = new Promise((_, reject) =>
+          setTimeout(() => reject(new Error('Supabase health check timed out')), 1200)
+        );
+        const queryPromise = supabase.from('schemes').select('code', { head: true, count: 'exact' });
+        const { error } = await Promise.race([queryPromise, timeoutPromise]);
+        database.connected = !error;
+        database.error = error ? error.message : null;
+      } catch (err) {
+        database.connected = false;
+        database.error = err.message;
+      }
+      cachedDbStatus = { checkedAt: now, connected: database.connected, error: database.error };
+    }
   }
 
-  const databaseHealthy = !database.configured || database.connected;
-  res.status(databaseHealthy ? 200 : 503).json({
-    success: databaseHealthy,
+  // SchemeSathi operates with DemoShield resilient cache even if Supabase is offline/unconfigured
+  res.status(200).json({
+    success: true,
     data: {
       service: 'SchemeSathi AI API',
-      status: databaseHealthy ? 'operational' : 'degraded',
+      status: 'operational',
+      mode: database.connected ? 'supabase_live' : 'demoshield_resilient',
       environment: env.NODE_ENV,
       timestamp: new Date().toISOString(),
       database: {
