@@ -93,7 +93,7 @@ export default function FeaturedSchemes({ onSelectScheme }) {
             <div className="pt-5 mt-5 border-t border-govborder">
               <button
                 onClick={() => onSelectScheme(scheme)}
-                className="w-full sm:w-auto bg-[#D6A45B] hover:bg-[#E2BC7E] text-navy font-bold text-sm px-6 py-2.5 rounded-md transition"
+                className="w-full sm:w-auto bg-saffron hover:bg-saffron-light text-navy font-bold text-sm px-6 py-2.5 rounded-md transition"
               >
                 Learn More
               </button>

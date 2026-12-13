@@ -7,7 +7,7 @@ export default function HeroBanner({ onOpenQuestionnaire }) {
   return (
     <section className="bg-gradient-to-r from-navy via-navy to-[#0F233D] text-white relative overflow-hidden py-14 sm:py-18 lg:py-24 border-b-4 border-saffron">
       {/* Decorative Subtle Background Pattern */}
-      <div className="absolute inset-0 opacity-5 pointer-events-none bg-[radial-gradient(#D6A45B_1px,transparent_1px)] [background-size:20px_20px]"></div>
+      <div className="absolute inset-0 opacity-5 pointer-events-none bg-[radial-gradient(#E09547_1px,transparent_1px)] [background-size:20px_20px]"></div>
 
       {/* Softly Fluttering Indian Tricolour Odhani / Silk Ribbon Breeze (faded behind left text) */}
       <div
@@ -111,7 +111,7 @@ export default function HeroBanner({ onOpenQuestionnaire }) {
             <div className="pt-1">
               <button
                 onClick={onOpenQuestionnaire}
-                className="bg-[#D6A45B] hover:bg-[#E2BC7E] text-navy font-bold text-sm sm:text-base px-8 py-4 rounded-lg transition flex items-center space-x-2.5"
+                className="bg-saffron hover:bg-saffron-light text-navy font-bold text-sm sm:text-base px-8 py-4 rounded-lg transition flex items-center space-x-2.5"
               >
                 <span>Access Your Services Instantly</span>
                 <ArrowRight className="w-4 h-4 text-navy stroke-[2.5]" />

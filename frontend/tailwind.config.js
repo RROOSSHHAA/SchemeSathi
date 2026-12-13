@@ -13,9 +13,9 @@ export default {
           light: '#1D3D68',
         },
         saffron: {
-          DEFAULT: '#D6A45B',
-          light: '#E2BC7E',
-          dark: '#BA8840',
+          DEFAULT: '#E09547',
+          light: '#E9AE6E',
+          dark: '#C0772C',
         },
         heritage: {
           green: '#28634A',
@@ -23,9 +23,9 @@ export default {
           dark: '#1C4634',
         },
         alabaster: {
-          DEFAULT: '#F5F2EA',
-          card: '#FAF8F4',
-          dark: '#EAE5D9',
+          DEFAULT: '#F9F7F3',
+          card: '#FCFBF8',
+          dark: '#F1EEE7',
         },
         charcoal: {
           DEFAULT: '#30343B',

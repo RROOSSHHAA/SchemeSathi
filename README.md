@@ -24,9 +24,9 @@ SchemeSathi AI solves this through:
 
 Designed in accordance with modern Indian digital public service aesthetics:
 - **Primary (Ashoka Navy)**: `#142B4A`
-- **Secondary (Muted Saffron)**: `#D6A45B`
+- **Secondary (Muted Saffron)**: `#E09547`
 - **Accent (Heritage Green)**: `#28634A`
-- **Background (Warm Alabaster)**: `#F5F2EA`
+- **Background (Warm Alabaster)**: `#F9F7F3`
 - **Text (Charcoal Slate)**: `#30343B`
 - **Borders & Dividers**: `#DEDCD4`
 - **Muted Text**: `#737982`

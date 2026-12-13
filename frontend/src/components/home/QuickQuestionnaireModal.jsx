@@ -372,7 +372,7 @@ export default function QuickQuestionnaireModal({ isOpen, onClose }) {
           {step === 2 && (
             <button
               onClick={handleEvaluate}
-              className="bg-[#D6A45B] hover:bg-[#E2BC7E] text-navy px-6 py-2 rounded font-bold shadow flex items-center space-x-1.5"
+              className="bg-saffron hover:bg-saffron-light text-navy px-6 py-2 rounded font-bold shadow flex items-center space-x-1.5"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>Evaluate Eligible Schemes</span>

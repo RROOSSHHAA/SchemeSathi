@@ -4,9 +4,9 @@
 
 :root {
   --color-navy: #142B4A;
-  --color-saffron: #D6A45B;
+  --color-saffron: #E09547;
   --color-green: #28634A;
-  --color-alabaster: #F5F2EA;
+  --color-alabaster: #F9F7F3;
   --color-charcoal: #30343B;
   --color-border: #DEDCD4;
   --color-muted: #737982;
@@ -69,14 +69,14 @@ h1, h2, h3, h4 {
 }
 
 .gov-button-secondary {
-  background-color: #D6A45B;
+  background-color: #E09547;
   color: #142B4A;
   font-weight: 600;
   transition: all 0.15s ease-in-out;
 }
 
 .gov-button-secondary:hover {
-  background-color: #E2BC7E;
+  background-color: #E9AE6E;
 }
 
 /* ========================================================
