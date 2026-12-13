@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import TopHeader from '../components/layout/TopHeader.jsx';
-import SubNavBar from '../components/layout/SubNavBar.jsx';
 import PortalFooter from '../components/layout/PortalFooter.jsx';
 import NexconnChatModal from '../components/chat/NexconnChatModal.jsx';
 import { getCurrentLanguage } from '../services/languageService.js';
@@ -21,15 +20,19 @@ import {
   ArrowRight,
   Bookmark,
   BellRing,
-  RefreshCw
+  RefreshCw,
+  GraduationCap,
+  Landmark,
+  Sprout,
+  Users
 } from 'lucide-react';
 import api from '../services/api.js';
 
 const DEMO_SAMPLES = [
-  { id: 'MH-DBT-2026-4481', label: '🎓 MahaDBT Scholarship', scheme: 'MahaDBT', status: 'Under Scrutiny' },
-  { id: 'PMMY-MUM-9021', label: '🏛️ PM Mudra Loan', scheme: 'PMMY Tarun', status: 'Sanctioned' },
-  { id: 'PMK-2026-7812', label: '🌾 PM-Kisan DBT', scheme: 'PM-Kisan', status: 'e-KYC Pending' },
-  { id: 'LADKI-MH-5520', label: '👩 Majhi Ladki Bahin', scheme: 'Ladki Bahin', status: 'DBT Active' }
+  { id: 'MH-DBT-2026-4481', icon: GraduationCap, label: 'MahaDBT Scholarship', scheme: 'MahaDBT', status: 'Under Scrutiny' },
+  { id: 'PMMY-MUM-9021', icon: Landmark, label: 'PM Mudra Loan', scheme: 'PMMY Tarun', status: 'Sanctioned' },
+  { id: 'PMK-2026-7812', icon: Sprout, label: 'PM-Kisan DBT', scheme: 'PM-Kisan', status: 'e-KYC Pending' },
+  { id: 'LADKI-MH-5520', icon: Users, label: 'Majhi Ladki Bahin', scheme: 'Ladki Bahin', status: 'DBT Active' }
 ];
 
 export default function ApplicationTrackerPage() {
@@ -147,10 +150,9 @@ export default function ApplicationTrackerPage() {
         currentLanguage={currentLanguage}
         onLanguageChange={setCurrentLanguage}
       />
-      <SubNavBar onOpenApply={() => navigate('/questionnaire')} />
 
       {/* Main Container */}
-      <main className="max-w-5xl mx-auto px-6 sm:px-8 py-16 sm:py-24 flex-1 w-full space-y-16">
+      <main className="max-w-[1440px] mx-auto px-3 sm:px-4 py-10 sm:py-14 flex-1 w-full space-y-12">
         
         {/* Open-Canvas Header */}
         <div className="pb-12 border-b border-govborder space-y-6">
@@ -171,7 +173,7 @@ export default function ApplicationTrackerPage() {
           </p>
 
           {/* Application Search Input */}
-          <form onSubmit={handleSearchSubmit} className="pt-2 flex flex-col sm:flex-row gap-3 max-w-2xl">
+          <form onSubmit={handleSearchSubmit} className="pt-2 flex flex-col sm:flex-row gap-3 w-full">
             <div className="relative flex-1">
               <input
                 type="text"
@@ -206,21 +208,25 @@ export default function ApplicationTrackerPage() {
             <span className="text-xs font-medium text-govmuted shrink-0 mr-1">
               Sample Records:
             </span>
-            {DEMO_SAMPLES.map((sample) => (
-              <button
-                key={sample.id}
-                type="button"
-                onClick={() => handleSampleClick(sample.id)}
-                className={`px-3.5 py-1.5 rounded-lg border text-xs font-medium transition cursor-pointer ${
-                  currentAppId === sample.id
-                    ? 'bg-navy text-white border-navy font-semibold'
-                    : 'bg-white hover:border-navy/40 text-charcoal border-govborder'
-                }`}
-              >
-                <span>{sample.scheme}</span>
-                <span className="text-[11px] opacity-75 ml-1">({sample.status})</span>
-              </button>
-            ))}
+            {DEMO_SAMPLES.map((sample) => {
+              const SampleIcon = sample.icon;
+              return (
+                <button
+                  key={sample.id}
+                  type="button"
+                  onClick={() => handleSampleClick(sample.id)}
+                  className={`inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg border text-xs font-medium transition cursor-pointer ${
+                    currentAppId === sample.id
+                      ? 'bg-navy text-white border-navy font-semibold'
+                      : 'bg-white hover:border-navy/40 text-charcoal border-govborder'
+                  }`}
+                >
+                  <SampleIcon className="w-3.5 h-3.5 shrink-0" />
+                  <span>{sample.scheme}</span>
+                  <span className="text-[11px] opacity-75">({sample.status})</span>
+                </button>
+              );
+            })}
           </div>
 
           {/* Saved Applications Pill List */}

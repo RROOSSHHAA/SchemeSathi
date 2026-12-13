@@ -1,9 +1,34 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   MessageSquare, X, Send, Bot, Sparkles, ShieldCheck, 
-  CheckCircle2, MapPin, ExternalLink, Trash2, User, ChevronDown 
+  CheckCircle2, MapPin, ExternalLink, Trash2, User, ChevronDown, Info 
 } from 'lucide-react';
 import api from '../../services/api.js';
+
+function ChatAvatarIcon({ type }) {
+  switch (type) {
+    case 'shield':
+      return <ShieldCheck className="w-3.5 h-3.5 text-navy shrink-0" />;
+    case 'verified':
+      return <CheckCircle2 className="w-3.5 h-3.5 text-heritage-green shrink-0" />;
+    case 'pin':
+      return <MapPin className="w-3.5 h-3.5 text-saffron-dark shrink-0" />;
+    case 'info':
+      return <Info className="w-3.5 h-3.5 text-govwarning shrink-0" />;
+    case 'user':
+      return <User className="w-3.5 h-3.5 text-navy shrink-0" />;
+    default:
+      return <Bot className="w-3.5 h-3.5 text-navy shrink-0" />;
+  }
+}
+
+function mapAvatarBadgeToType(badge, sender = '') {
+  const s = `${badge || ''} ${sender}`.toLowerCase();
+  if (s.includes('priya') || s.includes('compliance')) return 'shield';
+  if (s.includes('ramesh') || s.includes('beneficiary')) return 'verified';
+  if (s.includes('anand') || s.includes('csc')) return 'pin';
+  return 'bot';
+}
 
 export default function NexconnChatBot() {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,7 +37,7 @@ export default function NexconnChatBot() {
       id: 'welcome-1',
       sender: 'Priya Sharma',
       role: 'Compliance & Verification Officer',
-      avatar: '🛡️',
+      avatar: 'shield',
       color: 'border-l-4 border-l-blue-500 bg-blue-50/50',
       text: 'Namaste! Main Priya Sharma, Government Compliance Officer. Aap kisi bhi sarkari yojana ke baare me pooch sakte hain. Main documents aur official eligibility verify karungi.',
       citations: [
@@ -24,7 +49,7 @@ export default function NexconnChatBot() {
       id: 'welcome-2',
       sender: 'Ramesh Patel',
       role: 'Verified Beneficiary (2025 Recipient)',
-      avatar: '✅',
+      avatar: 'verified',
       color: 'border-l-4 border-l-emerald-500 bg-emerald-50/50',
       text: 'Aur main Ramesh Patel, ground reality batane ke liye yahan hu. Agar bank ya portal pe koi takleef aaye, toh mujhse poochiye!',
       time: 'Just now'
@@ -55,7 +80,7 @@ export default function NexconnChatBot() {
       id: `user-${Date.now()}`,
       sender: 'Citizen (You)',
       role: 'Applicant',
-      avatar: '👤',
+      avatar: 'user',
       isUser: true,
       text: query,
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
@@ -85,7 +110,7 @@ export default function NexconnChatBot() {
             id: `council-${Date.now()}-${i}`,
             sender: m.sender,
             role: m.role,
-            avatar: m.avatarBadge || '🤖',
+            avatar: mapAvatarBadgeToType(m.avatarBadge, m.sender),
             color: m.themeColor === 'cyan' 
               ? 'border-l-4 border-l-blue-500 bg-blue-50/40' 
               : m.themeColor === 'emerald' 
@@ -106,9 +131,9 @@ export default function NexconnChatBot() {
         ...prev,
         {
           id: `fallback-${Date.now()}`,
-          sender: 'SchemeSathi Sahayak',
+          sender: 'Sahayak',
           role: 'Service status',
-          avatar: 'ℹ️',
+          avatar: 'info',
           color: 'border-l-4 border-l-amber-500 bg-amber-50/50',
           text: 'Abhi aapke sawal ka verified jawab nahi mil paaya. Kripya thodi der baad dobara try karein; main bina official source ke scheme ya eligibility ka daawa nahi karunga.',
           time: 'Just now'
@@ -144,13 +169,13 @@ export default function NexconnChatBot() {
         <button
           onClick={() => setIsOpen(true)}
           className="fixed bottom-6 right-6 z-50 flex items-center space-x-2.5 bg-navy hover:bg-navy-light text-white px-5 py-3.5 rounded-full transition-colors duration-200 border border-saffron/40 group"
-          title="Open SchemeSathi Sahayak"
+          title="Open Sahayak"
         >
           <div className="relative">
             <Bot className="w-5 h-5 text-saffron" />
             <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-heritage-green rounded-full"></span>
           </div>
-          <span className="text-sm font-semibold tracking-wide">SchemeSathi Sahayak</span>
+          <span className="text-sm font-semibold tracking-wide">Sahayak</span>
         </button>
       )}
 
@@ -166,11 +191,11 @@ export default function NexconnChatBot() {
               </div>
               <div>
                 <div className="flex items-center space-x-1.5">
-                  <h3 className="font-heading font-bold text-sm tracking-wide">SchemeSathi AI Council</h3>
+                  <h3 className="font-heading font-bold text-sm tracking-wide">Sahayak</h3>
                   <span className="bg-heritage-green/30 text-white text-[9px] font-bold px-1.5 py-0.5 rounded border border-heritage-light/40">ONLINE</span>
                 </div>
                 <p className="text-[11px] text-gray-300 flex items-center space-x-1">
-                  <span>SchemeSathi Sahayak</span>
+                  <span>Citizen Assistance Desk</span>
                   <span>•</span>
                   <span className="text-saffron">3 Personas Active</span>
                 </p>
@@ -214,9 +239,18 @@ export default function NexconnChatBot() {
           <div className="bg-alabaster-card px-3 py-1.5 border-b border-govborder flex items-center justify-between text-[11px]">
             <span className="text-govmuted font-medium">Active Council:</span>
             <div className="flex items-center space-x-1.5">
-              <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-navy/10 text-navy text-[10px] font-medium">🛡️ Priya (Govt)</span>
-              <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-heritage-green/10 text-heritage-green text-[10px] font-medium">✅ Ramesh (Beneficiary)</span>
-              <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-saffron/20 text-navy text-[10px] font-medium">📍 Anand (CSC)</span>
+              <span className="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded bg-navy/10 text-navy text-[10px] font-medium">
+                <ShieldCheck className="w-3 h-3 shrink-0" />
+                <span>Priya (Govt)</span>
+              </span>
+              <span className="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded bg-heritage-green/10 text-heritage-green text-[10px] font-medium">
+                <CheckCircle2 className="w-3 h-3 shrink-0" />
+                <span>Ramesh (Beneficiary)</span>
+              </span>
+              <span className="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded bg-saffron/20 text-navy text-[10px] font-medium">
+                <MapPin className="w-3 h-3 shrink-0" />
+                <span>Anand (CSC)</span>
+              </span>
             </div>
           </div>
 
@@ -229,7 +263,7 @@ export default function NexconnChatBot() {
               >
                 {!m.isUser && (
                   <div className="flex items-center space-x-1.5 mb-1 pl-1">
-                    <span className="text-xs">{m.avatar}</span>
+                    <ChatAvatarIcon type={m.avatar} />
                     <span className="text-[11px] font-bold text-charcoal">{m.sender}</span>
                     <span className="text-[9px] text-govmuted bg-alabaster px-1.5 rounded-full border border-govborder">{m.role}</span>
                   </div>

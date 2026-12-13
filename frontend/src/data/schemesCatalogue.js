@@ -8,12 +8,12 @@ export const SCHEMES_BY_CATEGORY = {
     categoryKey: 'education',
     categoryName: 'Education & Scholarships',
     categoryIcon: 'GraduationCap',
-    badgeText: '🎓 Education & Higher Studies',
+    badgeText: 'Education & Higher Studies',
     description: 'State and Central scholarships, fee reimbursement, and student education credit.',
     schemes: [
       {
         id: 'edu_mahadbt',
-        name: 'MahaDBT Post-Matric Scholarship (महाडीबीटी शिष्यवृत्ती)',
+        name: 'MahaDBT Post-Matric Scholarship',
         department: 'Social Justice & Special Assistance / Higher Education, Maharashtra',
         benefits: '50% to 100% Tuition & Exam Fee Reimbursement directly deposited in student college account.',
         eligibility: 'Domicile of Maharashtra, enrolled in higher secondary / degree / diploma courses. Family annual income ≤ ₹2.5 Lakhs (or ₹8 Lakhs for EBC).',
@@ -62,7 +62,7 @@ export const SCHEMES_BY_CATEGORY = {
     categoryKey: 'loan',
     categoryName: 'Loan, MSME & Business Finance',
     categoryIcon: 'Landmark',
-    badgeText: '🏛️ Business Loans & Credit',
+    badgeText: 'Business Loans & Credit',
     description: 'Collateral-free working capital, credit guarantees, and enterprise subsidies.',
     schemes: [
       {
@@ -116,7 +116,7 @@ export const SCHEMES_BY_CATEGORY = {
     categoryKey: 'hospitality',
     categoryName: 'Hospitality, Healthcare & Wellness',
     categoryIcon: 'HeartPulse',
-    badgeText: '🏥 Hospital Treatment & Healthcare',
+    badgeText: 'Hospital Treatment & Healthcare',
     description: 'Cashless hospital treatment, health assurance cards, and sanitation welfare.',
     schemes: [
       {
@@ -170,12 +170,12 @@ export const SCHEMES_BY_CATEGORY = {
     categoryKey: 'agriculture',
     categoryName: 'Agriculture, Farming & Rural Welfare',
     categoryIcon: 'Sprout',
-    badgeText: '🌾 Farmer Income & Crop Security',
+    badgeText: 'Farmer Income & Crop Security',
     description: 'Direct income support, subsidized crop insurance, and agricultural infrastructure loans.',
     schemes: [
       {
         id: 'agri_pmkisan',
-        name: 'PM Kisan Samman Nidhi (पीएम किसान सन्मान निधी)',
+        name: 'PM Kisan Samman Nidhi',
         department: 'Department of Agriculture and Farmers Welfare, Ministry of Agriculture, GoI',
         benefits: '₹6,000 annual direct income support deposited in 3 equal installments of ₹2,000 directly via DBT into bank accounts.',
         eligibility: 'Small and marginal farmer families having cultivable land in their names as per state land revenue records.',
@@ -213,12 +213,12 @@ export const SCHEMES_BY_CATEGORY = {
     categoryKey: 'women',
     categoryName: 'Women, Child & Family Empowerment',
     categoryIcon: 'Users',
-    badgeText: '👩 Women & Child Direct Welfare',
+    badgeText: 'Women & Child Direct Welfare',
     description: 'Monthly direct financial support, girl child savings, and female entrepreneurship.',
     schemes: [
       {
         id: 'women_ladki_bahin',
-        name: 'Mukhyamantri Majhi Ladki Bahin Yojana (माझी लाडकी बहीण योजना)',
+        name: 'Mukhyamantri Majhi Ladki Bahin Yojana',
         department: 'Women and Child Development Department, Maharashtra',
         benefits: '₹1,500 monthly direct cash support (₹18,000 per year) directly credited into Aadhaar-seeded personal bank accounts.',
         eligibility: 'Women residents of Maharashtra aged 21 to 65 years with annual family income up to ₹2.50 Lakhs.',

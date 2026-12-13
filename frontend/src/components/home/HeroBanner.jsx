@@ -93,7 +93,7 @@ export default function HeroBanner({ onOpenQuestionnaire }) {
         </svg>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-4 relative z-10">
         <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
           {/* Left Text & Action Column with Generous Negative Space */}

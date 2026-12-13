@@ -22,8 +22,8 @@ export default function TopHeader({ searchQuery, setSearchQuery, onSearchSubmit,
 
   return (
     <header className="bg-navy text-white border-b border-navy-light/40 sticky top-0 z-50 shadow-md">
-      {/* Main Header Container with Generous Breathing Room */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4">
+      {/* Main Header Container */}
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-4 py-3.5 sm:py-4">
         <div className="flex items-center justify-between gap-4">
           
           {/* Left Brand: State Emblem of India with Satyameva Jayate (Static non-link brand block) */}
@@ -35,8 +35,10 @@ export default function TopHeader({ searchQuery, setSearchQuery, onSearchSubmit,
                 className="w-10 h-14 sm:w-12 sm:h-16 object-contain bg-white rounded-md p-1"
               />
               <div className="flex flex-col leading-tight">
-                <span className="font-heading text-base sm:text-lg font-bold tracking-tight text-white">भारत सरकार</span>
-                <span className="text-xs sm:text-sm font-semibold tracking-wide text-gray-200 whitespace-nowrap">Government of India</span>
+                {activeLang !== 'en' && (
+                  <span className="font-heading text-base sm:text-lg font-bold tracking-tight text-white">भारत सरकार</span>
+                )}
+                <span className="font-heading text-sm sm:text-base font-bold tracking-wide text-white whitespace-nowrap">Government of India</span>
                 <span className="text-[10px] sm:text-[11px] text-saffron font-medium tracking-wider uppercase mt-0.5 whitespace-nowrap">
                   SchemeSathi AI • Citizen Services Portal
                 </span>
@@ -44,44 +46,51 @@ export default function TopHeader({ searchQuery, setSearchQuery, onSearchSubmit,
             </div>
           </div>
 
-          {/* Desktop Right Controls: Navigation, Language, and Search Input */}
-          <div className="hidden lg:flex items-center gap-4 xl:gap-5 min-w-0">
-            {/* Primary Nav Links */}
-            <nav className="flex items-center space-x-4 xl:space-x-5 text-sm font-medium text-gray-200">
-              <Link
-                to="/"
-                className={`whitespace-nowrap transition py-1 ${pathname === '/' ? 'text-white font-bold border-b-2 border-saffron hover:text-saffron' : 'hover:text-white'}`}
-              >
-                Home
-              </Link>
-              <Link
-                to="/about"
-                className={`whitespace-nowrap transition py-1 ${pathname === '/about' ? 'text-white font-bold border-b-2 border-saffron hover:text-saffron' : 'hover:text-white'}`}
-              >
-                About Us
-              </Link>
-              <Link
-                to="/schemes"
-                className={`whitespace-nowrap transition py-1 ${pathname === '/schemes' ? 'text-white font-bold border-b-2 border-saffron hover:text-saffron' : 'hover:text-white'}`}
-              >
-                Schemes
-              </Link>
-              <Link
-                to="/documents"
-                className={`whitespace-nowrap transition py-1 ${pathname === '/documents' ? 'text-white font-bold border-b-2 border-saffron hover:text-saffron' : 'hover:text-white'}`}
-              >
-                Documents
-              </Link>
-              <Link
-                to="/tracker"
-                className={`whitespace-nowrap transition py-1 ${pathname === '/tracker' ? 'text-white font-bold border-b-2 border-saffron hover:text-saffron' : 'hover:text-white'}`}
-              >
-                Track Status
-              </Link>
-            </nav>
+          {/* Center Desktop Navigation: Centered with Even Breathing Space */}
+          <nav className="hidden lg:flex flex-1 items-center justify-center gap-4 xl:gap-5 2xl:gap-7 px-3 xl:px-4 text-[13px] xl:text-sm font-medium text-gray-200 min-w-0">
+            <Link
+              to="/"
+              className={`whitespace-nowrap transition py-1 ${pathname === '/' ? 'text-white font-semibold border-b-2 border-saffron hover:text-saffron' : 'hover:text-white'}`}
+            >
+              Home
+            </Link>
+            <Link
+              to="/schemes"
+              className={`whitespace-nowrap transition py-1 ${pathname === '/schemes' ? 'text-white font-semibold border-b-2 border-saffron hover:text-saffron' : 'hover:text-white'}`}
+            >
+              Schemes
+            </Link>
+            <Link
+              to="/questionnaire"
+              className={`whitespace-nowrap transition py-1 ${pathname === '/questionnaire' || pathname === '/apply' ? 'text-white font-semibold border-b-2 border-saffron hover:text-saffron' : 'hover:text-white'}`}
+            >
+              Apply for Scheme
+            </Link>
+            <Link
+              to="/documents"
+              className={`whitespace-nowrap transition py-1 ${pathname === '/documents' ? 'text-white font-semibold border-b-2 border-saffron hover:text-saffron' : 'hover:text-white'}`}
+            >
+              Documents
+            </Link>
+            <Link
+              to="/tracker"
+              className={`whitespace-nowrap transition py-1 ${pathname === '/tracker' ? 'text-white font-semibold border-b-2 border-saffron hover:text-saffron' : 'hover:text-white'}`}
+            >
+              Track Status
+            </Link>
+            <Link
+              to="/about"
+              className={`whitespace-nowrap transition py-1 ${pathname === '/about' ? 'text-white font-semibold border-b-2 border-saffron hover:text-saffron' : 'hover:text-white'}`}
+            >
+              About Us
+            </Link>
+          </nav>
+
+          {/* Desktop Right Controls: Language and Search Input */}
+          <div className="hidden lg:flex items-center gap-2.5 xl:gap-3 shrink-0">
 
             {/* Language Selector (Google Translate Auto Switcher) */}
-            <div className="flex items-center space-x-1.5 text-xs text-gray-200 bg-white/10 px-2.5 py-1.5 rounded-md border border-white/20 shrink-0 whitespace-nowrap">
+            <div className="flex items-center space-x-1 text-xs text-gray-200 bg-white/10 px-2 py-1.5 rounded-md border border-white/20 shrink-0 whitespace-nowrap">
               <Globe className="w-3.5 h-3.5 text-saffron" />
               <button 
                 onClick={() => handleLangSelect('en')} 
@@ -106,10 +115,10 @@ export default function TopHeader({ searchQuery, setSearchQuery, onSearchSubmit,
             </div>
 
             {/* Search Bar Input */}
-            <form onSubmit={onSearchSubmit} className="relative w-44 xl:w-56 shrink-0">
+            <form onSubmit={onSearchSubmit} className="relative w-36 xl:w-40 shrink-0">
               <input
                 type="text"
-                placeholder="Search schemes, benefits..."
+                placeholder="Search schemes..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full bg-white text-charcoal text-xs pl-3.5 pr-9 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-saffron shadow-sm"
@@ -196,18 +205,18 @@ export default function TopHeader({ searchQuery, setSearchQuery, onSearchSubmit,
                 Home
               </Link>
               <Link 
-                to="/about" 
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2 rounded hover:bg-white/10 text-gray-200"
-              >
-                About Us
-              </Link>
-              <Link 
                 to="/schemes" 
                 onClick={() => setMobileMenuOpen(false)}
                 className="px-3 py-2 rounded hover:bg-white/10 text-gray-200"
               >
                 Schemes Catalogue
+              </Link>
+              <Link 
+                to="/questionnaire" 
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2 rounded hover:bg-white/10 text-gray-200"
+              >
+                Apply for Scheme
               </Link>
               <Link 
                 to="/documents" 
@@ -222,6 +231,13 @@ export default function TopHeader({ searchQuery, setSearchQuery, onSearchSubmit,
                 className="px-3 py-2 rounded hover:bg-white/10 text-gray-200"
               >
                 Track Status
+              </Link>
+              <Link 
+                to="/about" 
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2 rounded hover:bg-white/10 text-gray-200"
+              >
+                About Us
               </Link>
             </nav>
 

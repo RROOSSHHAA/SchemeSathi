@@ -8,7 +8,7 @@ const router = express.Router();
 export const SAMPLE_APPLICATIONS = {
   'MH-DBT-2026-4481': {
     applicationId: 'MH-DBT-2026-4481',
-    schemeName: 'MahaDBT Post-Matric Scholarship (महाडीबीटी शिष्यवृत्ती)',
+    schemeName: 'MahaDBT Post-Matric Scholarship',
     department: 'Higher & Technical Education Department, Government of Maharashtra',
     applicantName: 'Aarav Deshmukh',
     appliedDate: '12 Nov 2026',
@@ -64,7 +64,7 @@ export const SAMPLE_APPLICATIONS = {
 
   'PMK-2026-7812': {
     applicationId: 'PMK-2026-7812',
-    schemeName: 'PM Kisan Samman Nidhi (पीएम किसान सन्मान निधी)',
+    schemeName: 'PM Kisan Samman Nidhi',
     department: 'Department of Agriculture & Farmers Welfare, GoI',
     applicantName: 'Tukaram Shinde',
     appliedDate: '20 Oct 2026',
@@ -92,7 +92,7 @@ export const SAMPLE_APPLICATIONS = {
 
   'LADKI-MH-5520': {
     applicationId: 'LADKI-MH-5520',
-    schemeName: 'Mukhyamantri Majhi Ladki Bahin Yojana (माझी लाडकी बहीण)',
+    schemeName: 'Mukhyamantri Majhi Ladki Bahin Yojana',
     department: 'Women and Child Development Department, Maharashtra',
     applicantName: 'Priyanka Gaikwad',
     appliedDate: '01 Nov 2026',

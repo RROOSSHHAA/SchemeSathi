@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import TopHeader from '../components/layout/TopHeader.jsx';
-import SubNavBar from '../components/layout/SubNavBar.jsx';
 import PortalFooter from '../components/layout/PortalFooter.jsx';
 import NexconnChatModal from '../components/chat/NexconnChatModal.jsx';
 import { getCurrentLanguage } from '../services/languageService.js';
@@ -58,10 +57,9 @@ export default function ApplySchemePage() {
         currentLanguage={currentLanguage}
         onLanguageChange={setCurrentLanguage}
       />
-      <SubNavBar onOpenApply={() => window.scrollTo({ top: 150, behavior: 'smooth' })} />
 
       {/* Main Container */}
-      <main className="max-w-5xl mx-auto px-6 sm:px-8 py-16 sm:py-24 flex-1 w-full space-y-16">
+      <main className="max-w-[1440px] mx-auto px-3 sm:px-4 py-10 sm:py-14 flex-1 w-full space-y-12">
         
         {/* Open-Canvas Header */}
         <div className="pb-10 border-b border-govborder flex flex-col md:flex-row md:items-end justify-between gap-8">
@@ -92,10 +90,10 @@ export default function ApplySchemePage() {
         </div>
 
         {/* Section 1: Form Inputs */}
-        <div className="bg-white p-8 sm:p-10 rounded-lg border border-govborder space-y-8">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-govborder pb-4">
-            <h2 className="font-heading text-sm sm:text-base font-bold text-navy uppercase tracking-wider flex items-center space-x-2">
-              <Sparkles className="w-4 h-4 text-saffron" />
+        <div className="space-y-8">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-govborder pb-4">
+            <h2 className="font-heading text-base sm:text-lg font-bold text-navy flex items-center space-x-2">
+              <Sparkles className="w-4 h-4 text-saffron shrink-0" />
               <span>Step 1: Enter Citizen Details &amp; Choose &quot;Scheme For&quot;</span>
             </h2>
             <span className="text-xs text-heritage-green font-medium flex items-center space-x-1">
@@ -104,12 +102,13 @@ export default function ApplySchemePage() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="bg-white p-8 sm:p-10 rounded-lg border border-govborder space-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             
             {/* Name */}
             <div>
               <label className="block text-xs font-semibold text-navy mb-2">
-                Full Name (पूर्ण नाव)
+                Full Name
               </label>
               <input
                 type="text"
@@ -123,7 +122,7 @@ export default function ApplySchemePage() {
             {/* Age */}
             <div>
               <label className="block text-xs font-semibold text-navy mb-2">
-                Age (वय)
+                Age
               </label>
               <input
                 type="number"
@@ -139,20 +138,20 @@ export default function ApplySchemePage() {
             {/* Occupation */}
             <div>
               <label className="block text-xs font-semibold text-navy mb-2">
-                Occupation (व्यवसाय)
+                Occupation
               </label>
               <select
                 value={formData.occupation}
                 onChange={(e) => handleInputChange('occupation', e.target.value)}
                 className="w-full bg-white border border-govborder rounded-lg px-3.5 py-2.5 text-sm text-charcoal focus:outline-hidden focus:ring-1 focus:ring-navy focus:border-navy"
               >
-                <option value="Student">Student (विद्यार्थी)</option>
-                <option value="Small Business Owner">Small Business / Trader (लघु व्यावसायिक)</option>
-                <option value="Farmer">Farmer (शेतकरी)</option>
+                <option value="Student">Student</option>
+                <option value="Small Business Owner">Small Business / Trader</option>
+                <option value="Farmer">Farmer</option>
                 <option value="Hospitality / Worker">Hospitality &amp; Healthcare Worker</option>
                 <option value="Salaried Employee">Salaried / Private Employee</option>
                 <option value="Homemaker">Homemaker / Self-Help Group</option>
-                <option value="Daily Wage Labor">Daily Wage Labor (कामगार)</option>
+                <option value="Daily Wage Labor">Daily Wage Labor</option>
                 <option value="Unemployed">Seeking Job / Unemployed</option>
               </select>
             </div>
@@ -160,31 +159,32 @@ export default function ApplySchemePage() {
             {/* Scheme For (Dropdown) */}
             <div>
               <label className="block text-xs font-semibold text-navy mb-2">
-                Scheme For (योजनेचा प्रकार)
+                Scheme For
               </label>
               <select
                 value={formData.schemeCategory}
                 onChange={(e) => handleInputChange('schemeCategory', e.target.value)}
                 className="w-full bg-white border border-navy font-semibold text-navy rounded-lg px-3.5 py-2.5 text-sm focus:outline-hidden focus:ring-2 focus:ring-navy"
               >
-                <option value="education">🎓 Education &amp; Scholarships</option>
-                <option value="loan">🏛️ Loan, MSME &amp; Business</option>
-                <option value="hospitality">🏥 Hospitality &amp; Healthcare</option>
-                <option value="agriculture">🌾 Agriculture &amp; Farming</option>
-                <option value="women">👩 Women &amp; Child Welfare</option>
+                <option value="education">Education &amp; Scholarships</option>
+                <option value="loan">Loan, MSME &amp; Business</option>
+                <option value="hospitality">Hospitality &amp; Healthcare</option>
+                <option value="agriculture">Agriculture &amp; Farming</option>
+                <option value="women">Women &amp; Child Welfare</option>
               </select>
             </div>
 
           </div>
 
-          {/* Quick Helper Info */}
-          <div className="pt-4 border-t border-govborder flex flex-wrap items-center justify-between gap-2 text-xs text-govmuted">
-            <span>
-              Showing Verified Schemes for: <strong className="text-navy">{currentCategoryData.categoryName}</strong>
-            </span>
-            <span className="font-mono text-navy font-semibold">
-              {schemesList.length} Official Schemes Listed
-            </span>
+            {/* Quick Helper Info */}
+            <div className="pt-4 border-t border-govborder flex flex-wrap items-center justify-between gap-2 text-xs text-govmuted">
+              <span>
+                Showing Verified Schemes for: <strong className="text-navy">{currentCategoryData.categoryName}</strong>
+              </span>
+              <span className="font-mono text-navy font-semibold">
+                {schemesList.length} Official Schemes Listed
+              </span>
+            </div>
           </div>
         </div>
 

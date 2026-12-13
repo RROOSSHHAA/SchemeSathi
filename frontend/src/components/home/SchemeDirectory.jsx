@@ -1,13 +1,13 @@
 import React from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { ArrowLeft, ExternalLink, FileText, CheckCircle2, ShieldCheck, Landmark, Sparkles } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 
 export const schemeCatalog = [
   // 1. Education & Scholarships
   {
     id: 'edu_mahadbt',
     category: 'education',
-    name: 'MahaDBT Post-Matric Scholarship (महाडीबीटी शिष्यवृत्ती)',
+    name: 'MahaDBT Post-Matric Scholarship',
     department: 'Social Justice & Special Assistance / Higher Education, Maharashtra',
     description: '50% to 100% tuition and exam fee reimbursement directly deposited in student college account.',
     benefits: 'Tuition and exam fees covered directly under Direct Benefit Transfer.',
@@ -69,7 +69,7 @@ export const schemeCatalog = [
   {
     id: 'loan_mudra',
     category: 'loan',
-    name: 'Pradhan Mantri Mudra Yojana (PMMY - मुद्रा योजना)',
+    name: 'Pradhan Mantri Mudra Yojana (PMMY)',
     department: 'Department of Financial Services, Ministry of Finance, GoI',
     description: 'Collateral-free institutional loans for micro and small enterprises across India.',
     benefits: 'Shishu: Up to ₹50,000 | Kishore: ₹50,000 to ₹5 Lakhs | Tarun: Up to ₹20 Lakhs with zero collateral.',
@@ -131,7 +131,7 @@ export const schemeCatalog = [
   {
     id: 'health_pmjay',
     category: 'hospitality',
-    name: 'Ayushman Bharat — PM-JAY (आयुष्मान भारत)',
+    name: 'Ayushman Bharat (PM-JAY)',
     department: 'National Health Authority (NHA), Ministry of Health & Family Welfare',
     description: 'World\'s largest government-funded health assurance scheme providing cashless hospital protection.',
     benefits: '₹5,00,000 cashless family health protection per year across 28,000+ empaneled private and public hospitals.',
@@ -181,7 +181,7 @@ export const schemeCatalog = [
   {
     id: 'agri_pmkisan',
     category: 'agriculture',
-    name: 'PM Kisan Samman Nidhi (पीएम किसान सन्मान निधी)',
+    name: 'PM Kisan Samman Nidhi',
     department: 'Department of Agriculture & Farmers Welfare, Ministry of Agriculture, GoI',
     description: 'Direct income support of ₹6,000 per year transferred into bank accounts of cultivable landholding farmers.',
     benefits: '₹6,000 per year in 3 equal four-monthly installments of ₹2,000 directly deposited via DBT.',
@@ -219,7 +219,7 @@ export const schemeCatalog = [
   {
     id: 'women_ladki_bahin',
     category: 'women',
-    name: 'Mukhyamantri Majhi Ladki Bahin Yojana (माझी लाडकी बहीण)',
+    name: 'Mukhyamantri Majhi Ladki Bahin Yojana',
     department: 'Women and Child Development Department, Maharashtra',
     description: 'Monthly direct cash assistance of ₹1,500 transferred to Aadhaar-seeded accounts of eligible women.',
     benefits: '₹1,500 monthly (₹18,000 annually) direct benefit cash transfer.',
@@ -293,12 +293,12 @@ export const schemeCatalog = [
 ];
 
 const categoryTitles = {
-  education: 'Student & Youth Scholarship Schemes (शिक्षण व शिष्यवृत्ती)',
-  loan: 'Business, Loan & MSME Credit Schemes (व्यवसाय व कर्ज योजना)',
-  hospitality: 'Healthcare & Hospital Treatment Schemes (आरोग्य व रुग्णालय उपचार)',
-  agriculture: 'Farmer Welfare & Crop Insurance Schemes (शेतकरी कल्याण व विमा)',
-  women: 'Women & Child Direct Welfare Schemes (महिला व बाल कल्याण)',
-  senior: 'Senior Citizen Pension & Health Schemes (ज्येष्ठ नागरिक निवृत्तीवेतन)'
+  education: 'Student & Youth Scholarship Schemes',
+  loan: 'Business, Loan & MSME Credit Schemes',
+  hospitality: 'Healthcare & Hospital Treatment Schemes',
+  agriculture: 'Farmer Welfare & Crop Insurance Schemes',
+  women: 'Women & Child Direct Welfare Schemes',
+  senior: 'Senior Citizen Pension & Health Schemes'
 };
 
 export default function SchemeDirectory({ onOpenQuestionnaire }) {
@@ -324,14 +324,11 @@ export default function SchemeDirectory({ onOpenQuestionnaire }) {
   };
 
   return (
-    <main className="max-w-5xl mx-auto w-full px-6 sm:px-8 py-16 sm:py-24 space-y-14">
+    <main className="max-w-[1440px] mx-auto w-full px-3 sm:px-4 py-10 sm:py-14 space-y-12">
       
       {/* Open-Canvas Header */}
       <div className="pb-10 border-b border-govborder flex flex-col md:flex-row md:items-end justify-between gap-8">
         <div>
-          <Link to="/" className="inline-flex items-center text-xs font-semibold text-navy hover:text-saffron-dark mb-5 transition">
-            <ArrowLeft className="w-3.5 h-3.5 mr-1.5" /> Back to Home
-          </Link>
           <p className="text-xs font-bold text-navy uppercase tracking-widest">
             Official Directory • {schemeCatalog.length} Verified Schemes
           </p>
@@ -344,12 +341,6 @@ export default function SchemeDirectory({ onOpenQuestionnaire }) {
         </div>
 
         <div className="flex flex-wrap items-center gap-3 shrink-0">
-          <Link
-            to="/questionnaire"
-            className="text-navy hover:text-saffron-dark font-semibold px-4 py-2.5 text-sm transition"
-          >
-            Apply for Scheme
-          </Link>
           <button
             onClick={onOpenQuestionnaire}
             className="bg-navy hover:bg-navy-light text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition cursor-pointer"

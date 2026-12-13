@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import TopHeader from '../components/layout/TopHeader.jsx';
-import SubNavBar from '../components/layout/SubNavBar.jsx';
 import PortalFooter from '../components/layout/PortalFooter.jsx';
 import NexconnChatModal from '../components/chat/NexconnChatModal.jsx';
 import { getCurrentLanguage } from '../services/languageService.js';
@@ -22,11 +21,11 @@ import {
 
 const DOCUMENT_CATEGORIES = [
   {
-    categoryTitle: '1. Identity & Domicile Documents (ओळख व अधिवास पुरावे)',
+    categoryTitle: '1. Identity & Domicile Documents',
     categoryDesc: 'Mandatory proof of citizen residency, age, and individual identity.',
     documents: [
       {
-        name: 'Aadhaar Card (आधार कार्ड)',
+        name: 'Aadhaar Card',
         importance: 'Primary UIDAI digital identity mandatory for 99% of welfare schemes.',
         issuingAuthority: 'Unique Identification Authority of India (UIDAI)',
         howToGet: 'Official Portal: uidai.gov.in or any authorized Aadhaar Seva Kendra / Bank branch.',
@@ -34,15 +33,15 @@ const DOCUMENT_CATEGORIES = [
         crucialTip: 'Ensure your active mobile number is linked to Aadhaar for receiving OTP e-KYC.'
       },
       {
-        name: 'Maharashtra Domicile Certificate (अधिवास प्रमाणपत्र)',
+        name: 'Maharashtra Domicile Certificate',
         importance: 'Proof of continuous residence in Maharashtra (required for MahaDBT scholarships, Ladki Bahin, etc.).',
-        issuingAuthority: 'Revenue Department / Tahsildar (तहसीलदार कार्यालय)',
+        issuingAuthority: 'Revenue Department / Tahsildar Office',
         howToGet: 'Apply online on Aaple Sarkar: aaplesarkar.mahaonline.gov.in or nearest CSC Setu Kendra.',
         validity: 'Lifetime once verified.',
         crucialTip: 'Requires 10-15 years proof of residence (e.g. ration card, school leaving certificate, electricity bill).'
       },
       {
-        name: 'Ration Card (शिधापत्रिका - Yellow / Orange / White / AAY)',
+        name: 'Ration Card (Yellow / Orange / White / AAY)',
         importance: 'Determines priority poverty categorization for Ayushman Bharat, MJPJAY, food subsidies, and PDS.',
         issuingAuthority: 'Food, Civil Supplies and Consumer Protection Department, Maharashtra',
         howToGet: 'District Supply Office / Tahsil Supply Office or rcms.mahafood.gov.in',
@@ -50,7 +49,7 @@ const DOCUMENT_CATEGORIES = [
         crucialTip: 'Yellow & Orange ration card holders receive automatic ₹5 Lakh cashless hospital cover under MJPJAY.'
       },
       {
-        name: 'Voter ID (मतदार ओळखपत्र - EPIC)',
+        name: 'Voter ID (EPIC)',
         importance: 'Standard age and photo identity proof issued by Election Commission.',
         issuingAuthority: 'Election Commission of India (ECI)',
         howToGet: 'voters.eci.gov.in or National Voters’ Services Portal.',
@@ -60,11 +59,11 @@ const DOCUMENT_CATEGORIES = [
     ]
   },
   {
-    categoryTitle: '2. Income & Financial Proofs (उत्पन्न व आर्थिक कागदपत्रे)',
+    categoryTitle: '2. Income & Financial Proofs',
     categoryDesc: 'Certificates establishing economic eligibility and direct benefit bank seeding.',
     documents: [
       {
-        name: 'Annual Income Certificate (उत्पन्नाचा दाखला)',
+        name: 'Annual Income Certificate',
         importance: 'Mandatory for tuition fee waivers, EWS quota, social pensions, and interest subsidies.',
         issuingAuthority: 'Sub-Divisional Officer (SDO) / Tahsildar with Digital QR Code',
         howToGet: 'Aaple Sarkar portal (aaplesarkar.mahaonline.gov.in) or CSC Kendra.',
@@ -72,7 +71,7 @@ const DOCUMENT_CATEGORIES = [
         crucialTip: 'Must declare all household income sources (salary, agriculture, business). Avoid outdated certificates.'
       },
       {
-        name: 'Bank Passbook with Active NPCI Aadhaar Seeding (आधार संलग्न बँक खाते)',
+        name: 'Bank Passbook with Active NPCI Aadhaar Seeding',
         importance: 'Crucial for direct DBT cash transfers (PM-Kisan, Ladki Bahin, MahaDBT scholarships).',
         issuingAuthority: 'Any Nationalized / Scheduled Commercial Bank',
         howToGet: 'Visit your home bank branch and submit the "NPCI Aadhaar Seeding Consent Form".',
@@ -80,7 +79,7 @@ const DOCUMENT_CATEGORIES = [
         crucialTip: 'Having Aadhaar linked is NOT enough; ensure "NPCI Mapper Seeding" is active to prevent payment failure.'
       },
       {
-        name: 'Non-Creamy Layer (NCL) Certificate (उन्नत व प्रगत गटात मोडत नसल्याचे प्रमाणपत्र)',
+        name: 'Non-Creamy Layer (NCL) Certificate',
         importance: 'Required for OBC, VJNT, and SBC category candidates to claim fee reimbursement and reservation.',
         issuingAuthority: 'Sub-Divisional Officer (SDO) / Tahsildar',
         howToGet: 'Aaple Sarkar portal or Tahsil office.',
@@ -90,27 +89,27 @@ const DOCUMENT_CATEGORIES = [
     ]
   },
   {
-    categoryTitle: '3. Category & Social Justice Documents (जात व संवर्ग पुरावे)',
+    categoryTitle: '3. Category & Social Justice Documents',
     categoryDesc: 'Affirmative action verification for backward, tribal, and special categories.',
     documents: [
       {
-        name: 'Caste Certificate (जातीचे प्रमाणपत्र)',
+        name: 'Caste Certificate',
         importance: 'Certifies membership in SC, ST, VJNT, OBC, or SBC communities.',
         issuingAuthority: 'Competent Authority / Sub-Divisional Officer (SDO)',
         howToGet: 'Aaple Sarkar Portal or District Social Welfare Department.',
         validity: 'Lifetime.',
-        crucialTip: 'Requires genealogy (वंशावळ) and pre-1967/pre-1961 historical documentary evidence.'
+        crucialTip: 'Requires genealogy and pre-1967/pre-1961 historical documentary evidence.'
       },
       {
-        name: 'Caste Validity Certificate (जात वैधता प्रमाणपत्र)',
+        name: 'Caste Validity Certificate',
         importance: 'Mandatory in Maharashtra for claiming reserved category scholarship benefits and college admissions.',
-        issuingAuthority: 'Divisional Caste Scrutiny Committee (विभागीय जात पडताळणी समिती / CCVIS / BARTI)',
+        issuingAuthority: 'Divisional Caste Scrutiny Committee (CCVIS / BARTI)',
         howToGet: 'Online application via ccvis.mahaonline.gov.in',
         validity: 'Lifetime.',
         crucialTip: 'Apply immediately upon Class 12 completion to avoid last-minute scholarship rejection.'
       },
       {
-        name: 'EWS Certificate (आर्थिकदृष्ट्या दुर्बल घटक प्रमाणपत्र)',
+        name: 'EWS Certificate',
         importance: '10% quota and educational fee concessions for General category citizens with income ≤ ₹8 Lakhs.',
         issuingAuthority: 'Tahsildar / Competent Revenue Officer',
         howToGet: 'Aaple Sarkar or Tahsildar Office.',
@@ -120,11 +119,11 @@ const DOCUMENT_CATEGORIES = [
     ]
   },
   {
-    categoryTitle: '4. Agriculture & Land Records (कृषी व जमीन महसूल कागदपत्रे)',
+    categoryTitle: '4. Agriculture & Land Records',
     categoryDesc: 'Landholder proofs required for PM-Kisan, Namo Shetkari, and Crop Insurance.',
     documents: [
       {
-        name: '7/12 Land Record (डिजिटल सातबारा उतारा - Satbara Utara)',
+        name: '7/12 Land Record (Digital Satbara Utara)',
         importance: 'Proof of cultivable landholding in Maharashtra required for PM-Kisan, Namo Shetkari, and PMFBY.',
         issuingAuthority: 'Revenue Department, Government of Maharashtra (Mahabhumi)',
         howToGet: 'Official Digital Portal: digital712.mahabhumi.gov.in or Talathi office.',
@@ -132,7 +131,7 @@ const DOCUMENT_CATEGORIES = [
         crucialTip: 'Ensure landholder name matches character-for-character with Aadhaar card.'
       },
       {
-        name: '8-A Land Extract (८-अ खाते उतारा)',
+        name: '8-A Land Extract',
         importance: 'Summary of all landholdings of a farmer family across a specific village.',
         issuingAuthority: 'Talathi / Revenue Department (Mahabhumi)',
         howToGet: 'digital712.mahabhumi.gov.in',
@@ -140,9 +139,9 @@ const DOCUMENT_CATEGORIES = [
         crucialTip: 'Essential for consolidating farmer holdings when applying for tractor and drip irrigation subsidies.'
       },
       {
-        name: 'Crop Sowing Proof / E-Pik Pahani (ई-पीक पाहणी)',
+        name: 'Crop Sowing Proof / e-Pik Pahani',
         importance: 'Self-reporting of sown crops on digital portal required for claim settlement under PM Fasal Bima.',
-        issuingAuthority: 'Mobile App: e-Pik Pahani (ई-पीक पाहणी प्रकल्प)',
+        issuingAuthority: 'Mobile App: e-Pik Pahani Project',
         howToGet: 'Submit geotagged crop photo through official e-Pik Pahani Android app within 30 days of sowing.',
         validity: 'Per agricultural season (Kharif / Rabi).',
         crucialTip: 'Must be completed before deadline to be eligible for ₹1 crop insurance compensation.'
@@ -150,11 +149,11 @@ const DOCUMENT_CATEGORIES = [
     ]
   },
   {
-    categoryTitle: '5. Business & Self-Employment Proofs (व्यवसाय व स्वयंरोजगार)',
+    categoryTitle: '5. Business & Self-Employment Proofs',
     categoryDesc: 'Micro-enterprise and street vendor certifications for collateral-free loans.',
     documents: [
       {
-        name: 'Udyam Registration Certificate (उद्यम नोंदणी प्रमाणपत्र)',
+        name: 'Udyam Registration Certificate',
         importance: 'Government MSME certification required for PM Mudra, PMEGP, and interest subsidies.',
         issuingAuthority: 'Ministry of Micro, Small and Medium Enterprises (MSME), GoI',
         howToGet: '100% Free & Online: udyamregistration.gov.in (Beware of fake private portals charging fees!).',
@@ -162,9 +161,9 @@ const DOCUMENT_CATEGORIES = [
         crucialTip: 'Official registration is completely FREE. Never pay private agents for Udyam.'
       },
       {
-        name: 'Certificate of Vending / LOR (विक्रेता ओळखपत्र / शिफारस पत्र)',
+        name: 'Certificate of Vending / Letter of Recommendation (LOR)',
         importance: 'Required for urban street vendors to receive ₹10,000 to ₹50,000 micro-credit under PM SVANidhi.',
-        issuingAuthority: 'Municipal Corporation (Nagar Nigam) / Urban Local Body (ULB)',
+        issuingAuthority: 'Municipal Corporation / Urban Local Body (ULB)',
         howToGet: 'Town Vending Committee (TVC) or Municipal Ward Office.',
         validity: 'Periodically renewed by Municipal authority.',
         crucialTip: 'If your name is in the municipal survey list, you can download the Letter of Recommendation directly.'
@@ -198,10 +197,9 @@ export default function DocumentsPage() {
         currentLanguage={currentLanguage}
         onLanguageChange={setCurrentLanguage}
       />
-      <SubNavBar />
 
       {/* Main Container */}
-      <main className="max-w-5xl mx-auto px-6 sm:px-8 py-16 sm:py-24 flex-1 w-full space-y-16">
+      <main className="max-w-[1440px] mx-auto px-3 sm:px-4 py-10 sm:py-14 flex-1 w-full space-y-12">
         
         {/* Open-Canvas Header */}
         <div className="pb-10 border-b border-govborder flex flex-col md:flex-row md:items-end justify-between gap-8">
@@ -210,7 +208,7 @@ export default function DocumentsPage() {
               Standard Verification Manual
             </p>
             <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-navy">
-              Types of Documents Required for Government Schemes
+              Documents Required for Government Schemes
             </h1>
             <p className="text-base text-charcoal-light max-w-[60ch] leading-relaxed">
               Complete reference directory of essential identification, income, category, land, and business certificates required across Central and Maharashtra welfare schemes.
@@ -316,7 +314,7 @@ export default function DocumentsPage() {
               className="bg-alabaster p-5 rounded-xl border border-govborder hover:border-navy/40 flex items-center justify-between transition"
             >
               <div>
-                <strong className="font-heading text-navy block">आपले सरकार (Aaple Sarkar)</strong>
+                <strong className="font-heading text-navy block">Aaple Sarkar Portal</strong>
                 <span className="text-xs text-govmuted mt-1 block">Income, Domicile, Caste Certificates</span>
               </div>
               <ExternalLink className="w-4 h-4 text-navy shrink-0 ml-2" />
@@ -329,7 +327,7 @@ export default function DocumentsPage() {
               className="bg-alabaster p-5 rounded-xl border border-govborder hover:border-navy/40 flex items-center justify-between transition"
             >
               <div>
-                <strong className="font-heading text-navy block">महाभूमी (Digital 7/12)</strong>
+                <strong className="font-heading text-navy block">Mahabhumi (Digital 7/12)</strong>
                 <span className="text-xs text-govmuted mt-1 block">Digital Satbara &amp; 8A Land Records</span>
               </div>
               <ExternalLink className="w-4 h-4 text-navy shrink-0 ml-2" />
@@ -342,7 +340,7 @@ export default function DocumentsPage() {
               className="bg-alabaster p-5 rounded-xl border border-govborder hover:border-navy/40 flex items-center justify-between transition"
             >
               <div>
-                <strong className="font-heading text-navy block">उद्यम नोंदणी (Udyam MSME)</strong>
+                <strong className="font-heading text-navy block">Udyam MSME Portal</strong>
                 <span className="text-xs text-govmuted mt-1 block">100% Free MSME Certificate</span>
               </div>
               <ExternalLink className="w-4 h-4 text-navy shrink-0 ml-2" />

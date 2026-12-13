@@ -50,7 +50,7 @@ export default function ApplySchemeModal({ isOpen, onClose, onOpenChat }) {
             <div>
               <div className="flex items-center space-x-2">
                 <h2 className="font-heading text-base sm:text-lg font-bold tracking-[-0.02em] text-white">
-                  Apply for Government Scheme (योजना अर्ज पोर्टल)
+                  Apply for Government Scheme
                 </h2>
                 <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-heritage-green text-white uppercase">
                   Verified Portals
@@ -97,7 +97,7 @@ export default function ApplySchemeModal({ isOpen, onClose, onOpenChat }) {
               {/* Name */}
               <div>
                 <label className="block text-xs font-bold text-navy mb-1">
-                  Full Name (नाव)
+                  Full Name
                 </label>
                 <input
                   type="text"
@@ -111,7 +111,7 @@ export default function ApplySchemeModal({ isOpen, onClose, onOpenChat }) {
               {/* Age */}
               <div>
                 <label className="block text-xs font-bold text-navy mb-1">
-                  Age (वय)
+                  Age
                 </label>
                 <input
                   type="number"
@@ -127,20 +127,20 @@ export default function ApplySchemeModal({ isOpen, onClose, onOpenChat }) {
               {/* Occupation */}
               <div>
                 <label className="block text-xs font-bold text-navy mb-1">
-                  Occupation (व्यवसाय)
+                  Occupation
                 </label>
                 <select
                   value={formData.occupation}
                   onChange={(e) => handleInputChange('occupation', e.target.value)}
                   className="w-full bg-alabaster border border-govborder rounded-lg px-3 py-2 text-xs text-charcoal focus:outline-hidden focus:ring-1 focus:ring-navy focus:border-navy"
                 >
-                  <option value="Student">Student (विद्यार्थी)</option>
-                  <option value="Small Business Owner">Small Business / Trader (लघु व्यावसायिक)</option>
-                  <option value="Farmer">Farmer (शेतकरी)</option>
+                  <option value="Student">Student</option>
+                  <option value="Small Business Owner">Small Business / Trader</option>
+                  <option value="Farmer">Farmer</option>
                   <option value="Hospitality / Worker">Hospitality & Healthcare Worker</option>
                   <option value="Salaried Employee">Salaried / Private Employee</option>
                   <option value="Homemaker">Homemaker / Self-Help Group</option>
-                  <option value="Daily Wage Labor">Daily Wage Labor (कामगार)</option>
+                  <option value="Daily Wage Labor">Daily Wage Labor</option>
                   <option value="Unemployed">Seeking Job / Unemployed</option>
                 </select>
               </div>
@@ -148,18 +148,18 @@ export default function ApplySchemeModal({ isOpen, onClose, onOpenChat }) {
               {/* Scheme For (Category Dropdown) */}
               <div>
                 <label className="block text-xs font-bold text-navy mb-1">
-                  Scheme For (योजनेचा प्रकार) ⭐
+                  Scheme For
                 </label>
                 <select
                   value={formData.schemeCategory}
                   onChange={(e) => handleInputChange('schemeCategory', e.target.value)}
                   className="w-full bg-saffron/15 border border-saffron font-semibold text-navy rounded-lg px-3 py-2 text-xs focus:outline-hidden focus:ring-1 focus:ring-navy"
                 >
-                  <option value="education">🎓 Education & Scholarships</option>
-                  <option value="loan">🏛️ Loan, MSME & Business</option>
-                  <option value="hospitality">🏥 Hospitality & Healthcare</option>
-                  <option value="agriculture">🌾 Agriculture & Farming</option>
-                  <option value="women">👩 Women & Child Welfare</option>
+                  <option value="education">Education &amp; Scholarships</option>
+                  <option value="loan">Loan, MSME &amp; Business</option>
+                  <option value="hospitality">Hospitality &amp; Healthcare</option>
+                  <option value="agriculture">Agriculture &amp; Farming</option>
+                  <option value="women">Women &amp; Child Welfare</option>
                 </select>
               </div>
 

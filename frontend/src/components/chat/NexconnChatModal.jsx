@@ -25,7 +25,7 @@ const PERSONAS = [
     id: 'mentor_priya_compliance',
     name: 'Priya Sharma',
     role: 'Compliance & Verification Officer',
-    badge: '🛡️ Compliance Desk',
+    badge: 'Compliance Desk',
     avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80',
     greeting: 'Namaste! I am Priya Sharma from the Welfare Verification Desk. I can verify official government guidelines, eligible income thresholds, and required documentation checklists for state and central schemes.',
     quickPrompts: [
@@ -38,7 +38,7 @@ const PERSONAS = [
     id: 'mentor_ramesh_beneficiary',
     name: 'Ramesh Patel',
     role: 'Verified Beneficiary Mentor',
-    badge: '✅ Grassroots Mentor',
+    badge: 'Grassroots Mentor',
     avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
     greeting: 'Ram Ram! I received the PM Mudra Shishu loan and Kisan Samman Nidhi in 2025. Ask me anything about handling bank branch managers, avoiding agent commissions, and submitting character-matched PAN-Aadhaar papers.',
     quickPrompts: [
@@ -51,7 +51,7 @@ const PERSONAS = [
     id: 'mentor_anand_csc',
     name: 'Anand Verma',
     role: 'Jan Seva Kendra (CSC) Lead',
-    badge: '📍 CSC Desk Operator',
+    badge: 'CSC Desk Operator',
     avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80',
     greeting: 'Greetings citizen! I operate a Jan Seva Kendra in Maharashtra. If you are experiencing fingerprint biometrics failure, mobile OTP mismatch, or need income certificate attestations, I can direct you step-by-step.',
     quickPrompts: [
@@ -112,7 +112,7 @@ export default function NexconnChatModal({ isOpen, onClose, initialScheme = null
 
       recognition.onstart = () => {
         setIsListening(true);
-        setVoiceNotice('Voice Assistant is listening... बोलिए, हम सुन रहे हैं');
+        setVoiceNotice('Voice Assistant is listening... Please speak now');
       };
 
       recognition.onresult = (event) => {
@@ -359,7 +359,7 @@ export default function NexconnChatModal({ isOpen, onClose, initialScheme = null
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="font-bold text-sm sm:text-base tracking-wide">
-                  योजनासाथी Live Sahayak Desk
+                  Sahayak
                 </h2>
 
                 {/* Voice Assistant Logo & Button */}
@@ -371,7 +371,7 @@ export default function NexconnChatModal({ isOpen, onClose, initialScheme = null
                       ? 'bg-red-500 text-white border-red-600 animate-pulse ring-2 ring-red-400'
                       : 'bg-saffron text-navy border-saffron-dark hover:bg-saffron-light'
                   }`}
-                  title="Voice Assistant: बोलकर पूछें (Click to toggle voice)"
+                  title="Voice Assistant: Click to speak"
                 >
                   <Mic className={`w-3.5 h-3.5 ${isListening ? 'animate-bounce text-white' : 'text-navy'}`} />
                   <span>Voice Assistant</span>
@@ -502,7 +502,7 @@ export default function NexconnChatModal({ isOpen, onClose, initialScheme = null
                       type="button"
                       onClick={() => handleSpeakText(msg.id, msg.text)}
                       className="mt-2 text-[11px] font-semibold text-navy/70 hover:text-navy inline-flex items-center space-x-1 border border-govborder rounded-md px-2 py-0.5 bg-alabaster hover:bg-saffron/20 transition cursor-pointer"
-                      title={isSpeakingId === msg.id ? 'Stop Voice Output' : 'Voice Assistant: Listen in Audio (व्हॉईस ऐका)'}
+                      title={isSpeakingId === msg.id ? 'Stop Voice Output' : 'Voice Assistant: Listen in Audio'}
                     >
                       {isSpeakingId === msg.id ? (
                         <>
@@ -512,7 +512,7 @@ export default function NexconnChatModal({ isOpen, onClose, initialScheme = null
                       ) : (
                         <>
                           <Volume2 className="w-3 h-3 text-saffron-dark" />
-                          <span>Listen (व्हॉईस ऐका)</span>
+                          <span>Listen in Audio</span>
                         </>
                       )}
                     </button>
@@ -590,7 +590,7 @@ export default function NexconnChatModal({ isOpen, onClose, initialScheme = null
                   ? 'bg-red-500 text-white border-red-600 animate-pulse ring-2 ring-red-300' 
                   : 'bg-saffron/20 text-navy border-saffron hover:bg-saffron hover:text-navy'
               }`}
-              title="Voice Assistant: बोलकर पूछें (Click to Speak)"
+              title="Voice Assistant: Click to Speak"
               aria-label="Voice Assistant Microphone"
             >
               <Mic className={`w-4 h-4 ${isListening ? 'animate-bounce text-white' : 'text-navy'}`} />
@@ -600,7 +600,7 @@ export default function NexconnChatModal({ isOpen, onClose, initialScheme = null
               type="text"
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
-              placeholder={isListening ? 'Listening to your voice... बोलिए...' : `Message ${activePersona.name}... (Type or click Voice Assistant microphone)`}
+              placeholder={isListening ? 'Listening to your voice... Speak now...' : `Message ${activePersona.name}... (Type or click Voice Assistant microphone)`}
               className={`flex-1 border rounded-lg px-4 py-2.5 text-xs sm:text-sm text-charcoal placeholder-govmuted focus:outline-hidden transition-all ${
                 isListening 
                   ? 'bg-amber-50 border-saffron ring-1 ring-saffron' 

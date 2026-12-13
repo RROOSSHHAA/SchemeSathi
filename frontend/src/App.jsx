@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Routes, Route, useNavigate } from 'react-router-dom';
 import TopHeader from './components/layout/TopHeader.jsx';
-import SubNavBar from './components/layout/SubNavBar.jsx';
 import HeroBanner from './components/home/HeroBanner.jsx';
 import FeaturedSchemes from './components/home/FeaturedSchemes.jsx';
 import NewsAnnouncements from './components/home/NewsAnnouncements.jsx';
@@ -20,7 +19,7 @@ import DocumentsPage from './pages/DocumentsPage.jsx';
 import ApplicationTrackerPage from './pages/ApplicationTrackerPage.jsx';
 import FloatingSahayakButton from './components/chat/FloatingSahayakButton.jsx';
 import { getCurrentLanguage } from './services/languageService.js';
-import { MessageSquare } from 'lucide-react';
+import { Bell, MessageSquare } from 'lucide-react';
 
 function HomePage() {
   const navigate = useNavigate();
@@ -85,11 +84,10 @@ function HomePage() {
         currentLanguage={currentLanguage}
         onLanguageChange={setCurrentLanguage}
       />
-      <SubNavBar />
 
       {notification && (
         <div className="bg-saffron text-navy px-4 py-2.5 text-xs font-semibold text-center border-b border-navy/20 animate-fade-in flex items-center justify-center space-x-2">
-          <span>🔔</span>
+          <Bell className="w-4 h-4 text-navy shrink-0" />
           <span>{notification}</span>
         </div>
       )}
@@ -98,7 +96,7 @@ function HomePage() {
         onOpenQuestionnaire={() => setIsQuestionnaireOpen(true)} 
       />
 
-      <main className="max-w-7xl mx-auto px-6 sm:px-8 py-16 sm:py-24 flex-1 w-full space-y-14">
+      <main className="max-w-[1440px] mx-auto px-3 sm:px-4 py-12 sm:py-16 flex-1 w-full space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-7">
             <FeaturedSchemes 
@@ -177,7 +175,6 @@ function SchemePage() {
         currentLanguage={currentLanguage}
         onLanguageChange={setCurrentLanguage}
       />
-      <SubNavBar />
       <SchemeDirectory onOpenQuestionnaire={() => setIsQuestionnaireOpen(true)} />
       <PortalFooter />
       <QuickQuestionnaireModal

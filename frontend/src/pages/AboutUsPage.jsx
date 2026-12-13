@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import TopHeader from '../components/layout/TopHeader.jsx';
-import SubNavBar from '../components/layout/SubNavBar.jsx';
 import PortalFooter from '../components/layout/PortalFooter.jsx';
 import NexconnChatModal from '../components/chat/NexconnChatModal.jsx';
 import { getCurrentLanguage } from '../services/languageService.js';
@@ -92,10 +91,9 @@ export default function AboutUsPage() {
         currentLanguage={currentLanguage}
         onLanguageChange={setCurrentLanguage}
       />
-      <SubNavBar />
 
       {/* Main Container */}
-      <main className="max-w-5xl mx-auto px-6 sm:px-8 py-16 sm:py-24 flex-1 w-full space-y-16">
+      <main className="max-w-[1440px] mx-auto px-3 sm:px-4 py-10 sm:py-14 flex-1 w-full space-y-12">
         
         {/* Open-Canvas Header */}
         <div className="pb-10 border-b border-govborder space-y-5">
@@ -104,26 +102,27 @@ export default function AboutUsPage() {
           </p>
 
           <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-navy leading-tight">
-            About SchemeSathi AI (योजनासाथी AI)
+            About SchemeSathi AI
           </h1>
 
           <p className="text-base text-charcoal-light leading-relaxed max-w-[65ch]">
             <strong>SchemeSathi AI</strong> is a citizen-centric, AI-assisted public service discovery and eligibility evaluation platform. India hosts thousands of central and state welfare programs, yet millions of eligible citizens miss out due to information fragmentation, complex departmental jargon, and lack of verified procedural guidance.
           </p>
 
-          <div className="pt-2 flex flex-wrap items-center gap-4">
+          <div className="pt-2 flex flex-wrap items-center gap-8">
             <Link 
               to="/questionnaire" 
-              className="bg-navy hover:bg-navy-light text-white px-5 py-2.5 rounded-lg text-sm font-semibold inline-flex items-center space-x-2 transition"
+              className="inline-flex items-center space-x-1.5 text-sm font-semibold text-navy hover:text-saffron-dark underline-offset-4 hover:underline transition"
             >
               <span>Apply for Schemes</span>
-              <ArrowRight className="w-4 h-4 text-saffron" />
+              <ArrowRight className="w-4 h-4" />
             </Link>
             <Link 
               to="/schemes" 
-              className="text-navy hover:text-saffron-dark px-2 py-2.5 text-sm font-semibold transition"
+              className="inline-flex items-center space-x-1.5 text-sm font-semibold text-navy hover:text-saffron-dark underline-offset-4 hover:underline transition"
             >
-              Browse Schemes Directory →
+              <span>Browse Schemes Directory</span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>

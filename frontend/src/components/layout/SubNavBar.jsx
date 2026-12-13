@@ -7,8 +7,8 @@ import {
 
 export default function SubNavBar({ onOpenApply }) {
   return (
-    <div className="bg-navy-dark/95 border-b border-navy-light/30 text-white text-xs py-2 px-4 shadow-sm">
-      <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-y-2">
+    <div className="bg-navy-dark/95 border-b border-navy-light/30 text-white text-xs py-2 px-3 sm:px-4 shadow-sm">
+      <div className="max-w-[1440px] mx-auto flex flex-wrap justify-between items-center gap-y-2">
         {/* Left Primary Action Services */}
         <div className="flex items-center space-x-6 overflow-x-auto py-0.5">
           {onOpenApply ? (
