@@ -13,13 +13,13 @@ export default function HeroBanner({ onOpenQuestionnaire }) {
         <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
           {/* Left Text & Action Column with Generous Negative Space */}
-          <div className="md:col-span-1 lg:col-span-6 space-y-6 sm:space-y-7 text-left">
+          <div className="md:col-span-1 lg:col-span-6 space-y-6 sm:space-y-8 text-left">
             <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-saffron/40 text-saffron-light text-xs font-semibold backdrop-blur-xs">
               <ShieldCheck className="w-4 h-4 text-saffron" />
-              <span>National Welfare Eligibility & Citations System</span>
+              <span>National Welfare Eligibility &amp; Citations System</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.18] font-serif">
+            <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.02em] text-white leading-[1.15]">
               Welcome to the <br />
               <span className="text-white">Citizen Services Portal</span>
             </h1>
@@ -27,18 +27,18 @@ export default function HeroBanner({ onOpenQuestionnaire }) {
             <div className="pt-1">
               <button
                 onClick={onOpenQuestionnaire}
-                className="bg-[#D6A45B] hover:bg-[#E2BC7E] text-navy font-bold text-sm sm:text-base px-8 py-4 rounded-lg shadow-xl transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-center space-x-2.5"
+                className="bg-[#D6A45B] hover:bg-[#E2BC7E] text-navy font-bold text-sm sm:text-base px-8 py-4 rounded-lg transition flex items-center space-x-2.5"
               >
                 <span>Access Your Services Instantly</span>
                 <ArrowRight className="w-4 h-4 text-navy stroke-[2.5]" />
               </button>
             </div>
 
-            <div className="pt-2 space-y-2">
-              <p className="text-sm sm:text-base font-semibold text-gray-200 tracking-wide">
+            <div className="pt-2 space-y-2.5">
+              <p className="font-heading text-base sm:text-lg font-semibold text-gray-100 tracking-wide">
                 Secure, Transparent, and Efficient Governance.
               </p>
-              <p className="text-xs sm:text-sm text-gray-300 max-w-lg leading-relaxed">
+              <p className="text-sm sm:text-base text-gray-300 max-w-[60ch] leading-relaxed">
                 Empowering Indian citizens with deterministic scheme eligibility verification, official gov.in source citations, and verified step-by-step application guidance.
               </p>
             </div>

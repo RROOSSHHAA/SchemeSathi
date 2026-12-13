@@ -34,33 +34,33 @@ export default function StateSchemeDirectory() {
   }, [query]);
 
   return (
-    <section id="states" className="gov-card bg-white rounded-xl border border-govborder p-5 sm:p-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-govborder pb-4 mb-5">
+    <section id="states" className="gov-card bg-white rounded-xl border border-govborder p-6 sm:p-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-govborder pb-5 mb-6">
         <div>
-          <h2 className="text-lg sm:text-xl font-bold text-navy">State & Union Territory Schemes</h2>
-          <p className="text-xs text-govmuted mt-1">Explore welfare schemes available across India</p>
+          <h2 className="font-heading text-xl sm:text-2xl font-bold text-navy tracking-[-0.02em]">State &amp; Union Territory Schemes</h2>
+          <p className="text-sm text-govmuted mt-1 leading-relaxed">Explore welfare schemes available across India</p>
         </div>
-        <label className="relative block w-full sm:w-64">
-          <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-govmuted" />
+        <label className="relative block w-full sm:w-72">
+          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-govmuted" />
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search state or scheme"
-            className="w-full rounded-md border border-govborder pl-8 pr-3 py-2 text-xs text-charcoal focus:outline-none focus:ring-2 focus:ring-saffron"
+            className="w-full rounded-lg border border-govborder pl-9 pr-3 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-saffron"
           />
         </label>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
         {filteredStates.map(([state, scheme]) => (
-          <div key={state} className="border border-govborder rounded-lg p-3.5 bg-alabaster/50 hover:border-saffron hover:shadow-sm transition">
-            <div className="flex items-start space-x-2.5">
-              <div className="w-8 h-8 rounded-full bg-navy text-saffron flex items-center justify-center flex-shrink-0">
+          <div key={state} className="border border-govborder rounded-lg p-4 sm:p-5 bg-alabaster/60 hover:border-navy/40 transition">
+            <div className="flex items-start space-x-3">
+              <div className="w-8 h-8 rounded-full bg-navy text-saffron flex items-center justify-center flex-shrink-0 mt-0.5">
                 <MapPin className="w-4 h-4" />
               </div>
               <div className="min-w-0">
-                <h3 className="text-xs font-bold text-navy">{state}</h3>
-                <p className="text-[11px] text-govmuted mt-1 leading-relaxed">{scheme}</p>
+                <h3 className="font-heading text-sm font-bold text-navy leading-snug">{state}</h3>
+                <p className="text-xs sm:text-sm text-govmuted mt-1 leading-relaxed">{scheme}</p>
               </div>
             </div>
           </div>

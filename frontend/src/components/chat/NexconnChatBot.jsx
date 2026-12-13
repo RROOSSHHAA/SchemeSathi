@@ -143,35 +143,34 @@ export default function NexconnChatBot() {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-6 right-6 z-50 flex items-center space-x-2 bg-gradient-to-r from-navy via-navy-light to-blue-900 text-white px-5 py-3.5 rounded-full shadow-2xl hover:shadow-orange-500/20 hover:scale-105 active:scale-95 transition-all duration-200 border border-saffron/40 group"
-          title="Open Nexconn AI Council Chatbot"
+          className="fixed bottom-6 right-6 z-50 flex items-center space-x-2.5 bg-navy hover:bg-navy-light text-white px-5 py-3.5 rounded-full transition-colors duration-200 border border-saffron/40 group"
+          title="Open SchemeSathi Sahayak"
         >
           <div className="relative">
-            <Bot className="w-5 h-5 text-saffron animate-bounce" />
-            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-500 rounded-full animate-ping"></span>
+            <Bot className="w-5 h-5 text-saffron" />
+            <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-heritage-green rounded-full"></span>
           </div>
           <span className="text-sm font-semibold tracking-wide">SchemeSathi Sahayak</span>
-          <span className="text-[10px] bg-saffron text-navy px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">Nexconn</span>
         </button>
       )}
 
       {/* Floating Chat Modal */}
       {isOpen && (
-        <div className="fixed bottom-6 right-6 z-50 w-[95vw] sm:w-[440px] h-[640px] max-h-[85vh] bg-white rounded-2xl shadow-2xl border border-navy/20 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-300">
+        <div className="fixed bottom-6 right-6 z-50 w-[95vw] sm:w-[440px] h-[640px] max-h-[85vh] bg-white rounded-2xl border border-govborder flex flex-col overflow-hidden">
           
           {/* Header */}
-          <div className="bg-gradient-to-r from-navy via-navy-light to-blue-900 text-white p-4 flex items-center justify-between border-b border-saffron/30">
+          <div className="bg-navy text-white p-4 flex items-center justify-between border-b border-saffron/40">
             <div className="flex items-center space-x-2.5">
-              <div className="w-9 h-9 rounded-full bg-saffron/20 border border-saffron/50 flex items-center justify-center">
+              <div className="w-9 h-9 rounded-full bg-white/10 border border-saffron/50 flex items-center justify-center">
                 <Bot className="w-5 h-5 text-saffron" />
               </div>
               <div>
                 <div className="flex items-center space-x-1.5">
-                  <h3 className="font-bold text-sm tracking-wide">SchemeSathi AI Council</h3>
-                  <span className="bg-emerald-500/20 text-emerald-300 text-[9px] font-bold px-1.5 py-0.2 rounded border border-emerald-400/30">ONLINE</span>
+                  <h3 className="font-heading font-bold text-sm tracking-wide">SchemeSathi AI Council</h3>
+                  <span className="bg-heritage-green/30 text-white text-[9px] font-bold px-1.5 py-0.5 rounded border border-heritage-light/40">ONLINE</span>
                 </div>
                 <p className="text-[11px] text-gray-300 flex items-center space-x-1">
-                  <span>Powered by Nexconn Edge SDK</span>
+                  <span>SchemeSathi Sahayak</span>
                   <span>•</span>
                   <span className="text-saffron">3 Personas Active</span>
                 </p>
@@ -181,7 +180,7 @@ export default function NexconnChatBot() {
             <div className="flex items-center space-x-1">
               <button 
                 onClick={handlePurgeVault} 
-                className="p-1.5 text-gray-300 hover:text-red-400 hover:bg-white/10 rounded-lg transition-colors"
+                className="p-1.5 text-gray-300 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
                 title="Wipe Session Memory (Zero Retention)"
               >
                 <Trash2 className="w-4 h-4" />
@@ -197,32 +196,32 @@ export default function NexconnChatBot() {
 
           {/* Privacy Banner */}
           {vaultPurged ? (
-            <div className="bg-emerald-600 text-white text-[11px] px-3 py-1.5 text-center font-medium animate-fade-in flex items-center justify-center space-x-1.5">
+            <div className="bg-heritage-green text-white text-[11px] px-3 py-1.5 text-center font-medium flex items-center justify-center space-x-1.5">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Zero-Knowledge Purge: All temporary memory wiped!</span>
             </div>
           ) : (
-            <div className="bg-amber-50 border-b border-amber-200/60 px-3 py-1 text-[11px] text-amber-900 flex items-center justify-between">
+            <div className="bg-alabaster border-b border-govborder px-3 py-1.5 text-[11px] text-charcoal flex items-center justify-between">
               <div className="flex items-center space-x-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                <ShieldCheck className="w-3.5 h-3.5 text-heritage-green" />
                 <span>Zero Retention: No personal details stored permanently</span>
               </div>
-              <span className="text-[10px] text-gray-500">TTL: 10m</span>
+              <span className="text-[10px] text-govmuted">TTL: 10m</span>
             </div>
           )}
 
           {/* Personas Bar */}
-          <div className="bg-gray-50 px-3 py-1.5 border-b border-gray-200 flex items-center justify-between text-[11px]">
-            <span className="text-gray-500 font-medium">Active Council:</span>
+          <div className="bg-alabaster-card px-3 py-1.5 border-b border-govborder flex items-center justify-between text-[11px]">
+            <span className="text-govmuted font-medium">Active Council:</span>
             <div className="flex items-center space-x-1.5">
-              <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-medium">🛡️ Priya (Govt)</span>
-              <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-medium">✅ Ramesh (Beneficiary)</span>
-              <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-medium">📍 Anand (CSC)</span>
+              <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-navy/10 text-navy text-[10px] font-medium">🛡️ Priya (Govt)</span>
+              <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-heritage-green/10 text-heritage-green text-[10px] font-medium">✅ Ramesh (Beneficiary)</span>
+              <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-saffron/20 text-navy text-[10px] font-medium">📍 Anand (CSC)</span>
             </div>
           </div>
 
           {/* Messages Area */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-slate-50/50">
+          <div className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-alabaster/40">
             {messages.map((m) => (
               <div 
                 key={m.id} 
@@ -231,29 +230,29 @@ export default function NexconnChatBot() {
                 {!m.isUser && (
                   <div className="flex items-center space-x-1.5 mb-1 pl-1">
                     <span className="text-xs">{m.avatar}</span>
-                    <span className="text-[11px] font-bold text-gray-800">{m.sender}</span>
-                    <span className="text-[9px] text-gray-500 bg-gray-200/80 px-1.5 rounded-full">{m.role}</span>
+                    <span className="text-[11px] font-bold text-charcoal">{m.sender}</span>
+                    <span className="text-[9px] text-govmuted bg-alabaster px-1.5 rounded-full border border-govborder">{m.role}</span>
                   </div>
                 )}
 
-                <div className={`max-w-[88%] rounded-xl p-3 text-xs leading-relaxed shadow-sm ${
+                <div className={`max-w-[88%] rounded-xl p-3 text-xs leading-relaxed ${
                   m.isUser 
                     ? 'bg-navy text-white rounded-br-none' 
-                    : `${m.color || 'bg-white border border-gray-200'} text-gray-800 rounded-tl-none`
+                    : 'bg-white border border-govborder text-charcoal rounded-tl-none'
                 }`}>
                   <p className="whitespace-pre-line">{m.text}</p>
 
                   {/* Grounded Citations if present */}
                   {m.citations && m.citations.length > 0 && (
-                    <div className="mt-2.5 pt-2 border-t border-gray-200/60 flex flex-wrap gap-1.5">
-                      <span className="text-[10px] font-semibold text-gray-500 w-full">Verified Source Citations:</span>
+                    <div className="mt-2.5 pt-2 border-t border-govborder flex flex-wrap gap-1.5">
+                      <span className="text-[10px] font-semibold text-govmuted w-full">Verified Source Citations:</span>
                       {m.citations.map((c, idx) => (
                         <a
                           key={idx}
                           href={c.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center space-x-1 bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 rounded px-1.5 py-0.5 text-[10px] font-medium transition-colors"
+                          className="inline-flex items-center space-x-1 bg-alabaster hover:bg-alabaster-dark text-navy border border-govborder rounded px-1.5 py-0.5 text-[10px] font-medium transition-colors"
                         >
                           <span className="font-bold">{c.citation_id || `[[${idx+1}]]`}</span>
                           <span className="truncate max-w-[140px]">{c.source}</span>
@@ -263,7 +262,7 @@ export default function NexconnChatBot() {
                     </div>
                   )}
 
-                  <div className={`mt-1 text-[9px] text-right ${m.isUser ? 'text-gray-300' : 'text-gray-400'}`}>
+                  <div className={`mt-1 text-[9px] text-right ${m.isUser ? 'text-gray-300' : 'text-govmuted'}`}>
                     {m.time}
                   </div>
                 </div>
@@ -271,7 +270,7 @@ export default function NexconnChatBot() {
             ))}
 
             {isTyping && (
-              <div className="flex items-center space-x-2 text-gray-500 text-xs pl-2 bg-white/80 p-2 rounded-lg border border-gray-200 w-fit">
+              <div className="flex items-center space-x-2 text-govmuted text-xs pl-2 bg-white p-2 rounded-lg border border-govborder w-fit">
                 <Bot className="w-3.5 h-3.5 text-saffron animate-spin" />
                 <span className="text-[11px]">Council members are conferring...</span>
               </div>
@@ -280,12 +279,12 @@ export default function NexconnChatBot() {
           </div>
 
           {/* Quick Questions Chips */}
-          <div className="px-3 py-2 bg-white border-t border-gray-100 flex items-center space-x-1.5 overflow-x-auto no-scrollbar">
+          <div className="px-3 py-2 bg-white border-t border-govborder flex items-center space-x-1.5 overflow-x-auto no-scrollbar">
             {quickPrompts.map((q, idx) => (
               <button
                 key={idx}
                 onClick={() => handleSendMessage(q)}
-                className="whitespace-nowrap bg-gray-100 hover:bg-saffron/20 hover:text-navy text-gray-700 text-[10px] px-2.5 py-1 rounded-full border border-gray-200 transition-colors"
+                className="whitespace-nowrap bg-alabaster hover:bg-alabaster-dark hover:text-navy text-charcoal text-[10px] px-2.5 py-1 rounded-full border border-govborder transition-colors"
               >
                 {q}
               </button>
@@ -295,14 +294,14 @@ export default function NexconnChatBot() {
           {/* Input Box */}
           <form 
             onSubmit={(e) => { e.preventDefault(); handleSendMessage(); }}
-            className="p-3 bg-white border-t border-gray-200 flex items-center space-x-2"
+            className="p-3 bg-white border-t border-govborder flex items-center space-x-2"
           >
             <input
               type="text"
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               placeholder="Ask about any scheme, eKYC, or loan rule..."
-              className="flex-1 bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-navy focus:bg-white"
+              className="flex-1 bg-alabaster border border-govborder rounded-xl px-3.5 py-2 text-xs text-charcoal focus:outline-none focus:ring-2 focus:ring-navy focus:bg-white"
             />
             <button
               type="submit"

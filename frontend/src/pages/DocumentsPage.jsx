@@ -4,7 +4,6 @@ import TopHeader from '../components/layout/TopHeader.jsx';
 import SubNavBar from '../components/layout/SubNavBar.jsx';
 import PortalFooter from '../components/layout/PortalFooter.jsx';
 import NexconnChatModal from '../components/chat/NexconnChatModal.jsx';
-import FloatingSahayakButton from '../components/chat/FloatingSahayakButton.jsx';
 import { getCurrentLanguage } from '../services/languageService.js';
 import { 
   FileText, 
@@ -202,36 +201,35 @@ export default function DocumentsPage() {
       <SubNavBar />
 
       {/* Main Container */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 flex-1 w-full space-y-10">
+      <main className="max-w-5xl mx-auto px-6 sm:px-8 py-16 sm:py-24 flex-1 w-full space-y-16">
         
-        {/* Banner */}
-        <div className="bg-white p-6 sm:p-10 rounded-2xl border border-govborder shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-5">
-          <div className="space-y-2">
-            <div className="inline-flex items-center space-x-2 text-xs font-bold text-navy uppercase tracking-wider">
-              <FileCheck2 className="w-4 h-4 text-heritage-green" />
-              <span>Standard Verification Manual</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold font-serif text-navy">
+        {/* Open-Canvas Header */}
+        <div className="pb-10 border-b border-govborder flex flex-col md:flex-row md:items-end justify-between gap-8">
+          <div className="space-y-3">
+            <p className="text-xs font-bold text-navy uppercase tracking-widest">
+              Standard Verification Manual
+            </p>
+            <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-navy">
               Types of Documents Required for Government Schemes
             </h1>
-            <p className="text-xs sm:text-sm text-charcoal-light max-w-3xl leading-relaxed">
+            <p className="text-base text-charcoal-light max-w-[60ch] leading-relaxed">
               Complete reference directory of essential identification, income, category, land, and business certificates required across Central and Maharashtra welfare schemes.
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-2.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
             <a 
               href="https://www.digilocker.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2.5 bg-alabaster hover:bg-white border border-govborder text-navy rounded-lg text-xs font-semibold flex items-center justify-center space-x-1.5 transition"
+              className="px-4 py-2.5 bg-white hover:bg-alabaster-dark border border-govborder text-navy rounded-lg text-sm font-semibold inline-flex items-center space-x-1.5 transition"
             >
               <span>DigiLocker Portal</span>
               <ExternalLink className="w-3.5 h-3.5 text-navy" />
             </a>
             <button
               onClick={() => setIsNexconnChatOpen(true)}
-              className="px-4 py-2.5 bg-navy hover:bg-navy-light text-white rounded-lg text-xs font-semibold flex items-center justify-center space-x-1.5 shadow-xs transition cursor-pointer"
+              className="px-5 py-2.5 bg-navy hover:bg-navy-light text-white rounded-lg text-sm font-semibold inline-flex items-center space-x-1.5 transition cursor-pointer"
             >
               <MessageSquare className="w-3.5 h-3.5 text-saffron" />
               <span>Ask Document Sahayak</span>
@@ -240,60 +238,60 @@ export default function DocumentsPage() {
         </div>
 
         {/* Categories of Documents */}
-        <div className="space-y-10">
+        <div className="space-y-16">
           {DOCUMENT_CATEGORIES.map((cat, idx) => (
-            <section key={idx} className="space-y-4">
-              <div className="border-b border-govborder pb-2.5">
-                <h2 className="text-base sm:text-lg font-bold font-serif text-navy">
+            <section key={idx} className="space-y-6">
+              <div className="border-b border-govborder pb-4">
+                <h2 className="font-heading text-xl sm:text-2xl font-bold tracking-[-0.02em] text-navy">
                   {cat.categoryTitle}
                 </h2>
-                <p className="text-xs text-govmuted mt-0.5">
+                <p className="text-sm text-govmuted mt-1.5">
                   {cat.categoryDesc}
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {cat.documents.map((doc, dIdx) => (
                   <div 
                     key={dIdx}
-                    className="bg-white rounded-xl border border-govborder p-5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between space-y-3.5 hover:border-saffron"
+                    className="bg-white rounded-lg border border-govborder p-8 transition-colors flex flex-col justify-between space-y-5 hover:border-navy/40"
                   >
-                    <div className="space-y-2">
+                    <div className="space-y-2.5">
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="font-bold text-navy text-sm font-serif leading-snug">
+                        <h3 className="font-heading font-bold text-navy text-base sm:text-lg leading-snug">
                           {doc.name}
                         </h3>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-heritage-green/10 text-heritage-green shrink-0">
+                        <span className="text-[11px] font-medium text-heritage-green shrink-0">
                           Verified Format
                         </span>
                       </div>
 
-                      <p className="text-xs text-charcoal-light leading-relaxed">
+                      <p className="text-sm text-charcoal-light leading-relaxed">
                         {doc.importance}
                       </p>
                     </div>
 
                     {/* Metadata Specs */}
-                    <div className="space-y-2 bg-alabaster p-3 rounded-lg border border-govborder text-xs">
+                    <div className="space-y-2.5 bg-alabaster p-4 rounded-lg border border-govborder text-sm">
                       <div>
-                        <span className="font-bold text-navy text-[11px] uppercase tracking-wider block">
-                          Issuing Authority:
+                        <span className="font-semibold text-navy text-xs block">
+                          Issuing Authority
                         </span>
-                        <span className="text-charcoal-light text-xs">{doc.issuingAuthority}</span>
+                        <span className="text-charcoal-light text-sm">{doc.issuingAuthority}</span>
                       </div>
 
                       <div>
-                        <span className="font-bold text-navy text-[11px] uppercase tracking-wider block">
-                          How to Obtain:
+                        <span className="font-semibold text-navy text-xs block">
+                          How to Obtain
                         </span>
-                        <span className="text-charcoal-light text-xs font-mono text-[11px]">{doc.howToGet}</span>
+                        <span className="text-charcoal-light font-mono text-xs break-words">{doc.howToGet}</span>
                       </div>
                     </div>
 
                     {/* Crucial Tip */}
-                    <div className="bg-amber-50 border border-saffron/30 p-2.5 rounded text-[11px] text-charcoal flex items-start space-x-1.5">
-                      <AlertCircle className="w-3.5 h-3.5 text-saffron-dark shrink-0 mt-0.5" />
-                      <span><strong>Key Tip:</strong> {doc.crucialTip}</span>
+                    <div className="pt-4 border-t border-govborder text-xs text-charcoal-light flex items-start space-x-2">
+                      <AlertCircle className="w-4 h-4 text-saffron-dark shrink-0 mt-0.5" />
+                      <span className="leading-relaxed"><strong className="text-navy">Key Tip:</strong> {doc.crucialTip}</span>
                     </div>
 
                   </div>
@@ -304,50 +302,50 @@ export default function DocumentsPage() {
         </div>
 
         {/* Official Portals for Document Services */}
-        <div className="bg-white p-6 rounded-2xl border border-govborder shadow-xs space-y-3">
-          <h2 className="text-sm sm:text-base font-bold font-serif text-navy flex items-center space-x-2">
-            <Building2 className="w-4 h-4 text-heritage-green" />
-            <span>Authorized Portals to Apply for Certificates in Maharashtra & India</span>
+        <div className="bg-white p-8 sm:p-10 rounded-lg border border-govborder space-y-6">
+          <h2 className="font-heading text-xl font-bold tracking-[-0.02em] text-navy flex items-center space-x-2">
+            <Building2 className="w-5 h-5 text-heritage-green" />
+            <span>Authorized Portals to Apply for Certificates in Maharashtra &amp; India</span>
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-1">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm pt-1">
             <a 
               href="https://aaplesarkar.mahaonline.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-alabaster p-3 rounded-lg border border-govborder hover:border-saffron flex items-center justify-between transition"
+              className="bg-alabaster p-5 rounded-xl border border-govborder hover:border-navy/40 flex items-center justify-between transition"
             >
               <div>
-                <strong className="text-navy block">आपले सरकार (Aaple Sarkar)</strong>
-                <span className="text-[11px] text-govmuted">Income, Domicile, Caste Certificates</span>
+                <strong className="font-heading text-navy block">आपले सरकार (Aaple Sarkar)</strong>
+                <span className="text-xs text-govmuted mt-1 block">Income, Domicile, Caste Certificates</span>
               </div>
-              <ExternalLink className="w-3.5 h-3.5 text-navy shrink-0 ml-2" />
+              <ExternalLink className="w-4 h-4 text-navy shrink-0 ml-2" />
             </a>
 
             <a 
               href="https://digital712.mahabhumi.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-alabaster p-3 rounded-lg border border-govborder hover:border-saffron flex items-center justify-between transition"
+              className="bg-alabaster p-5 rounded-xl border border-govborder hover:border-navy/40 flex items-center justify-between transition"
             >
               <div>
-                <strong className="text-navy block">महाभूमी (Digital 7/12)</strong>
-                <span className="text-[11px] text-govmuted">Digital Satbara & 8A Land Records</span>
+                <strong className="font-heading text-navy block">महाभूमी (Digital 7/12)</strong>
+                <span className="text-xs text-govmuted mt-1 block">Digital Satbara &amp; 8A Land Records</span>
               </div>
-              <ExternalLink className="w-3.5 h-3.5 text-navy shrink-0 ml-2" />
+              <ExternalLink className="w-4 h-4 text-navy shrink-0 ml-2" />
             </a>
 
             <a 
               href="https://udyamregistration.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-alabaster p-3 rounded-lg border border-govborder hover:border-saffron flex items-center justify-between transition"
+              className="bg-alabaster p-5 rounded-xl border border-govborder hover:border-navy/40 flex items-center justify-between transition"
             >
               <div>
-                <strong className="text-navy block">उद्यम नोंदणी (Udyam MSME)</strong>
-                <span className="text-[11px] text-govmuted">100% Free MSME Certificate</span>
+                <strong className="font-heading text-navy block">उद्यम नोंदणी (Udyam MSME)</strong>
+                <span className="text-xs text-govmuted mt-1 block">100% Free MSME Certificate</span>
               </div>
-              <ExternalLink className="w-3.5 h-3.5 text-navy shrink-0 ml-2" />
+              <ExternalLink className="w-4 h-4 text-navy shrink-0 ml-2" />
             </a>
           </div>
         </div>
@@ -356,18 +354,6 @@ export default function DocumentsPage() {
 
       {/* Footer */}
       <PortalFooter />
-
-      {/* Floating Sahayak & Voice Assistant */}
-      <FloatingSahayakButton
-        onOpenChat={() => {
-          setStartWithVoice(false);
-          setIsNexconnChatOpen(true);
-        }}
-        onOpenVoice={() => {
-          setStartWithVoice(true);
-          setIsNexconnChatOpen(true);
-        }}
-      />
 
       <NexconnChatModal
         isOpen={isNexconnChatOpen}

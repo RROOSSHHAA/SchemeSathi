@@ -44,28 +44,25 @@ export default function FeaturedSchemes({ onSelectScheme }) {
   ];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {/* Header bar with generous breathing room */}
-      <div className="flex items-center justify-between border-b border-govborder pb-3">
-        <h2 className="text-lg sm:text-xl font-bold text-navy flex items-center space-x-2">
+      <div className="flex items-center justify-between border-b border-govborder pb-4">
+        <h2 className="font-heading text-xl sm:text-2xl font-bold text-navy tracking-[-0.02em] flex items-center space-x-2">
           <span>Featured Schemes</span>
         </h2>
-        <span className="text-[11px] font-mono text-govmuted bg-white px-2.5 py-1 rounded-md border border-govborder shadow-xs">
-          #FBF9FA • Verified
-        </span>
       </div>
 
       {/* Grid of Scheme Cards with Roomy Padding */}
-      <div className="grid sm:grid-cols-2 gap-5">
+      <div className="grid sm:grid-cols-2 gap-6">
         {schemes.map((scheme) => (
           <div 
             key={scheme.id}
-            className="gov-card rounded-xl p-5 sm:p-6 border border-govborder flex flex-col justify-between hover:shadow-lg transition-shadow duration-200 bg-white"
+            className="gov-card rounded-xl p-6 sm:p-8 border border-govborder flex flex-col justify-between hover:border-navy/40 transition-colors duration-200 bg-white"
           >
-            <div className="space-y-4">
+            <div className="space-y-5">
               {/* Card Top: Scheme Logo & Verified Badge */}
               <div className="flex items-center justify-between">
-                <div className="w-14 h-14 rounded-full bg-white border border-govborder flex items-center justify-center p-1 shadow-inner">
+                <div className="w-14 h-14 rounded-full bg-white border border-govborder flex items-center justify-center p-1">
                   <img
                     src={scheme.logo}
                     alt={`${scheme.name} logo`}
@@ -82,21 +79,21 @@ export default function FeaturedSchemes({ onSelectScheme }) {
 
               {/* Title & Description */}
               <div>
-                <h3 className="text-base sm:text-lg font-bold text-navy leading-snug line-clamp-1 mb-2">
+                <h3 className="font-heading text-lg font-bold text-navy leading-snug line-clamp-1 mb-2.5">
                   {scheme.name}
                 </h3>
                 
-                <p className="text-xs sm:text-sm text-charcoal-light leading-relaxed line-clamp-3">
+                <p className="text-sm text-charcoal-light leading-relaxed line-clamp-3">
                   {scheme.summary}
                 </p>
               </div>
             </div>
 
             {/* Bottom Action Button with comfortable tap target */}
-            <div className="pt-4 mt-4 border-t border-govborder">
+            <div className="pt-5 mt-5 border-t border-govborder">
               <button
                 onClick={() => onSelectScheme(scheme)}
-                className="w-full sm:w-auto bg-[#D6A45B] hover:bg-[#E2BC7E] text-navy font-bold text-xs sm:text-sm px-6 py-2.5 rounded-md shadow-sm transition active:scale-95"
+                className="w-full sm:w-auto bg-[#D6A45B] hover:bg-[#E2BC7E] text-navy font-bold text-sm px-6 py-2.5 rounded-md transition"
               >
                 Learn More
               </button>

@@ -18,7 +18,7 @@ export default function SchemeDetailModal({ scheme, onClose, onCheckEligibility,
               <span className="text-xs text-saffron font-semibold uppercase tracking-wider block">
                 {scheme.category || 'Government Scheme'}
               </span>
-              <h3 className="text-lg font-bold text-white font-serif">
+              <h3 className="font-heading text-lg font-bold tracking-[-0.02em] text-white">
                 {scheme.name}
               </h3>
             </div>

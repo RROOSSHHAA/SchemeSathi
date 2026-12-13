@@ -4,7 +4,6 @@ import TopHeader from '../components/layout/TopHeader.jsx';
 import SubNavBar from '../components/layout/SubNavBar.jsx';
 import PortalFooter from '../components/layout/PortalFooter.jsx';
 import NexconnChatModal from '../components/chat/NexconnChatModal.jsx';
-import FloatingSahayakButton from '../components/chat/FloatingSahayakButton.jsx';
 import { getCurrentLanguage } from '../services/languageService.js';
 import { 
   ShieldCheck, 
@@ -96,68 +95,67 @@ export default function AboutUsPage() {
       <SubNavBar />
 
       {/* Main Container */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 flex-1 w-full space-y-10">
+      <main className="max-w-5xl mx-auto px-6 sm:px-8 py-16 sm:py-24 flex-1 w-full space-y-16">
         
-        {/* Hero Section */}
-        <div className="bg-white p-6 sm:p-10 rounded-2xl border border-govborder shadow-xs space-y-4">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-navy/10 text-navy text-xs font-bold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5 text-saffron" />
-            <span>Project Mission & Technical Architecture</span>
-          </div>
+        {/* Open-Canvas Header */}
+        <div className="pb-10 border-b border-govborder space-y-5">
+          <p className="text-xs font-bold text-navy uppercase tracking-widest">
+            Project Mission &amp; Technical Architecture
+          </p>
 
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-serif text-navy leading-tight">
+          <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-navy leading-tight">
             About SchemeSathi AI (योजनासाथी AI)
           </h1>
 
-          <p className="text-sm sm:text-base text-charcoal-light leading-relaxed max-w-4xl">
+          <p className="text-base text-charcoal-light leading-relaxed max-w-[65ch]">
             <strong>SchemeSathi AI</strong> is a citizen-centric, AI-assisted public service discovery and eligibility evaluation platform. India hosts thousands of central and state welfare programs, yet millions of eligible citizens miss out due to information fragmentation, complex departmental jargon, and lack of verified procedural guidance.
           </p>
 
-          <div className="pt-2 flex flex-wrap gap-3">
+          <div className="pt-2 flex flex-wrap items-center gap-4">
             <Link 
               to="/questionnaire" 
-              className="bg-navy hover:bg-navy-light text-white px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold shadow-xs flex items-center space-x-2 transition"
+              className="bg-navy hover:bg-navy-light text-white px-5 py-2.5 rounded-lg text-sm font-semibold inline-flex items-center space-x-2 transition"
             >
               <span>Apply for Schemes</span>
               <ArrowRight className="w-4 h-4 text-saffron" />
             </Link>
             <Link 
               to="/schemes" 
-              className="bg-alabaster hover:bg-white border border-govborder text-navy px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition"
+              className="text-navy hover:text-saffron-dark px-2 py-2.5 text-sm font-semibold transition"
             >
-              Browse Schemes Directory
+              Browse Schemes Directory →
             </Link>
           </div>
         </div>
 
         {/* 6 Core Pillars Grid */}
-        <div className="space-y-5">
-          <div className="border-b border-govborder pb-3">
-            <h2 className="text-lg sm:text-xl font-bold font-serif text-navy">
-              Key Features & Architectural Pillars (प्रमुख वैशिष्ट्ये)
+        <div className="space-y-8">
+          <div className="border-b border-govborder pb-4">
+            <h2 className="font-heading text-xl sm:text-2xl font-bold tracking-[-0.02em] text-navy">
+              Key Features &amp; Architectural Pillars
             </h2>
-            <p className="text-xs text-govmuted mt-1">
+            <p className="text-sm text-govmuted mt-1.5 leading-relaxed">
               Engineered with deterministic logic, verified citations, and multi-agent coordination.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {corePillars.map((pillar, idx) => {
               const Icon = pillar.icon;
               return (
                 <div 
                   key={idx}
-                  className="bg-white p-5 rounded-xl border border-govborder shadow-2xs hover:shadow-md transition-all flex flex-col justify-between space-y-3.5 hover:border-saffron"
+                  className="bg-white p-8 rounded-lg border border-govborder transition-colors flex flex-col justify-between space-y-4 hover:border-navy/40"
                 >
-                  <div className="space-y-2.5">
+                  <div className="space-y-3">
                     <div className="w-10 h-10 rounded-lg bg-navy/10 text-navy flex items-center justify-center">
                       <Icon className="w-5 h-5 text-navy" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-navy text-sm font-serif">{pillar.title}</h3>
-                      <span className="text-[11px] font-semibold text-saffron-dark block mt-0.5">{pillar.subtitle}</span>
+                      <h3 className="font-heading font-bold text-navy text-lg leading-snug">{pillar.title}</h3>
+                      <span className="text-xs font-semibold text-saffron-dark block mt-1">{pillar.subtitle}</span>
                     </div>
-                    <p className="text-xs text-charcoal-light leading-relaxed">
+                    <p className="text-sm sm:text-base text-charcoal-light leading-relaxed">
                       {pillar.description}
                     </p>
                   </div>
@@ -168,20 +166,20 @@ export default function AboutUsPage() {
         </div>
 
         {/* Target Beneficiaries */}
-        <div className="bg-white p-6 sm:p-8 rounded-2xl border border-govborder shadow-xs space-y-4">
-          <h2 className="text-base sm:text-lg font-bold font-serif text-navy flex items-center space-x-2">
+        <div className="bg-white p-8 sm:p-10 rounded-lg border border-govborder space-y-6">
+          <h2 className="font-heading text-xl sm:text-2xl font-bold tracking-[-0.02em] text-navy flex items-center space-x-2">
             <Users className="w-5 h-5 text-heritage-green" />
-            <span>Who SchemeSathi AI Serves (लाभार्थी घटक)</span>
+            <span>Who SchemeSathi AI Serves</span>
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 pt-2">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
             {targetBeneficiaries.map((b, idx) => (
-              <div key={idx} className="bg-alabaster p-3.5 rounded-lg border border-govborder space-y-1">
-                <span className="font-bold text-xs text-navy block flex items-center space-x-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-heritage-green" />
+              <div key={idx} className="bg-alabaster p-6 rounded-lg border border-govborder space-y-2">
+                <span className="font-heading font-bold text-sm sm:text-base text-navy block flex items-center space-x-2">
+                  <CheckCircle2 className="w-4 h-4 text-heritage-green shrink-0" />
                   <span>{b.label}</span>
                 </span>
-                <p className="text-[11px] text-charcoal-light leading-relaxed">
+                <p className="text-sm text-charcoal-light leading-relaxed">
                   {b.desc}
                 </p>
               </div>
@@ -190,13 +188,13 @@ export default function AboutUsPage() {
         </div>
 
         {/* Legal & Neutrality Disclaimer */}
-        <div className="bg-amber-50 border border-saffron/40 p-5 rounded-xl text-xs space-y-2">
-          <div className="flex items-center space-x-2 text-saffron-dark font-bold uppercase tracking-wider text-[11px]">
-            <ShieldCheck className="w-4 h-4 text-saffron-dark" />
+        <div className="bg-white border border-govborder p-8 rounded-lg text-sm sm:text-base space-y-2.5">
+          <div className="flex items-center space-x-2 text-navy font-bold uppercase tracking-wider text-xs">
+            <ShieldCheck className="w-4 h-4 text-heritage-green" />
             <span>Public Service Transparency Note</span>
           </div>
-          <p className="text-charcoal leading-relaxed">
-            SchemeSathi AI is an independent, non-governmental public assistance technology project. We do not approve, sanction, or disburse welfare funds. All statutory applications are finalized exclusively through authorized government portals (`.gov.in`, `.nic.in`, `maharashtra.gov.in`).
+          <p className="text-charcoal-light leading-relaxed">
+            SchemeSathi AI is an independent, non-governmental public assistance technology project. We do not approve, sanction, or disburse welfare funds. All statutory applications are finalized exclusively through authorized government portals (<code>.gov.in</code>, <code>.nic.in</code>, <code>maharashtra.gov.in</code>).
           </p>
         </div>
 
@@ -204,18 +202,6 @@ export default function AboutUsPage() {
 
       {/* Footer */}
       <PortalFooter />
-
-      {/* Floating Sahayak & Voice Assistant */}
-      <FloatingSahayakButton
-        onOpenChat={() => {
-          setStartWithVoice(false);
-          setIsNexconnChatOpen(true);
-        }}
-        onOpenVoice={() => {
-          setStartWithVoice(true);
-          setIsNexconnChatOpen(true);
-        }}
-      />
 
       <NexconnChatModal
         isOpen={isNexconnChatOpen}

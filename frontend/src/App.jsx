@@ -112,8 +112,8 @@ function HomePage() {
         onOpenQuestionnaire={() => setIsQuestionnaireOpen(true)} 
       />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 flex-1 w-full space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-govmuted bg-white px-4 py-3 rounded-lg border border-govborder shadow-xs">
+      <main className="max-w-7xl mx-auto px-6 sm:px-8 py-16 sm:py-24 flex-1 w-full space-y-14">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-govmuted bg-white px-5 py-3.5 rounded-lg border border-govborder">
           <div className="flex items-center space-x-2.5">
             <span className={`w-2.5 h-2.5 rounded-full ${backendHealth?.status === 'operational' ? 'bg-heritage-green animate-pulse' : 'bg-govwarning'}`}></span>
             <span className="font-semibold text-navy">
@@ -122,7 +122,7 @@ function HomePage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-7">
             <FeaturedSchemes 
               onSelectScheme={(scheme) => setSelectedScheme(scheme)} 

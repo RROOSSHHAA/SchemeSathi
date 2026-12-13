@@ -324,41 +324,35 @@ export default function SchemeDirectory({ onOpenQuestionnaire }) {
   };
 
   return (
-    <main className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
+    <main className="max-w-5xl mx-auto w-full px-6 sm:px-8 py-16 sm:py-24 space-y-14">
       
-      {/* Top Banner with Scheme Count */}
-      <div className="bg-white p-6 sm:p-8 rounded-2xl border border-govborder shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
+      {/* Open-Canvas Header */}
+      <div className="pb-10 border-b border-govborder flex flex-col md:flex-row md:items-end justify-between gap-8">
         <div>
-          <Link to="/" className="inline-flex items-center text-xs font-semibold text-navy hover:text-saffron mb-3">
-            <ArrowLeft className="w-4 h-4 mr-1.5" /> Back to Home
+          <Link to="/" className="inline-flex items-center text-xs font-semibold text-navy hover:text-saffron-dark mb-5 transition">
+            <ArrowLeft className="w-3.5 h-3.5 mr-1.5" /> Back to Home
           </Link>
-          <div className="flex items-center space-x-2.5">
-            <span className="px-2.5 py-1 rounded-full bg-navy/10 text-navy text-xs font-bold uppercase tracking-wider">
-              Official Directory
-            </span>
-            <span className="px-2.5 py-1 rounded-full bg-heritage-green/10 text-heritage-green text-xs font-bold">
-              {schemeCatalog.length} Total Verified Schemes
-            </span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-navy font-serif mt-2">
-            {categoryTitles[category] || 'All Verified Government Schemes (सर्व सरकारी योजना)'}
+          <p className="text-xs font-bold text-navy uppercase tracking-widest">
+            Official Directory • {schemeCatalog.length} Verified Schemes
+          </p>
+          <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-navy mt-2">
+            {categoryTitles[category] || 'All Verified Government Schemes'}
           </h1>
-          <p className="text-xs sm:text-sm text-charcoal-light mt-1 max-w-3xl">
+          <p className="text-base text-charcoal-light mt-3 max-w-[60ch] leading-relaxed">
             Browse official welfare schemes from Central and Maharashtra state departments with verified eligibility rules and direct portal application links.
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-3 shrink-0">
           <Link
             to="/questionnaire"
-            className="bg-navy hover:bg-navy-light text-white font-bold px-5 py-2.5 rounded-lg text-xs sm:text-sm shadow-xs flex items-center justify-center space-x-2 transition"
+            className="text-navy hover:text-saffron-dark font-semibold px-4 py-2.5 text-sm transition"
           >
-            <Sparkles className="w-4 h-4 text-saffron" />
-            <span>Apply for Scheme</span>
+            Apply for Scheme
           </Link>
           <button
             onClick={onOpenQuestionnaire}
-            className="bg-saffron hover:bg-saffron-dark text-navy font-bold px-5 py-2.5 rounded-lg text-xs sm:text-sm shadow-xs transition"
+            className="bg-navy hover:bg-navy-light text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition cursor-pointer"
           >
             Check Eligibility
           </button>
@@ -366,94 +360,95 @@ export default function SchemeDirectory({ onOpenQuestionnaire }) {
       </div>
 
       {/* Filter Chips with Real-Time Counters */}
-      <div className="flex flex-wrap items-center gap-2">
-        {[
-          ['', `All Schemes (${categoryCounts.all})`],
-          ['education', `Education (${categoryCounts.education})`],
-          ['loan', `Loans & MSME (${categoryCounts.loan})`],
-          ['hospitality', `Healthcare (${categoryCounts.hospitality})`],
-          ['agriculture', `Agriculture (${categoryCounts.agriculture})`],
-          ['women', `Women (${categoryCounts.women})`],
-          ['senior', `Senior Citizens (${categoryCounts.senior})`]
-        ].map(([val, label]) => (
-          <button
-            key={val || 'all'}
-            onClick={() => setSearchParams({
-              ...(val ? { cat: val } : {}),
-              ...(query ? { q: query } : {})
-            })}
-            className={`px-3.5 py-1.5 rounded-full border text-xs font-semibold transition ${
-              category === val 
-                ? 'bg-navy text-white border-navy shadow-xs' 
-                : 'bg-white text-charcoal border-govborder hover:border-navy hover:text-navy'
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+      <div className="space-y-5">
+        <div className="flex flex-wrap items-center gap-2.5">
+          {[
+            ['', `All Schemes (${categoryCounts.all})`],
+            ['education', `Education (${categoryCounts.education})`],
+            ['loan', `Loans & MSME (${categoryCounts.loan})`],
+            ['hospitality', `Healthcare (${categoryCounts.hospitality})`],
+            ['agriculture', `Agriculture (${categoryCounts.agriculture})`],
+            ['women', `Women (${categoryCounts.women})`],
+            ['senior', `Senior Citizens (${categoryCounts.senior})`]
+          ].map(([val, label]) => (
+            <button
+              key={val || 'all'}
+              onClick={() => setSearchParams({
+                ...(val ? { cat: val } : {}),
+                ...(query ? { q: query } : {})
+              })}
+              className={`px-4 py-2 rounded-lg border text-xs font-semibold transition cursor-pointer ${
+                category === val 
+                  ? 'bg-navy text-white border-navy' 
+                  : 'bg-white text-charcoal border-govborder hover:border-navy hover:text-navy'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
 
-      {/* Showing Count Status Bar */}
-      <div className="flex items-center justify-between text-xs text-govmuted px-1">
-        <span>
-          Showing <strong>{filtered.length}</strong> of <strong>{schemeCatalog.length}</strong> schemes
-          {category && <span> in <strong>{category.toUpperCase()}</strong></span>}
-          {query && <span> matching "<strong>{query}</strong>"</span>}
-        </span>
-        {query && (
-          <button 
-            onClick={() => setSearchParams(category ? { cat: category } : {})}
-            className="text-navy hover:text-saffron underline font-semibold"
-          >
-            Clear Search
-          </button>
-        )}
+        {/* Showing Count Status Bar */}
+        <div className="flex items-center justify-between text-xs text-govmuted pb-4 border-b border-govborder">
+          <span>
+            Showing <strong className="text-navy">{filtered.length}</strong> of <strong className="text-navy">{schemeCatalog.length}</strong> schemes
+            {category && <span> in <strong className="text-navy">{category.toUpperCase()}</strong></span>}
+            {query && <span> matching &quot;<strong className="text-navy">{query}</strong>&quot;</span>}
+          </span>
+          {query && (
+            <button 
+              onClick={() => setSearchParams(category ? { cat: category } : {})}
+              className="text-navy hover:text-saffron-dark underline font-semibold cursor-pointer"
+            >
+              Clear Search
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Schemes Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {filtered.map((scheme) => (
           <article 
             key={scheme.id || scheme.name} 
-            className="bg-white border border-govborder rounded-xl p-5 sm:p-6 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between space-y-4 hover:border-saffron"
+            className="bg-white border border-govborder rounded-lg p-8 transition-colors flex flex-col justify-between space-y-6 hover:border-navy/40 min-w-0"
           >
-            <div className="space-y-3">
+            <div className="space-y-5">
               
-              {/* Category & Verified Badge */}
+              {/* Category & Verified Label */}
               <div className="flex items-center justify-between gap-2">
-                <span className="px-2.5 py-0.5 rounded text-[11px] font-semibold bg-alabaster border border-govborder text-navy uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-navy uppercase tracking-wider">
                   {scheme.category}
                 </span>
-                <span className="flex items-center space-x-1 text-[11px] font-bold text-heritage-green">
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>Verified Official</span>
+                <span className="text-[11px] font-medium text-heritage-green">
+                  Verified Official Source
                 </span>
               </div>
 
               {/* Title & Department */}
               <div>
-                <h2 className="text-base sm:text-lg font-bold text-navy font-serif leading-snug">
+                <h2 className="font-heading text-lg sm:text-xl font-bold text-navy tracking-[-0.02em] leading-snug">
                   {scheme.name}
                 </h2>
                 {scheme.department && (
-                  <p className="text-[11px] text-govmuted mt-0.5 flex items-center space-x-1">
-                    <Landmark className="w-3 h-3 text-saffron-dark shrink-0" />
-                    <span className="line-clamp-1">{scheme.department}</span>
+                  <p className="text-xs text-govmuted mt-1.5">
+                    {scheme.department}
                   </p>
                 )}
               </div>
 
-              {/* Description & Benefits */}
-              <p className="text-xs text-charcoal leading-relaxed">
+              {/* Description */}
+              <p className="text-sm text-charcoal-light leading-relaxed">
                 {scheme.description}
               </p>
 
+              {/* Key Benefits */}
               {scheme.benefits && (
-                <div className="bg-alabaster p-3 rounded-lg border border-govborder text-xs space-y-1">
-                  <span className="font-bold text-navy text-[11px] block">
-                    ✨ Key Benefits:
+                <div className="space-y-1 text-sm">
+                  <span className="font-semibold text-navy text-xs block">
+                    Key Benefits
                   </span>
-                  <p className="text-charcoal-light text-xs leading-relaxed">
+                  <p className="text-charcoal leading-relaxed">
                     {scheme.benefits}
                   </p>
                 </div>
@@ -461,54 +456,47 @@ export default function SchemeDirectory({ onOpenQuestionnaire }) {
 
               {/* Eligibility Criteria */}
               {scheme.eligibility && (
-                <div className="text-xs space-y-1">
-                  <span className="font-bold text-navy text-[11px] block">
-                    📋 Eligibility Criteria:
+                <div className="space-y-1 text-sm">
+                  <span className="font-semibold text-navy text-xs block">
+                    Eligibility Criteria
                   </span>
-                  <p className="text-charcoal-light text-xs leading-relaxed">
+                  <p className="text-charcoal-light leading-relaxed">
                     {scheme.eligibility}
                   </p>
                 </div>
               )}
 
-              {/* Required Documents Checklist */}
+              {/* Required Documents Checklist (Clean inline separated list) */}
               {scheme.documents && scheme.documents.length > 0 && (
-                <div className="space-y-1.5 pt-1">
-                  <h3 className="flex items-center text-[11px] font-bold uppercase tracking-wider text-navy">
-                    <FileText className="w-3.5 h-3.5 mr-1 text-saffron-dark" /> Required Documents:
-                  </h3>
-                  <div className="flex flex-wrap gap-1.5">
-                    {scheme.documents.map((doc, dIdx) => (
-                      <span 
-                        key={dIdx} 
-                        className="text-[10px] bg-white border border-govborder rounded px-2 py-0.5 text-charcoal font-medium"
-                      >
-                        {doc}
-                      </span>
-                    ))}
-                  </div>
+                <div className="space-y-1 text-xs">
+                  <span className="font-semibold text-navy block">
+                    Required Documents
+                  </span>
+                  <p className="text-govmuted leading-relaxed">
+                    {scheme.documents.join(' • ')}
+                  </p>
                 </div>
               )}
 
             </div>
 
             {/* Bottom Actions: Official Portal Link & Apply */}
-            <div className="pt-3 border-t border-govborder flex items-center justify-between gap-3">
+            <div className="pt-5 border-t border-govborder flex items-center justify-between gap-4">
               <a
                 href={scheme.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center text-xs font-bold text-navy hover:text-saffron transition"
+                className="inline-flex items-center text-sm font-semibold text-navy hover:text-saffron-dark transition"
               >
                 <span>Visit Official Portal</span>
-                <ExternalLink className="w-3.5 h-3.5 ml-1 text-navy" />
+                <ExternalLink className="w-3.5 h-3.5 ml-1.5" />
               </a>
 
               <Link
                 to="/questionnaire"
-                className="px-3.5 py-1.5 rounded-md bg-navy hover:bg-navy-light text-white text-xs font-semibold shadow-xs transition"
+                className="text-sm font-semibold text-navy hover:text-saffron-dark transition"
               >
-                Apply Online
+                Apply online →
               </Link>
             </div>
 

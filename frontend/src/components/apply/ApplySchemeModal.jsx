@@ -49,7 +49,7 @@ export default function ApplySchemeModal({ isOpen, onClose, onOpenChat }) {
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <h2 className="text-base sm:text-lg font-bold font-serif tracking-wide text-white">
+                <h2 className="font-heading text-base sm:text-lg font-bold tracking-[-0.02em] text-white">
                   Apply for Government Scheme (योजना अर्ज पोर्टल)
                 </h2>
                 <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-heritage-green text-white uppercase">

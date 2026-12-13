@@ -4,7 +4,6 @@ import TopHeader from '../components/layout/TopHeader.jsx';
 import SubNavBar from '../components/layout/SubNavBar.jsx';
 import PortalFooter from '../components/layout/PortalFooter.jsx';
 import NexconnChatModal from '../components/chat/NexconnChatModal.jsx';
-import FloatingSahayakButton from '../components/chat/FloatingSahayakButton.jsx';
 import { getCurrentLanguage } from '../services/languageService.js';
 import { 
   Search, 
@@ -151,43 +150,42 @@ export default function ApplicationTrackerPage() {
       <SubNavBar onOpenApply={() => navigate('/questionnaire')} />
 
       {/* Main Container */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-1 w-full space-y-8">
+      <main className="max-w-5xl mx-auto px-6 sm:px-8 py-16 sm:py-24 flex-1 w-full space-y-16">
         
-        {/* Banner Section */}
-        <div className="bg-white p-6 sm:p-8 rounded-2xl border border-govborder shadow-xs space-y-4">
+        {/* Open-Canvas Header */}
+        <div className="pb-12 border-b border-govborder space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex items-center space-x-2 text-xs font-bold text-navy uppercase tracking-wider">
-              <span className="w-2.5 h-2.5 rounded-full bg-heritage-green animate-pulse" />
-              <span>Direct Benefit Application Follow-up</span>
-            </div>
-            <span className="text-[11px] font-mono text-govmuted bg-alabaster px-3 py-1 rounded-full border border-govborder">
-              Feature #7 • Official Status Integration
+            <p className="text-xs font-bold text-navy uppercase tracking-widest">
+              Direct Benefit Application Follow-up
+            </p>
+            <span className="text-[11px] font-mono text-govmuted">
+              Official Status Integration
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-extrabold font-serif text-navy">
-            Track Government Scheme Application (अर्जाची स्थिती)
+          <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-navy">
+            Track Government Scheme Application
           </h1>
-          <p className="text-xs sm:text-sm text-charcoal-light max-w-3xl leading-relaxed">
+          <p className="text-base text-charcoal-light max-w-[60ch] leading-relaxed">
             Track application progress, upcoming verification deadlines, Aadhaar NPCI seeding readiness, and sanction updates across Central and State portals.
           </p>
 
           {/* Application Search Input */}
-          <form onSubmit={handleSearchSubmit} className="pt-2 flex flex-col sm:flex-row gap-2.5 max-w-2xl">
+          <form onSubmit={handleSearchSubmit} className="pt-2 flex flex-col sm:flex-row gap-3 max-w-2xl">
             <div className="relative flex-1">
               <input
                 type="text"
                 value={inputAppId}
                 onChange={(e) => setInputAppId(e.target.value)}
                 placeholder="Enter Application No. (e.g. MH-DBT-2026-4481, PMMY-MUM-9021)"
-                className="w-full bg-alabaster border border-govborder rounded-lg pl-3.5 pr-10 py-3 text-xs sm:text-sm text-charcoal font-mono uppercase placeholder-govmuted focus:outline-hidden focus:ring-2 focus:ring-navy"
+                className="w-full bg-white border border-govborder rounded-lg pl-4 pr-10 py-3 text-sm text-charcoal font-mono uppercase placeholder-govmuted focus:outline-hidden focus:ring-2 focus:ring-navy"
               />
               <Search className="w-4 h-4 text-govmuted absolute right-3.5 top-1/2 -translate-y-1/2" />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="bg-navy hover:bg-navy-light text-white font-bold px-6 py-3 rounded-lg text-xs sm:text-sm shadow-xs transition flex items-center justify-center space-x-2 shrink-0 cursor-pointer"
+              className="bg-navy hover:bg-navy-light text-white font-semibold px-6 py-3 rounded-lg text-sm transition flex items-center justify-center space-x-2 shrink-0 cursor-pointer"
             >
               {loading ? (
                 <>
@@ -204,35 +202,31 @@ export default function ApplicationTrackerPage() {
           </form>
 
           {/* Quick Demo Sample Pills */}
-          <div className="pt-1 flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-[11px] font-bold text-govmuted uppercase tracking-wider shrink-0 flex items-center space-x-1">
-              <Sparkles className="w-3.5 h-3.5 text-saffron" />
-              <span>Demo Sample Records:</span>
+          <div className="pt-2 flex flex-wrap items-center gap-2 text-xs">
+            <span className="text-xs font-medium text-govmuted shrink-0 mr-1">
+              Sample Records:
             </span>
             {DEMO_SAMPLES.map((sample) => (
               <button
                 key={sample.id}
                 type="button"
                 onClick={() => handleSampleClick(sample.id)}
-                className={`px-3 py-1.5 rounded-full border text-xs font-medium transition cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-lg border text-xs font-medium transition cursor-pointer ${
                   currentAppId === sample.id
-                    ? 'bg-navy text-white border-navy font-bold shadow-xs'
-                    : 'bg-alabaster hover:bg-white text-navy border-govborder'
+                    ? 'bg-navy text-white border-navy font-semibold'
+                    : 'bg-white hover:border-navy/40 text-charcoal border-govborder'
                 }`}
               >
-                <span>{sample.label}</span>
-                <span className="text-[10px] opacity-75 ml-1">({sample.status})</span>
+                <span>{sample.scheme}</span>
+                <span className="text-[11px] opacity-75 ml-1">({sample.status})</span>
               </button>
             ))}
           </div>
 
           {/* Saved Applications Pill List */}
           {savedApplications.length > 0 && (
-            <div className="pt-1 flex flex-wrap items-center gap-2 text-[11px] text-govmuted border-t border-govborder pt-3">
-              <span className="flex items-center space-x-1 font-semibold">
-                <Bookmark className="w-3 h-3 text-saffron-dark" />
-                <span>Recently Tracked:</span>
-              </span>
+            <div className="flex flex-wrap items-center gap-3 text-xs text-govmuted">
+              <span className="font-medium">Recently Tracked:</span>
               {savedApplications.map((savedId) => (
                 <button
                   key={savedId}
@@ -248,58 +242,49 @@ export default function ApplicationTrackerPage() {
 
         {/* Status Card & 5-Step Visual Stepper */}
         {appData && (
-          <div className="space-y-6">
+          <div className="space-y-8">
             
             {/* Primary Status Card */}
-            <div className="bg-white rounded-2xl border border-govborder p-6 sm:p-8 shadow-xs space-y-6">
+            <div className="bg-white rounded-lg border border-govborder p-8 sm:p-10 space-y-8">
               
               {/* Header Info */}
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-govborder pb-5">
+              <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 border-b border-govborder pb-6">
                 <div>
-                  <div className="flex items-center space-x-2">
-                    <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-alabaster border border-govborder text-navy">
-                      Application ID: {appData.applicationId}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-mono text-xs font-bold text-navy">
+                      {appData.applicationId}
                     </span>
-                    <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                    <span className="text-govmuted">•</span>
+                    <span className={`text-xs font-semibold ${
                       appData.statusColor === 'success' 
-                        ? 'bg-heritage-green/10 text-heritage-green'
+                        ? 'text-heritage-green'
                         : appData.statusColor === 'error'
-                        ? 'bg-red-100 text-red-700'
-                        : 'bg-amber-100 text-amber-800'
+                        ? 'text-goverror'
+                        : 'text-govwarning'
                     }`}>
                       {appData.statusLabel}
                     </span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-bold font-serif text-navy mt-2">
+                  <h2 className="font-heading text-xl sm:text-2xl font-bold tracking-[-0.02em] text-navy mt-2">
                     {appData.schemeName}
                   </h2>
-                  <p className="text-xs text-govmuted mt-0.5 flex items-center space-x-1.5">
-                    <Building2 className="w-3.5 h-3.5 text-saffron-dark" />
-                    <span>{appData.department}</span>
+                  <p className="text-xs text-govmuted mt-1">
+                    {appData.department}
                   </p>
                 </div>
 
-                {/* Citizen Details */}
-                <div className="bg-alabaster p-3.5 rounded-xl border border-govborder text-xs space-y-1.5 shrink-0 min-w-[220px]">
-                  <div className="flex items-center justify-between">
-                    <span className="text-govmuted flex items-center space-x-1">
-                      <User className="w-3.5 h-3.5 text-navy" />
-                      <span>Applicant:</span>
-                    </span>
+                {/* Citizen Details (Flat Key-Value Block) */}
+                <div className="text-xs space-y-2 shrink-0 min-w-[230px] border-l-0 md:border-l border-govborder md:pl-6">
+                  <div className="flex items-center justify-between gap-6">
+                    <span className="text-govmuted">Applicant</span>
                     <strong className="text-navy">{appData.applicantName}</strong>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-govmuted flex items-center space-x-1">
-                      <Calendar className="w-3.5 h-3.5 text-navy" />
-                      <span>Applied Date:</span>
-                    </span>
+                  <div className="flex items-center justify-between gap-6">
+                    <span className="text-govmuted">Applied Date</span>
                     <span className="font-mono text-charcoal">{appData.appliedDate}</span>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-govmuted flex items-center space-x-1">
-                      <Clock className="w-3.5 h-3.5 text-saffron-dark" />
-                      <span>Expected SLA:</span>
-                    </span>
+                  <div className="flex items-center justify-between gap-6">
+                    <span className="text-govmuted">Expected SLA</span>
                     <span className="font-mono font-semibold text-navy">{appData.estimatedCompletionDate}</span>
                   </div>
                 </div>
@@ -308,58 +293,57 @@ export default function ApplicationTrackerPage() {
               {/* 5-Step Visual Progress Stepper */}
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-navy flex items-center space-x-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-heritage-green" />
-                    <span>Application Lifecycle (टप्पा {appData.currentStep} of {appData.totalSteps})</span>
+                  <h3 className="font-heading text-sm font-bold text-navy">
+                    Application Lifecycle (Step {appData.currentStep} of {appData.totalSteps})
                   </h3>
                   <span className="text-xs font-mono text-govmuted">
-                    Progress: {Math.round((appData.currentStep / appData.totalSteps) * 100)}%
+                    {Math.round((appData.currentStep / appData.totalSteps) * 100)}% complete
                   </span>
                 </div>
 
                 {/* Stepper Timeline Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 pt-2">
+                <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 pt-2">
                   {appData.steps.map((st) => (
                     <div 
                       key={st.step} 
-                      className={`p-3.5 rounded-xl border flex flex-col justify-between space-y-2 transition-all ${
+                      className={`p-4 sm:p-5 rounded-lg border flex flex-col justify-between space-y-3 transition-colors ${
                         st.hasError
-                          ? 'bg-red-50 border-red-300'
+                          ? 'bg-goverror/5 border-goverror/40'
                           : st.inProgress
-                          ? 'bg-amber-50 border-amber-300 shadow-xs ring-1 ring-amber-300'
+                          ? 'bg-alabaster-card border-navy'
                           : st.completed
-                          ? 'bg-emerald-50/70 border-emerald-200'
-                          : 'bg-alabaster/60 border-govborder opacity-60'
+                          ? 'bg-white border-govborder'
+                          : 'bg-alabaster/50 border-govborder opacity-60'
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+                        <span className={`text-xs font-semibold ${
                           st.hasError
-                            ? 'bg-red-600 text-white'
-                            : st.completed
-                            ? 'bg-heritage-green text-white'
+                            ? 'text-goverror'
                             : st.inProgress
-                            ? 'bg-amber-500 text-white animate-pulse'
-                            : 'bg-gray-300 text-charcoal'
+                            ? 'text-navy'
+                            : st.completed
+                            ? 'text-heritage-green'
+                            : 'text-govmuted'
                         }`}>
-                          {st.hasError ? '!' : st.step}
+                          Step {st.step}
                         </span>
-                        {st.completed && !st.hasError && (
+                        {st.completed && !st.hasError && !st.inProgress && (
                           <CheckCircle2 className="w-4 h-4 text-heritage-green" />
                         )}
                         {st.inProgress && (
-                          <Clock className="w-4 h-4 text-amber-600 animate-spin" />
+                          <Clock className="w-4 h-4 text-navy" />
                         )}
                         {st.hasError && (
-                          <AlertCircle className="w-4 h-4 text-red-600" />
+                          <AlertCircle className="w-4 h-4 text-goverror" />
                         )}
                       </div>
 
                       <div>
-                        <span className="font-bold text-xs text-navy block leading-snug">
+                        <span className="font-heading font-semibold text-xs text-navy block leading-snug">
                           {st.title}
                         </span>
-                        <span className="text-[10px] text-govmuted font-mono block mt-1">
+                        <span className="text-[11px] text-govmuted font-mono block mt-1">
                           {st.date}
                         </span>
                       </div>
@@ -369,25 +353,18 @@ export default function ApplicationTrackerPage() {
               </div>
 
               {/* Citizen Action Required Box */}
-              <div className={`p-4 rounded-xl border flex items-start space-x-3 text-xs ${
+              <div className={`p-5 rounded-lg border flex items-start space-x-3 text-sm ${
                 appData.statusColor === 'error'
-                  ? 'bg-red-50 border-red-200 text-red-900'
+                  ? 'bg-goverror/5 border-goverror/30 text-charcoal'
                   : appData.statusColor === 'success'
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-                  : 'bg-amber-50 border-amber-200 text-amber-900'
+                  ? 'bg-heritage-green/5 border-heritage-green/30 text-charcoal'
+                  : 'bg-alabaster border-govborder text-charcoal'
               }`}>
-                {appData.statusColor === 'error' ? (
-                  <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
-                ) : appData.statusColor === 'success' ? (
-                  <CheckCircle2 className="w-5 h-5 text-heritage-green shrink-0 mt-0.5" />
-                ) : (
-                  <BellRing className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-                )}
-                <div>
-                  <strong className="block uppercase tracking-wider text-[11px] mb-0.5">
-                    {appData.statusColor === 'error' ? 'Urgent Citizen Action Required:' : 'Next Action Status:'}
+                <div className="space-y-1">
+                  <strong className="font-heading block text-xs font-bold text-navy">
+                    {appData.statusColor === 'error' ? 'Urgent Citizen Action Required' : 'Next Action Status'}
                   </strong>
-                  <p className="leading-relaxed">
+                  <p className="text-sm text-charcoal-light leading-relaxed">
                     {appData.actionRequired}
                   </p>
                 </div>
@@ -395,12 +372,11 @@ export default function ApplicationTrackerPage() {
 
               {/* Reminders & Official Disclaimers */}
               {appData.reminders && appData.reminders.length > 0 && (
-                <div className="bg-alabaster p-4 rounded-xl border border-govborder text-xs space-y-1.5">
-                  <span className="font-bold text-navy text-[11px] uppercase tracking-wider flex items-center space-x-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-heritage-green" />
-                    <span>Important Procedural Notes:</span>
+                <div className="space-y-2 text-sm">
+                  <span className="font-heading font-semibold text-navy text-xs block">
+                    Procedural Notes
                   </span>
-                  <ul className="list-disc list-inside space-y-1 text-charcoal-light text-[11px]">
+                  <ul className="list-disc list-inside space-y-1.5 text-charcoal-light text-xs sm:text-sm leading-relaxed">
                     {appData.reminders.map((rem, idx) => (
                       <li key={idx}>{rem}</li>
                     ))}
@@ -409,14 +385,14 @@ export default function ApplicationTrackerPage() {
               )}
 
               {/* Action Buttons: Official Government Portal & Live Sahayak */}
-              <div className="pt-4 border-t border-govborder flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="pt-6 border-t border-govborder flex flex-col sm:flex-row items-center justify-between gap-4">
                 <a
                   href={appData.officialPortalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto bg-navy hover:bg-navy-light text-white px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center space-x-2 shadow-xs transition"
+                  className="w-full sm:w-auto bg-navy hover:bg-navy-light text-white px-5 py-2.5 rounded-lg text-sm font-semibold inline-flex items-center justify-center space-x-2 transition"
                 >
-                  <span>Verify on Official {appData.portalName} Portal</span>
+                  <span>Verify on {appData.portalName}</span>
                   <ExternalLink className="w-4 h-4 text-saffron" />
                 </a>
 
@@ -429,10 +405,9 @@ export default function ApplicationTrackerPage() {
                     });
                     setIsNexconnChatOpen(true);
                   }}
-                  className="w-full sm:w-auto px-4 py-2.5 border border-saffron bg-saffron/10 hover:bg-saffron/20 text-navy rounded-lg text-xs sm:text-sm font-bold flex items-center justify-center space-x-2 transition cursor-pointer"
+                  className="text-sm font-semibold text-navy hover:text-saffron-dark transition cursor-pointer"
                 >
-                  <MessageSquare className="w-4 h-4 text-saffron-dark" />
-                  <span>Ask Sahayak about this Application</span>
+                  Ask Sahayak about this Application →
                 </button>
               </div>
 
@@ -445,14 +420,6 @@ export default function ApplicationTrackerPage() {
 
       {/* Footer */}
       <PortalFooter />
-
-      {/* Floating Sahayak */}
-      <FloatingSahayakButton
-        onOpenChat={() => {
-          setChatSchemeContext(null);
-          setIsNexconnChatOpen(true);
-        }}
-      />
 
       {/* Nexconn Live Chat Modal */}
       <NexconnChatModal

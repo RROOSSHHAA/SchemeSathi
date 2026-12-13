@@ -4,7 +4,6 @@ import TopHeader from '../components/layout/TopHeader.jsx';
 import SubNavBar from '../components/layout/SubNavBar.jsx';
 import PortalFooter from '../components/layout/PortalFooter.jsx';
 import NexconnChatModal from '../components/chat/NexconnChatModal.jsx';
-import FloatingSahayakButton from '../components/chat/FloatingSahayakButton.jsx';
 import { getCurrentLanguage } from '../services/languageService.js';
 import { 
   ExternalLink, 
@@ -62,30 +61,29 @@ export default function ApplySchemePage() {
       <SubNavBar onOpenApply={() => window.scrollTo({ top: 150, behavior: 'smooth' })} />
 
       {/* Main Container */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-1 w-full space-y-8">
+      <main className="max-w-5xl mx-auto px-6 sm:px-8 py-16 sm:py-24 flex-1 w-full space-y-16">
         
-        {/* Page Banner Title */}
-        <div className="bg-white p-6 rounded-xl border border-govborder shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center space-x-2 text-xs font-bold text-saffron-dark uppercase tracking-wider mb-1">
-              <span className="w-2 h-2 rounded-full bg-heritage-green animate-pulse" />
-              <span>Official Government Scheme Application Portal</span>
-            </div>
-            <h1 className="text-xl sm:text-2xl font-bold font-serif text-navy">
-              Apply for Welfare Schemes (योजना अर्ज व माहिती)
+        {/* Open-Canvas Header */}
+        <div className="pb-10 border-b border-govborder flex flex-col md:flex-row md:items-end justify-between gap-8">
+          <div className="min-w-0">
+            <p className="text-xs font-bold text-navy uppercase tracking-widest mb-2">
+              Official Government Scheme Application Portal
+            </p>
+            <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-navy">
+              Apply for Welfare Schemes
             </h1>
-            <p className="text-xs sm:text-sm text-charcoal-light mt-1">
+            <p className="text-base text-charcoal-light mt-3 max-w-[60ch] leading-relaxed">
               Enter your details, select your welfare category (Education, Loans, Healthcare, Farmers, Women), and access official government portals directly.
             </p>
           </div>
 
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center space-x-2 shrink-0">
             <button
               onClick={() => {
                 setChatSchemeContext(null);
                 setIsNexconnChatOpen(true);
               }}
-              className="px-4 py-2.5 bg-navy hover:bg-navy-light text-white text-xs font-semibold rounded-lg flex items-center space-x-2 shadow-xs transition cursor-pointer"
+              className="px-5 py-2.5 bg-navy hover:bg-navy-light text-white text-sm font-semibold rounded-lg flex items-center space-x-2 transition cursor-pointer"
             >
               <MessageSquare className="w-4 h-4 text-saffron" />
               <span>Live Sahayak Desk</span>
@@ -94,11 +92,11 @@ export default function ApplySchemePage() {
         </div>
 
         {/* Section 1: Form Inputs */}
-        <div className="bg-white p-5 sm:p-6 rounded-xl border border-govborder shadow-xs space-y-5">
-          <div className="flex items-center justify-between border-b border-govborder pb-3">
-            <h2 className="text-sm sm:text-base font-bold text-navy uppercase tracking-wider flex items-center space-x-2">
+        <div className="bg-white p-8 sm:p-10 rounded-lg border border-govborder space-y-8">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-govborder pb-4">
+            <h2 className="font-heading text-sm sm:text-base font-bold text-navy uppercase tracking-wider flex items-center space-x-2">
               <Sparkles className="w-4 h-4 text-saffron" />
-              <span>Step 1: Enter Citizen Details & Choose "Scheme For"</span>
+              <span>Step 1: Enter Citizen Details &amp; Choose &quot;Scheme For&quot;</span>
             </h2>
             <span className="text-xs text-heritage-green font-medium flex items-center space-x-1">
               <ShieldCheck className="w-3.5 h-3.5" />
@@ -106,11 +104,11 @@ export default function ApplySchemePage() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             
             {/* Name */}
             <div>
-              <label className="block text-xs font-bold text-navy mb-1.5">
+              <label className="block text-xs font-semibold text-navy mb-2">
                 Full Name (पूर्ण नाव)
               </label>
               <input
@@ -118,13 +116,13 @@ export default function ApplySchemePage() {
                 value={formData.name}
                 onChange={(e) => handleInputChange('name', e.target.value)}
                 placeholder="e.g. Sharwari Narvekar"
-                className="w-full bg-alabaster border border-govborder rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-charcoal placeholder-govmuted focus:outline-hidden focus:ring-1 focus:ring-navy focus:border-navy"
+                className="w-full bg-white border border-govborder rounded-lg px-3.5 py-2.5 text-sm text-charcoal placeholder-govmuted focus:outline-hidden focus:ring-1 focus:ring-navy focus:border-navy"
               />
             </div>
 
             {/* Age */}
             <div>
-              <label className="block text-xs font-bold text-navy mb-1.5">
+              <label className="block text-xs font-semibold text-navy mb-2">
                 Age (वय)
               </label>
               <input
@@ -134,24 +132,24 @@ export default function ApplySchemePage() {
                 value={formData.age}
                 onChange={(e) => handleInputChange('age', e.target.value)}
                 placeholder="e.g. 21"
-                className="w-full bg-alabaster border border-govborder rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-charcoal placeholder-govmuted focus:outline-hidden focus:ring-1 focus:ring-navy focus:border-navy"
+                className="w-full bg-white border border-govborder rounded-lg px-3.5 py-2.5 text-sm text-charcoal placeholder-govmuted focus:outline-hidden focus:ring-1 focus:ring-navy focus:border-navy"
               />
             </div>
 
             {/* Occupation */}
             <div>
-              <label className="block text-xs font-bold text-navy mb-1.5">
+              <label className="block text-xs font-semibold text-navy mb-2">
                 Occupation (व्यवसाय)
               </label>
               <select
                 value={formData.occupation}
                 onChange={(e) => handleInputChange('occupation', e.target.value)}
-                className="w-full bg-alabaster border border-govborder rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-charcoal focus:outline-hidden focus:ring-1 focus:ring-navy focus:border-navy"
+                className="w-full bg-white border border-govborder rounded-lg px-3.5 py-2.5 text-sm text-charcoal focus:outline-hidden focus:ring-1 focus:ring-navy focus:border-navy"
               >
                 <option value="Student">Student (विद्यार्थी)</option>
                 <option value="Small Business Owner">Small Business / Trader (लघु व्यावसायिक)</option>
                 <option value="Farmer">Farmer (शेतकरी)</option>
-                <option value="Hospitality / Worker">Hospitality & Healthcare Worker</option>
+                <option value="Hospitality / Worker">Hospitality &amp; Healthcare Worker</option>
                 <option value="Salaried Employee">Salaried / Private Employee</option>
                 <option value="Homemaker">Homemaker / Self-Help Group</option>
                 <option value="Daily Wage Labor">Daily Wage Labor (कामगार)</option>
@@ -161,26 +159,26 @@ export default function ApplySchemePage() {
 
             {/* Scheme For (Dropdown) */}
             <div>
-              <label className="block text-xs font-bold text-navy mb-1.5">
-                Scheme For (योजनेचा प्रकार) ⭐
+              <label className="block text-xs font-semibold text-navy mb-2">
+                Scheme For (योजनेचा प्रकार)
               </label>
               <select
                 value={formData.schemeCategory}
                 onChange={(e) => handleInputChange('schemeCategory', e.target.value)}
-                className="w-full bg-saffron/15 border-2 border-saffron font-bold text-navy rounded-lg px-3.5 py-2.5 text-xs sm:text-sm focus:outline-hidden focus:ring-2 focus:ring-navy"
+                className="w-full bg-white border border-navy font-semibold text-navy rounded-lg px-3.5 py-2.5 text-sm focus:outline-hidden focus:ring-2 focus:ring-navy"
               >
-                <option value="education">🎓 Education & Scholarships</option>
-                <option value="loan">🏛️ Loan, MSME & Business</option>
-                <option value="hospitality">🏥 Hospitality & Healthcare</option>
-                <option value="agriculture">🌾 Agriculture & Farming</option>
-                <option value="women">👩 Women & Child Welfare</option>
+                <option value="education">🎓 Education &amp; Scholarships</option>
+                <option value="loan">🏛️ Loan, MSME &amp; Business</option>
+                <option value="hospitality">🏥 Hospitality &amp; Healthcare</option>
+                <option value="agriculture">🌾 Agriculture &amp; Farming</option>
+                <option value="women">👩 Women &amp; Child Welfare</option>
               </select>
             </div>
 
           </div>
 
           {/* Quick Helper Info */}
-          <div className="bg-alabaster/80 p-3 rounded-lg border border-govborder flex items-center justify-between text-xs text-govmuted">
+          <div className="pt-4 border-t border-govborder flex flex-wrap items-center justify-between gap-2 text-xs text-govmuted">
             <span>
               Showing Verified Schemes for: <strong className="text-navy">{currentCategoryData.categoryName}</strong>
             </span>
@@ -191,36 +189,35 @@ export default function ApplySchemePage() {
         </div>
 
         {/* Section 2: Schemes Cards with Clickable Official Links */}
-        <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm sm:text-base font-bold text-navy uppercase tracking-wider flex items-center space-x-2">
-              <Building2 className="w-4 h-4 text-heritage-green" />
-              <span>Step 2: Available Official Government Schemes & Direct Links</span>
+        <div className="space-y-8">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-govborder pb-4">
+            <h2 className="font-heading text-base sm:text-lg font-bold text-navy flex items-center space-x-2">
+              <Building2 className="w-4 h-4 text-heritage-green shrink-0" />
+              <span>Step 2: Official Government Schemes &amp; Direct Links</span>
             </h2>
             <span className="text-xs text-govmuted font-mono">
-              Traceable Government Portals
+              Traceable .gov.in portals
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {schemesList.map((scheme) => (
               <div 
                 key={scheme.id}
-                className="bg-white rounded-xl border border-govborder p-5 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between space-y-4 hover:border-saffron"
+                className="bg-white rounded-lg border border-govborder p-8 transition-colors flex flex-col justify-between space-y-6 hover:border-navy/40 min-w-0"
               >
                 {/* Header of Scheme Card */}
-                <div className="space-y-2">
-                  <div className="flex items-start justify-between gap-2">
-                    <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-navy/10 text-navy uppercase tracking-wider">
+                <div className="space-y-2.5 min-w-0">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold text-navy uppercase tracking-wider break-all sm:break-normal max-w-full">
                       {scheme.portalName}
                     </span>
-                    <span className="text-[11px] font-semibold text-heritage-green flex items-center space-x-1 shrink-0">
-                      <ShieldCheck className="w-3.5 h-3.5 text-heritage-green" />
-                      <span>Certified Portal</span>
+                    <span className="text-[11px] font-medium text-heritage-green shrink-0">
+                      Certified Portal
                     </span>
                   </div>
 
-                  <h3 className="font-bold text-navy text-base font-serif leading-snug">
+                  <h3 className="font-heading font-bold text-navy text-lg sm:text-xl leading-snug">
                     {scheme.name}
                   </h3>
 
@@ -231,7 +228,7 @@ export default function ApplySchemePage() {
 
                 {/* Personalized Eligibility Badge */}
                 {formData.name && (
-                  <div className="bg-heritage-green/10 text-heritage-green px-3 py-2 rounded-lg text-xs font-medium flex items-center space-x-2">
+                  <div className="bg-heritage-green/10 text-heritage-green px-3.5 py-2.5 rounded-lg text-xs font-medium flex items-center space-x-2">
                     <CheckCircle2 className="w-4 h-4 text-heritage-green shrink-0" />
                     <span>
                       Eligible Citizen: <strong>{formData.name}</strong> ({formData.age ? `${formData.age} years old, ` : ''}{formData.occupation})
@@ -240,9 +237,9 @@ export default function ApplySchemePage() {
                 )}
 
                 {/* Benefits */}
-                <div className="bg-alabaster p-3.5 rounded-lg border border-govborder space-y-1 text-xs">
-                  <span className="font-bold text-navy text-xs uppercase tracking-wider block">
-                    Assistance & Key Benefit:
+                <div className="space-y-1 text-sm">
+                  <span className="font-semibold text-navy text-xs block">
+                    Assistance &amp; Key Benefit
                   </span>
                   <p className="text-charcoal-light leading-relaxed">
                     {scheme.benefits}
@@ -250,47 +247,39 @@ export default function ApplySchemePage() {
                 </div>
 
                 {/* Required Documents */}
-                <div className="space-y-1.5">
-                  <span className="text-[11px] font-bold text-govmuted uppercase tracking-wider block">
-                    Standard Checklist:
+                <div className="space-y-1 text-xs">
+                  <span className="font-semibold text-navy block">
+                    Standard Checklist
                   </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {scheme.documents.map((doc, idx) => (
-                      <span 
-                        key={idx}
-                        className="bg-alabaster border border-govborder px-2.5 py-1 rounded text-[11px] text-charcoal-light"
-                      >
-                        {doc}
-                      </span>
-                    ))}
-                  </div>
+                  <p className="text-govmuted leading-relaxed">
+                    {scheme.documents.join(' • ')}
+                  </p>
                 </div>
 
                 {/* CLICKABLE OFFICIAL GOVERNMENT PORTAL LINK BUTTON */}
-                <div className="pt-3 border-t border-govborder flex flex-col sm:flex-row items-center gap-2.5">
+                <div className="pt-5 border-t border-govborder flex flex-col sm:flex-row items-center justify-between gap-4">
                   
                   {/* The Official Clickable URL */}
                   <a
                     href={scheme.officialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:flex-1 bg-navy hover:bg-navy-light text-white px-4 py-2.5 rounded-lg text-xs font-semibold flex items-center justify-center space-x-2 shadow-xs transition group cursor-pointer"
+                    className="w-full sm:w-auto bg-navy hover:bg-navy-light text-white px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center justify-center space-x-2 transition cursor-pointer min-w-0 text-center"
                   >
-                    <span>Visit {scheme.portalName.split('.')[0]} Official Portal</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-saffron group-hover:translate-x-0.5 transition" />
+                    <span className="truncate">Visit {scheme.portalName} Official Portal</span>
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                   </a>
 
-                  {/* Ask Sahayak (Nexconn) */}
+                  {/* Ask Sahayak */}
                   <button
                     onClick={() => {
                       setChatSchemeContext(scheme);
                       setIsNexconnChatOpen(true);
                     }}
-                    className="w-full sm:w-auto px-3.5 py-2.5 rounded-lg border border-saffron bg-saffron/10 text-navy hover:bg-saffron/20 text-xs font-semibold flex items-center justify-center space-x-1.5 transition cursor-pointer"
+                    className="text-sm font-semibold text-navy hover:text-saffron-dark transition cursor-pointer shrink-0"
                     title="Ask AI Mentor about this scheme"
                   >
-                    <MessageSquare className="w-3.5 h-3.5 text-saffron" />
-                    <span>Live Helpdesk</span>
+                    Ask Sahayak →
                   </button>
 
                 </div>
@@ -304,20 +293,6 @@ export default function ApplySchemePage() {
 
       {/* Footer */}
       <PortalFooter />
-
-      {/* Floating Sahayak & Voice Assistant Button */}
-      <FloatingSahayakButton
-        onOpenChat={() => {
-          setChatSchemeContext(null);
-          setStartWithVoice(false);
-          setIsNexconnChatOpen(true);
-        }}
-        onOpenVoice={() => {
-          setChatSchemeContext(null);
-          setStartWithVoice(true);
-          setIsNexconnChatOpen(true);
-        }}
-      />
 
       {/* Nexconn Live Chat Modal */}
       <NexconnChatModal
