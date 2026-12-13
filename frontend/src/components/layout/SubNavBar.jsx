@@ -34,7 +34,7 @@ export default function SubNavBar({ onOpenApply }) {
             className="flex items-center space-x-1.5 text-gray-200 hover:text-saffron font-medium whitespace-nowrap transition"
           >
             <SearchCheck className="w-3.5 h-3.5 text-saffron" />
-            <span>Track Application</span>
+            <span>Track Status</span>
           </Link>
         </div>
 

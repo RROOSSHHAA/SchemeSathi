@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Routes, Route, useNavigate } from 'react-router-dom';
 import TopHeader from './components/layout/TopHeader.jsx';
 import SubNavBar from './components/layout/SubNavBar.jsx';
@@ -21,7 +21,6 @@ import ApplicationTrackerPage from './pages/ApplicationTrackerPage.jsx';
 import FloatingSahayakButton from './components/chat/FloatingSahayakButton.jsx';
 import { getCurrentLanguage } from './services/languageService.js';
 import { MessageSquare } from 'lucide-react';
-import api from './services/api.js';
 
 function HomePage() {
   const navigate = useNavigate();
@@ -34,20 +33,7 @@ function HomePage() {
   const [activeApplyScheme, setActiveApplyScheme] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [currentLanguage, setCurrentLanguage] = useState(getCurrentLanguage());
-  const [backendHealth, setBackendHealth] = useState(null);
   const [notification, setNotification] = useState(null);
-
-  useEffect(() => {
-    api.get('/health')
-      .then((res) => {
-        if (res.success) {
-          setBackendHealth(res.data);
-        }
-      })
-      .catch((err) => {
-        console.warn('Backend API connection check:', err.message);
-      });
-  }, []);
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
@@ -113,15 +99,6 @@ function HomePage() {
       />
 
       <main className="max-w-7xl mx-auto px-6 sm:px-8 py-16 sm:py-24 flex-1 w-full space-y-14">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-govmuted bg-white px-5 py-3.5 rounded-lg border border-govborder">
-          <div className="flex items-center space-x-2.5">
-            <span className={`w-2.5 h-2.5 rounded-full ${backendHealth?.status === 'operational' ? 'bg-heritage-green animate-pulse' : 'bg-govwarning'}`}></span>
-            <span className="font-semibold text-navy">
-              Digital Service Engine: {backendHealth?.status === 'operational' ? 'Operational & Connected' : 'Connecting to Backend API...'}
-            </span>
-          </div>
-        </div>
-
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-7">
             <FeaturedSchemes 

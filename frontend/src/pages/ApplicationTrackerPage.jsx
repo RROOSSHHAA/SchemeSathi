@@ -194,7 +194,7 @@ export default function ApplicationTrackerPage() {
                 </>
               ) : (
                 <>
-                  <span>Track Application</span>
+                  <span>Track Status</span>
                   <ArrowRight className="w-4 h-4 text-saffron" />
                 </>
               )}

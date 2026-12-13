@@ -113,3 +113,66 @@ body {
 #google_translate_element {
   display: none !important;
 }
+
+/* Softly fluttering Indian Tricolour Odhani / Silk Ribbon Breeze */
+@keyframes odhaniFlutterA {
+  0% {
+    transform: translate3d(-10px, 6px, 0) scaleY(0.97) rotate(-0.6deg);
+  }
+  50% {
+    transform: translate3d(14px, -10px, 0) scaleY(1.03) rotate(0.5deg);
+  }
+  100% {
+    transform: translate3d(-6px, 4px, 0) scaleY(0.99) rotate(-0.3deg);
+  }
+}
+
+@keyframes odhaniFlutterB {
+  0% {
+    transform: translate3d(12px, -8px, 0) scaleY(1.02) rotate(0.5deg);
+  }
+  50% {
+    transform: translate3d(-12px, 10px, 0) scaleY(0.96) rotate(-0.6deg);
+  }
+  100% {
+    transform: translate3d(8px, -4px, 0) scaleY(1.01) rotate(0.3deg);
+  }
+}
+
+@keyframes odhaniFlutterC {
+  0% {
+    transform: translate3d(-8px, -6px, 0) scaleY(1.01) rotate(0.4deg);
+  }
+  50% {
+    transform: translate3d(16px, 8px, 0) scaleY(0.97) rotate(-0.5deg);
+  }
+  100% {
+    transform: translate3d(-10px, 5px, 0) scaleY(1.03) rotate(0.2deg);
+  }
+}
+
+.animate-odhani-saffron {
+  transform-origin: 50% 50%;
+  animation: odhaniFlutterA 11s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-odhani-white {
+  transform-origin: 50% 50%;
+  animation: odhaniFlutterB 13s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-odhani-green {
+  transform-origin: 50% 50%;
+  animation: odhaniFlutterC 15s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-odhani-saffron,
+  .animate-odhani-white,
+  .animate-odhani-green {
+    animation: none;
+  }
+}

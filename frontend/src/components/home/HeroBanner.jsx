@@ -9,6 +9,90 @@ export default function HeroBanner({ onOpenQuestionnaire }) {
       {/* Decorative Subtle Background Pattern */}
       <div className="absolute inset-0 opacity-5 pointer-events-none bg-[radial-gradient(#D6A45B_1px,transparent_1px)] [background-size:20px_20px]"></div>
 
+      {/* Softly Fluttering Indian Tricolour Odhani / Silk Ribbon Breeze (faded behind left text) */}
+      <div
+        className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0"
+        style={{
+          maskImage: 'linear-gradient(90deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.12) 34%, rgba(0,0,0,0.75) 54%, rgba(0,0,0,1) 76%, rgba(0,0,0,0.92) 100%)',
+          WebkitMaskImage: 'linear-gradient(90deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.12) 34%, rgba(0,0,0,0.75) 54%, rgba(0,0,0,1) 76%, rgba(0,0,0,0.92) 100%)'
+        }}
+        aria-hidden="true"
+      >
+        <svg
+          className="w-full h-full scale-[1.06]"
+          viewBox="0 0 1440 540"
+          preserveAspectRatio="none"
+        >
+          <defs>
+            {/* Saffron Sheer Silk Gradient */}
+            <linearGradient id="odhaniSaffronGrad" x1="0%" y1="60%" x2="100%" y2="20%">
+              <stop offset="0%" stopColor="#FF9933" stopOpacity="0.16" />
+              <stop offset="50%" stopColor="#FF9933" stopOpacity="0.30" />
+              <stop offset="100%" stopColor="#FF9933" stopOpacity="0.24" />
+            </linearGradient>
+
+            {/* White Sheer Silk Gradient */}
+            <linearGradient id="odhaniWhiteGrad" x1="0%" y1="65%" x2="100%" y2="25%">
+              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.12" />
+              <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.24" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.18" />
+            </linearGradient>
+
+            {/* Green Sheer Silk Gradient */}
+            <linearGradient id="odhaniGreenGrad" x1="0%" y1="70%" x2="100%" y2="30%">
+              <stop offset="0%" stopColor="#138808" stopOpacity="0.18" />
+              <stop offset="50%" stopColor="#138808" stopOpacity="0.34" />
+              <stop offset="100%" stopColor="#138808" stopOpacity="0.26" />
+            </linearGradient>
+          </defs>
+
+          {/* Saffron Floating Silk Fold */}
+          <g className="animate-odhani-saffron">
+            <path
+              fill="url(#odhaniSaffronGrad)"
+              d="M-60,340 C240,220 470,410 780,245 C1040,105 1230,190 1500,85 L1500,155 C1240,260 1045,175 785,315 C475,475 245,285 -60,400 Z"
+            />
+            <path
+              fill="none"
+              stroke="#FF9933"
+              strokeOpacity="0.40"
+              strokeWidth="1.5"
+              d="M-60,340 C240,220 470,410 780,245 C1040,105 1230,190 1500,85"
+            />
+          </g>
+
+          {/* White Intertwined Chiffon Veil Fold */}
+          <g className="animate-odhani-white">
+            <path
+              fill="url(#odhaniWhiteGrad)"
+              d="M-60,392 C250,275 495,465 805,300 C1065,162 1255,245 1500,145 L1500,215 C1260,315 1065,232 805,370 C495,530 250,340 -60,452 Z"
+            />
+            <path
+              fill="none"
+              stroke="#FFFFFF"
+              strokeOpacity="0.34"
+              strokeWidth="1.25"
+              d="M-60,392 C250,275 495,465 805,300 C1065,162 1255,245 1500,145"
+            />
+          </g>
+
+          {/* India Green Flowing Silk Fold */}
+          <g className="animate-odhani-green">
+            <path
+              fill="url(#odhaniGreenGrad)"
+              d="M-60,445 C265,330 520,515 830,355 C1090,220 1275,300 1500,205 L1500,275 C1280,370 1090,290 830,425 C520,580 265,395 -60,505 Z"
+            />
+            <path
+              fill="none"
+              stroke="#22C55E"
+              strokeOpacity="0.38"
+              strokeWidth="1.5"
+              d="M-60,505 C265,395 520,580 830,425 C1090,290 1280,370 1500,275"
+            />
+          </g>
+        </svg>
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
