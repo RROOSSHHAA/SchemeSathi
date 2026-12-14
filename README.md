@@ -1,4 +1,4 @@
-# SchemeSathi AI (योजनासाथी AI)
+# Scheme Saathi
 
 > **Discover Benefits. Understand Eligibility. Apply with Confidence.**  
 > *AI-Powered Citizen Welfare Scheme Discovery and Assistance Platform*
@@ -7,16 +7,16 @@
 
 ## 📌 Overview
 
-**SchemeSathi AI** is a secure, citizen-centric government welfare scheme discovery and eligibility assistance platform. India hosts thousands of central and state government welfare programs, but eligible citizens frequently miss out due to information fragmentation, complex eligibility rules, and opaque application procedures.
+**Scheme Saathi** is a secure, citizen-centric government welfare scheme discovery and eligibility assistance platform. India hosts thousands of central and state government welfare programs, but eligible citizens frequently miss out due to information fragmentation, complex eligibility rules, and opaque application procedures.
 
-SchemeSathi AI solves this through:
+Scheme Saathi solves this through:
 - **Demographic & Economic Profile Matching**: Evaluates criteria such as age, state, district, family income, student/farmer status, and occupation.
 - **Deterministic Eligibility Engine**: Evaluates criteria using clear logical rules (`LIKELY_MATCH`, `DOES_NOT_MATCH_KNOWN_CRITERIA`, `NEEDS_MORE_INFORMATION`, `NEEDS_SOURCE_VERIFICATION`) rather than relying on generative AI hallucinations for eligibility decisions.
 - **Official Source Citations**: Traceable links and verification timestamps from official government portals (`gov.in`, `nic.in`, `maharashtra.gov.in`).
 - **Step-by-Step Application Guidance**: Actionable document checklists and structured guides for official government portals.
 - **Privacy & Security**: Zero collection of sensitive financial credentials (Aadhaar OTPs, bank passwords, UPI PINs).
 
-> **Disclaimer**: SchemeSathi AI is an independent citizen assistance platform. It is not an official government agency and does not submit applications on behalf of citizens. All applications are directed to official government portals.
+> **Disclaimer**: Scheme Saathi is an independent citizen assistance platform. It is not an official government agency and does not submit applications on behalf of citizens. All applications are directed to official government portals.
 
 ---
 

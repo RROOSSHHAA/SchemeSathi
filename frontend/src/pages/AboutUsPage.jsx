@@ -38,7 +38,7 @@ export default function AboutUsPage() {
       icon: Cpu,
       title: '1. Deterministic Eligibility Engine',
       subtitle: 'Zero Generative Hallucination',
-      description: 'Unlike generic chatbots that guess scheme rules, SchemeSathi AI evaluates verified logical criteria (age, annual income, domicile, student/farmer status, and occupation) with strict mathematical outcomes: LIKELY_MATCH, DOES_NOT_MATCH, or NEEDS_MORE_INFO.'
+      description: 'Unlike generic chatbots that guess scheme rules, Scheme Saathi evaluates verified logical criteria (age, annual income, domicile, student/farmer status, and occupation) with strict mathematical outcomes: LIKELY_MATCH, DOES_NOT_MATCH, or NEEDS_MORE_INFO.'
     },
     {
       icon: MessageSquare,
@@ -62,7 +62,7 @@ export default function AboutUsPage() {
       icon: Landmark,
       title: '5. Jan Seva Kendra (CSC) Locator',
       subtitle: 'Bridging the Digital Divide',
-      description: 'For rural and elderly citizens facing biometric failures or lacking digital devices, SchemeSathi provides geolocation-based discovery of nearest Common Service Centers (CSC) for offline assisted filing.'
+      description: 'For rural and elderly citizens facing biometric failures or lacking digital devices, Scheme Saathi provides geolocation-based discovery of nearest Common Service Centers (CSC) for offline assisted filing.'
     },
     {
       icon: Scale,
@@ -102,11 +102,11 @@ export default function AboutUsPage() {
           </p>
 
           <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-navy leading-tight">
-            About SchemeSathi AI
+            About Scheme Saathi
           </h1>
 
-          <p className="text-base text-charcoal-light leading-relaxed max-w-[65ch]">
-            <strong>SchemeSathi AI</strong> is a citizen-centric, AI-assisted public service discovery and eligibility evaluation platform. India hosts thousands of central and state welfare programs, yet millions of eligible citizens miss out due to information fragmentation, complex departmental jargon, and lack of verified procedural guidance.
+          <p className="text-sm text-charcoal-light leading-relaxed max-w-[65ch]">
+            <strong>Scheme Saathi</strong> is a citizen-centric, AI-assisted public service discovery and eligibility evaluation platform. India hosts thousands of central and state welfare programs, yet millions of eligible citizens miss out due to information fragmentation, complex departmental jargon, and lack of verified procedural guidance.
           </p>
 
           <div className="pt-2 flex flex-wrap items-center gap-8">
@@ -168,7 +168,7 @@ export default function AboutUsPage() {
         <div className="bg-white p-8 sm:p-10 rounded-lg border border-govborder space-y-6">
           <h2 className="font-heading text-xl sm:text-2xl font-bold tracking-[-0.02em] text-navy flex items-center space-x-2">
             <Users className="w-5 h-5 text-heritage-green" />
-            <span>Who SchemeSathi AI Serves</span>
+            <span>Who Scheme Saathi Serves</span>
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
@@ -193,7 +193,7 @@ export default function AboutUsPage() {
             <span>Public Service Transparency Note</span>
           </div>
           <p className="text-charcoal-light leading-relaxed">
-            SchemeSathi AI is an independent, non-governmental public assistance technology project. We do not approve, sanction, or disburse welfare funds. All statutory applications are finalized exclusively through authorized government portals (<code>.gov.in</code>, <code>.nic.in</code>, <code>maharashtra.gov.in</code>).
+            Scheme Saathi is an independent, non-governmental public assistance technology project. We do not approve, sanction, or disburse welfare funds. All statutory applications are finalized exclusively through authorized government portals (<code>.gov.in</code>, <code>.nic.in</code>, <code>maharashtra.gov.in</code>).
           </p>
         </div>
 

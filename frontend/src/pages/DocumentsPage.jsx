@@ -202,37 +202,36 @@ export default function DocumentsPage() {
       <main className="max-w-[1440px] mx-auto px-3 sm:px-4 py-10 sm:py-14 flex-1 w-full space-y-12">
         
         {/* Open-Canvas Header */}
-        <div className="pb-10 border-b border-govborder flex flex-col md:flex-row md:items-end justify-between gap-8">
-          <div className="space-y-3">
-            <p className="text-xs font-bold text-navy uppercase tracking-widest">
-              Standard Verification Manual
-            </p>
+        <div className="pb-10 border-b border-govborder space-y-5">
+          <p className="text-xs font-bold text-navy uppercase tracking-widest">
+            Standard Verification Manual
+          </p>
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-navy">
               Documents Required for Government Schemes
             </h1>
-            <p className="text-base text-charcoal-light max-w-[60ch] leading-relaxed">
-              Complete reference directory of essential identification, income, category, land, and business certificates required across Central and Maharashtra welfare schemes.
-            </p>
+            <div className="flex flex-wrap items-center gap-3 shrink-0 self-start lg:self-auto">
+              <a 
+                href="https://www.digilocker.gov.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2.5 bg-white hover:bg-alabaster-dark border border-govborder text-navy rounded-lg text-sm font-semibold inline-flex items-center space-x-1.5 transition"
+              >
+                <span>DigiLocker Portal</span>
+                <ExternalLink className="w-3.5 h-3.5 text-navy" />
+              </a>
+              <button
+                onClick={() => setIsNexconnChatOpen(true)}
+                className="px-5 py-2.5 bg-navy hover:bg-navy-light text-white rounded-lg text-sm font-semibold inline-flex items-center space-x-1.5 transition cursor-pointer"
+              >
+                <MessageSquare className="w-3.5 h-3.5 text-saffron" />
+                <span>Ask Document Sahayak</span>
+              </button>
+            </div>
           </div>
-
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <a 
-              href="https://www.digilocker.gov.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2.5 bg-white hover:bg-alabaster-dark border border-govborder text-navy rounded-lg text-sm font-semibold inline-flex items-center space-x-1.5 transition"
-            >
-              <span>DigiLocker Portal</span>
-              <ExternalLink className="w-3.5 h-3.5 text-navy" />
-            </a>
-            <button
-              onClick={() => setIsNexconnChatOpen(true)}
-              className="px-5 py-2.5 bg-navy hover:bg-navy-light text-white rounded-lg text-sm font-semibold inline-flex items-center space-x-1.5 transition cursor-pointer"
-            >
-              <MessageSquare className="w-3.5 h-3.5 text-saffron" />
-              <span>Ask Document Sahayak</span>
-            </button>
-          </div>
+          <p className="text-sm text-charcoal-light max-w-[60ch] leading-relaxed">
+            Complete reference directory of essential identification, income, category, land, and business certificates required across Central and Maharashtra welfare schemes.
+          </p>
         </div>
 
         {/* Categories of Documents */}

@@ -168,7 +168,7 @@ export default function ApplicationTrackerPage() {
           <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-navy">
             Track Government Scheme Application
           </h1>
-          <p className="text-base text-charcoal-light max-w-[60ch] leading-relaxed">
+          <p className="text-sm text-charcoal-light max-w-[60ch] leading-relaxed">
             Track application progress, upcoming verification deadlines, Aadhaar NPCI seeding readiness, and sanction updates across Central and State portals.
           </p>
 

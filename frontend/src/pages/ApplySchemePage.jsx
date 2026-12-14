@@ -62,31 +62,28 @@ export default function ApplySchemePage() {
       <main className="max-w-[1440px] mx-auto px-3 sm:px-4 py-10 sm:py-14 flex-1 w-full space-y-12">
         
         {/* Open-Canvas Header */}
-        <div className="pb-10 border-b border-govborder flex flex-col md:flex-row md:items-end justify-between gap-8">
-          <div className="min-w-0">
-            <p className="text-xs font-bold text-navy uppercase tracking-widest mb-2">
-              Official Government Scheme Application Portal
-            </p>
+        <div className="pb-10 border-b border-govborder space-y-5">
+          <p className="text-xs font-bold text-navy uppercase tracking-widest">
+            Official Government Scheme Application Portal
+          </p>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-navy">
               Apply for Welfare Schemes
             </h1>
-            <p className="text-base text-charcoal-light mt-3 max-w-[60ch] leading-relaxed">
-              Enter your details, select your welfare category (Education, Loans, Healthcare, Farmers, Women), and access official government portals directly.
-            </p>
-          </div>
-
-          <div className="flex items-center space-x-2 shrink-0">
             <button
               onClick={() => {
                 setChatSchemeContext(null);
                 setIsNexconnChatOpen(true);
               }}
-              className="px-5 py-2.5 bg-navy hover:bg-navy-light text-white text-sm font-semibold rounded-lg flex items-center space-x-2 transition cursor-pointer"
+              className="px-5 py-2.5 bg-navy hover:bg-navy-light text-white text-sm font-semibold rounded-lg flex items-center space-x-2 transition cursor-pointer shrink-0 self-start sm:self-auto"
             >
               <MessageSquare className="w-4 h-4 text-saffron" />
               <span>Live Sahayak Desk</span>
             </button>
           </div>
+          <p className="text-sm text-charcoal-light max-w-[60ch] leading-relaxed">
+            Enter your details, select your welfare category (Education, Loans, Healthcare, Farmers, Women), and access official government portals directly.
+          </p>
         </div>
 
         {/* Section 1: Form Inputs */}

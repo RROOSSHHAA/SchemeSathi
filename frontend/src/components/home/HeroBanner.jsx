@@ -5,7 +5,7 @@ import indianCitizensImage from '../../../../images/indians.webp';
 
 export default function HeroBanner({ onOpenQuestionnaire }) {
   return (
-    <section className="bg-gradient-to-r from-navy via-navy to-[#0F233D] text-white relative overflow-hidden py-14 sm:py-18 lg:py-24 border-b-4 border-saffron">
+    <section className="bg-gradient-to-r from-navy via-navy to-[#0F233D] text-white relative overflow-hidden min-h-[calc(100vh-68px)] flex items-center py-14 sm:py-20 border-b-4 border-saffron">
       {/* Decorative Subtle Background Pattern */}
       <div className="absolute inset-0 opacity-5 pointer-events-none bg-[radial-gradient(#E09547_1px,transparent_1px)] [background-size:20px_20px]"></div>
 
@@ -93,7 +93,7 @@ export default function HeroBanner({ onOpenQuestionnaire }) {
         </svg>
       </div>
 
-      <div className="max-w-[1440px] mx-auto px-3 sm:px-4 relative z-10">
+      <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-4 relative z-10">
         <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
           {/* Left Text & Action Column with Generous Negative Space */}
@@ -118,11 +118,11 @@ export default function HeroBanner({ onOpenQuestionnaire }) {
               </button>
             </div>
 
-            <div className="pt-2 space-y-2.5">
-              <p className="font-heading text-base sm:text-lg font-semibold text-gray-100 tracking-wide">
-                Secure, Transparent, and Efficient Governance.
+            <div className="pt-2 space-y-3.5">
+              <p className="font-heading text-base sm:text-lg font-bold text-white tracking-wide">
+                Secure &bull; Transparent &bull; Efficient Governance.
               </p>
-              <p className="text-sm sm:text-base text-gray-300 max-w-[60ch] leading-relaxed">
+              <p className="text-xs sm:text-sm text-gray-300 max-w-[58ch] leading-relaxed">
                 Empowering Indian citizens with deterministic scheme eligibility verification, official gov.in source citations, and verified step-by-step application guidance.
               </p>
             </div>

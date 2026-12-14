@@ -74,7 +74,7 @@ export default function EmblemLogo({ className = "w-11 h-14", textColor = "text-
           {subtitle}
         </span>
         <span className="text-[10px] sm:text-[11px] text-saffron font-medium tracking-wider uppercase mt-0.5">
-          SchemeSathi AI • Citizen Services Portal
+          Scheme Saathi • Citizen Services Portal
         </span>
       </div>
     </div>

@@ -96,7 +96,7 @@ export default function SchemeDetailModal({ scheme, onClose, onCheckEligibility,
           <div className="bg-amber-50 border border-govwarning/30 p-3 rounded flex items-start space-x-2 text-xs text-govwarning">
             <ShieldAlert className="w-4 h-4 text-govwarning flex-shrink-0 mt-0.5" />
             <p className="leading-relaxed">
-              SchemeSathi AI provides assistance and eligibility evaluation only. Applications must be officially filed on the authorized government portal:
+              Scheme Saathi provides assistance and eligibility evaluation only. Applications must be officially filed on the authorized government portal:
             </p>
           </div>
         </div>

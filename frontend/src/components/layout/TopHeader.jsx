@@ -23,24 +23,24 @@ export default function TopHeader({ searchQuery, setSearchQuery, onSearchSubmit,
   return (
     <header className="bg-navy text-white border-b border-navy-light/40 sticky top-0 z-50 shadow-md">
       {/* Main Header Container */}
-      <div className="max-w-[1440px] mx-auto px-3 sm:px-4 py-3.5 sm:py-4">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-4 py-2 sm:py-2.5">
         <div className="flex items-center justify-between gap-4">
           
           {/* Left Brand: State Emblem of India with Satyameva Jayate (Static non-link brand block) */}
-          <div className="flex items-center py-0.5 shrink-0 select-none">
-            <div className="flex items-center space-x-3">
+          <div className="flex items-center shrink-0 select-none">
+            <div className="flex items-center space-x-2.5">
               <img
                 src="/assets/satyameva-jayate.webp"
                 alt="Satyameva Jayate"
-                className="w-10 h-14 sm:w-12 sm:h-16 object-contain bg-white rounded-md p-1"
+                className="w-9 h-11 sm:w-10 sm:h-12 object-contain bg-white rounded-md p-0.5"
               />
               <div className="flex flex-col leading-tight">
                 {activeLang !== 'en' && (
                   <span className="font-heading text-base sm:text-lg font-bold tracking-tight text-white">भारत सरकार</span>
                 )}
-                <span className="font-heading text-sm sm:text-base font-bold tracking-wide text-white whitespace-nowrap">Government of India</span>
+                <span className="font-heading text-sm sm:text-base font-bold tracking-wide text-white whitespace-nowrap">Scheme Saathi</span>
                 <span className="text-[10px] sm:text-[11px] text-saffron font-medium tracking-wider uppercase mt-0.5 whitespace-nowrap">
-                  SchemeSathi AI • Citizen Services Portal
+                  Government of India
                 </span>
               </div>
             </div>

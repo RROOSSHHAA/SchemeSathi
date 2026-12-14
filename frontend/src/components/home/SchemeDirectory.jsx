@@ -327,32 +327,29 @@ export default function SchemeDirectory({ onOpenQuestionnaire }) {
     <main className="max-w-[1440px] mx-auto w-full px-3 sm:px-4 py-10 sm:py-14 space-y-12">
       
       {/* Open-Canvas Header */}
-      <div className="pb-10 border-b border-govborder flex flex-col md:flex-row md:items-end justify-between gap-8">
-        <div>
-          <p className="text-xs font-bold text-navy uppercase tracking-widest">
-            Official Directory • {schemeCatalog.length} Verified Schemes
-          </p>
-          <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-navy mt-2">
+      <div className="pb-10 border-b border-govborder space-y-5">
+        <p className="text-xs font-bold text-navy uppercase tracking-widest">
+          Official Directory • {schemeCatalog.length} Verified Schemes
+        </p>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-navy">
             {categoryTitles[category] || 'All Verified Government Schemes'}
           </h1>
-          <p className="text-base text-charcoal-light mt-3 max-w-[60ch] leading-relaxed">
-            Browse official welfare schemes from Central and Maharashtra state departments with verified eligibility rules and direct portal application links.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
           <button
             onClick={onOpenQuestionnaire}
-            className="bg-navy hover:bg-navy-light text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition cursor-pointer"
+            className="bg-navy hover:bg-navy-light text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition cursor-pointer shrink-0 self-start sm:self-auto"
           >
             Check Eligibility
           </button>
         </div>
+        <p className="text-sm text-charcoal-light max-w-[60ch] leading-relaxed">
+          Browse official welfare schemes from Central and Maharashtra state departments with verified eligibility rules and direct portal application links.
+        </p>
       </div>
 
-      {/* Filter Chips with Real-Time Counters */}
+      {/* Filter Chips with Real-Time Counters (Aligned Edge-to-Edge) */}
       <div className="space-y-5">
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap lg:flex-nowrap items-center gap-2.5 w-full">
           {[
             ['', `All Schemes (${categoryCounts.all})`],
             ['education', `Education (${categoryCounts.education})`],
@@ -368,7 +365,7 @@ export default function SchemeDirectory({ onOpenQuestionnaire }) {
                 ...(val ? { cat: val } : {}),
                 ...(query ? { q: query } : {})
               })}
-              className={`px-4 py-2 rounded-lg border text-xs font-semibold transition cursor-pointer ${
+              className={`flex-auto text-center whitespace-nowrap px-4 py-2 rounded-lg border text-xs font-semibold transition cursor-pointer ${
                 category === val 
                   ? 'bg-navy text-white border-navy' 
                   : 'bg-white text-charcoal border-govborder hover:border-navy hover:text-navy'

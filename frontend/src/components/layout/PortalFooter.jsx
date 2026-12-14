@@ -18,7 +18,7 @@ export default function PortalFooter() {
               />
               <div>
                 <h3 className="font-heading text-sm font-bold text-white tracking-wide">
-                  SchemeSathi AI
+                  Scheme Saathi
                 </h3>
                 <p className="text-[11px] text-saffron uppercase tracking-wider">
                   Citizen Welfare Discovery &amp; Source Verification
@@ -79,7 +79,7 @@ export default function PortalFooter() {
         {/* Bottom Legal & Security Disclaimer */}
         <div className="pt-8 space-y-2 text-left text-xs text-gray-400">
           <p className="text-gray-300 font-medium">
-            © 2026 SchemeSathi AI • Citizen Services Assistance Portal.
+            © 2026 Scheme Saathi • Citizen Services Assistance Portal.
           </p>
           <p className="leading-relaxed max-w-4xl">
             We strictly do not collect Aadhaar OTPs, bank passwords, or UPI PINs. Official applications are governed exclusively by authorized government departments.
