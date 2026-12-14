@@ -101,7 +101,7 @@ export default function AboutUsPage() {
             Project Mission &amp; Technical Architecture
           </p>
 
-          <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-navy leading-tight">
+          <h1 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-navy leading-tight">
             About Scheme Saathi
           </h1>
 

@@ -9,8 +9,6 @@ import {
   CheckCircle2, 
   FileText, 
   ShieldCheck, 
-  Sparkles, 
-  Building2, 
   MessageSquare,
   ArrowRight,
   Info,
@@ -67,7 +65,7 @@ export default function ApplySchemePage() {
             Official Government Scheme Application Portal
           </p>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-navy">
+            <h1 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-navy">
               Apply for Welfare Schemes
             </h1>
             <button
@@ -89,9 +87,8 @@ export default function ApplySchemePage() {
         {/* Section 1: Form Inputs */}
         <div className="space-y-8">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-govborder pb-4">
-            <h2 className="font-heading text-base sm:text-lg font-bold text-navy flex items-center space-x-2">
-              <Sparkles className="w-4 h-4 text-saffron shrink-0" />
-              <span>Step 1: Enter Citizen Details &amp; Choose &quot;Scheme For&quot;</span>
+            <h2 className="font-heading text-xl sm:text-2xl font-bold tracking-[-0.02em] text-navy">
+              Step 1: Enter Citizen Details &amp; Choose &quot;Scheme For&quot;
             </h2>
             <span className="text-xs text-heritage-green font-medium flex items-center space-x-1">
               <ShieldCheck className="w-3.5 h-3.5" />
@@ -188,9 +185,8 @@ export default function ApplySchemePage() {
         {/* Section 2: Schemes Cards with Clickable Official Links */}
         <div className="space-y-8">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-govborder pb-4">
-            <h2 className="font-heading text-base sm:text-lg font-bold text-navy flex items-center space-x-2">
-              <Building2 className="w-4 h-4 text-heritage-green shrink-0" />
-              <span>Step 2: Official Government Schemes &amp; Direct Links</span>
+            <h2 className="font-heading text-xl sm:text-2xl font-bold tracking-[-0.02em] text-navy">
+              Step 2: Official Government Schemes &amp; Direct Links
             </h2>
             <span className="text-xs text-govmuted font-mono">
               Traceable .gov.in portals

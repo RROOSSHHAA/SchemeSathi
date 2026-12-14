@@ -165,7 +165,7 @@ export default function ApplicationTrackerPage() {
             </span>
           </div>
 
-          <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-navy">
+          <h1 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-navy">
             Track Government Scheme Application
           </h1>
           <p className="text-sm text-charcoal-light max-w-[60ch] leading-relaxed">

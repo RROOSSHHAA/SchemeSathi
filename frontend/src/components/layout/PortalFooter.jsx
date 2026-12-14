@@ -12,9 +12,9 @@ export default function PortalFooter() {
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center space-x-3">
               <img
-                src="/assets/satyameva-jayate.webp"
-                alt="Satyameva Jayate emblem"
-                className="h-14 w-auto object-contain bg-white rounded-md p-1"
+                src="/assets/scheme-saathi-logo.png"
+                alt="Scheme Saathi logo"
+                className="w-14 h-14 aspect-square object-cover rounded-lg border border-white/20 shrink-0"
               />
               <div>
                 <h3 className="font-heading text-sm font-bold text-white tracking-wide">

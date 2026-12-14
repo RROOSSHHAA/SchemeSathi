@@ -207,7 +207,7 @@ export default function DocumentsPage() {
             Standard Verification Manual
           </p>
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-navy">
+            <h1 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-navy">
               Documents Required for Government Schemes
             </h1>
             <div className="flex flex-wrap items-center gap-3 shrink-0 self-start lg:self-auto">
