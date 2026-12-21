@@ -22,17 +22,17 @@ Scheme Saathi solves this through:
 
 ## 🏛️ UI/UX Design System
 
-Designed in accordance with modern Indian digital public service aesthetics:
-- **Primary (Ashoka Navy)**: `#142B4A`
-- **Secondary (Muted Saffron)**: `#E09547`
-- **Accent (Heritage Green)**: `#28634A`
-- **Background (Warm Alabaster)**: `#F9F7F3`
-- **Text (Charcoal Slate)**: `#30343B`
-- **Borders & Dividers**: `#DEDCD4`
-- **Muted Text**: `#737982`
-- **Success**: `#28634A`
-- **Warning**: `#B47A29`
-- **Error**: `#A33A32`
+Designed with a clean **Civic Sapphire & Cloud White** Bento and Split Editorial UI system tailored for Indian public service clarity:
+- **Primary Text & Deep Civic Base (`navy` / `charcoal`)**: `#0F172A` (dark `#020617`)
+- **Primary Brand Accent (`sapphire`)**: `#1E40AF` (hover `#1E3A8A`, light `#2563EB`, soft `#EFF6FF`) — Primary CTAs, active navigation, and interactive accents
+- **Verified & Key Metrics (`teal` / `govsuccess`)**: `#0F766E` (light `#14B8A6`, dark `#115E59`, soft `#F0FDFA`)
+- **National Tricolour Accents**: `#FF9933` (Saffron), `#FFFFFF` (White), `#138808` (India Green) — Top header accent bar, subtle orbital arcs, and animated tricolour wave ribbons
+- **Canvas & Card Surfaces (`alabaster`)**: `#F8FAFC` (Cloud White background), `#FFFFFF` (flat `12px` cards with `shadow-sm`), `#F1F5F9` (soft slate surface)
+- **Borders & Dividers (`govborder`)**: `#CBD5E1` (1px solid hairline borders)
+- **Secondary & Muted Text (`charcoal-light` / `govmuted`)**: `#475569` / `#64748B`
+- **Warning (`govwarning`)**: `#B45309`
+- **Error (`goverror`)**: `#B91C1C`
+- **Typography**: `Plus Jakarta Sans` for headings (`-0.02em` tracking) and `Inter` for body copy (`16px`, `1.625` line-height)
 
 ---
 
@@ -40,10 +40,10 @@ Designed in accordance with modern Indian digital public service aesthetics:
 
 | Layer | Technology |
 |---|---|
-| **Frontend** | React 18, Vite, Tailwind CSS, React Router DOM, Axios, Lucide React, React Hook Form, Zod |
+| **Frontend** | React 18, Vite, Tailwind CSS, React Router DOM, Axios, Lucide React, React Hook Form, Zod, Nexconn Chat SDK (`@nexconn/chat`, `@nexconn/engine`), `india-states-districts` |
 | **Backend** | Node.js, Express.js, Helmet, CORS, Express Rate Limit, Zod, bcryptjs, jsonwebtoken, dotenv |
-| **Database & Auth** | Supabase PostgreSQL, Supabase Auth, Row Level Security (RLS) |
-| **Integrations** | SerpAPI, You.com API, Ollama (Local LLM), Nexconn Chat SDK |
+| **Database & Auth** | Supabase PostgreSQL (`@supabase/supabase-js`), Supabase Auth, Row Level Security (RLS) |
+| **Integrations** | SerpAPI, You.com API, Ollama (Local LLM), Nexconn Sahayak Assistant |
 
 ---
 
@@ -55,12 +55,9 @@ SchemeSathi/
 │   ├── migrations/               # Supabase SQL migrations (profiles, schemes, rules, etc.)
 │   ├── src/
 │   │   ├── config/              # Environment & Supabase client initialization
-│   │   ├── controllers/         # Express route handlers
 │   │   ├── middleware/          # Helmet, rate-limiting, error handling, auth
-│   │   ├── routes/              # Health, auth, profiles, schemes, eligibility
-│   │   ├── services/            # Eligibility engine, SerpAPI, You.com, AI RAG, Citations
-│   │   ├── utils/               # Sanitizers, response helpers
-│   │   ├── validators/          # Zod request schemas
+│   │   ├── routes/              # Health, schemes, chat, application tracker & document vault
+│   │   ├── services/            # Chat intent, Nexconn, SerpAPI, You.com, Q&A & official sources
 │   │   ├── app.js               # Express application configuration
 │   │   └── server.js            # Server entrypoint
 │   ├── tests/                   # Automated tests
@@ -68,16 +65,20 @@ SchemeSathi/
 │   └── package.json
 │
 ├── frontend/
-│   ├── public/                  # Static assets
+│   ├── public/
+│   │   ├── assets/              # Official emblems, Scheme Saathi logo & hero visual
+│   │   └── data/                # Static welfare directory data
 │   ├── src/
-│   │   ├── components/          # Reusable UI widgets & forms
-│   │   ├── context/             # Auth & citizen profile state
-│   │   ├── hooks/               # Custom hooks
-│   │   ├── layouts/             # Government portal header/footer layouts
-│   │   ├── pages/               # Landing, Questionnaire, Schemes, Dashboard, Admin
-│   │   ├── routes/              # App router
-│   │   ├── services/            # Axios API client
-│   │   ├── styles/              # Tailwind CSS & theme tokens
+│   │   ├── components/
+│   │   │   ├── apply/           # Scheme application modal & guided steps
+│   │   │   ├── chat/            # Sahayak chatbot widget & floating launcher
+│   │   │   ├── common/          # Shared UI helpers
+│   │   │   ├── home/            # HeroBanner, FeaturedSchemes, Directories, Notices, Modals
+│   │   │   └── layout/          # Deep Civic Sapphire TopHeader & PortalFooter
+│   │   ├── data/                # Local fallback datasets
+│   │   ├── pages/               # ApplySchemePage, DocumentsPage, ApplicationTrackerPage, AboutUsPage
+│   │   ├── services/            # Axios API client & multi-language service
+│   │   ├── styles/              # Tailwind CSS, CSS custom properties & tricolour animations
 │   │   ├── App.jsx              # Main routing application
 │   │   └── main.jsx             # React entrypoint
 │   ├── .env.example             # Frontend configuration template
