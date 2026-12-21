@@ -324,20 +324,20 @@ export default function SchemeDirectory({ onOpenQuestionnaire }) {
   };
 
   return (
-    <main className="max-w-[1440px] mx-auto w-full px-3 sm:px-4 py-10 sm:py-14 space-y-12">
+    <main className="max-w-7xl mx-auto w-full px-6 sm:px-8 py-20 space-y-16">
       
       {/* Open-Canvas Header */}
-      <div className="pb-10 border-b border-govborder space-y-5">
-        <p className="text-xs font-bold text-navy uppercase tracking-widest">
+      <div className="pb-12 border-b border-govborder space-y-5">
+        <p className="text-xs font-bold text-teal uppercase tracking-widest">
           Official Directory • {schemeCatalog.length} Verified Schemes
         </p>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <h1 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-navy">
+          <h1 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-charcoal border-l-4 border-sapphire pl-4">
             {categoryTitles[category] || 'All Verified Government Schemes'}
           </h1>
           <button
             onClick={onOpenQuestionnaire}
-            className="bg-navy hover:bg-navy-light text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition cursor-pointer shrink-0 self-start sm:self-auto"
+            className="bg-sapphire hover:bg-sapphire-dark text-white font-semibold px-5 py-2.5 rounded-xl shadow-sm text-sm transition cursor-pointer shrink-0 self-start sm:self-auto"
           >
             Check Eligibility
           </button>
@@ -365,10 +365,10 @@ export default function SchemeDirectory({ onOpenQuestionnaire }) {
                 ...(val ? { cat: val } : {}),
                 ...(query ? { q: query } : {})
               })}
-              className={`flex-auto text-center whitespace-nowrap px-4 py-2 rounded-lg border text-xs font-semibold transition cursor-pointer ${
+              className={`flex-auto text-center whitespace-nowrap px-4 py-2 rounded-xl border text-xs font-semibold transition cursor-pointer ${
                 category === val 
-                  ? 'bg-navy text-white border-navy' 
-                  : 'bg-white text-charcoal border-govborder hover:border-navy hover:text-navy'
+                  ? 'bg-sapphire text-white border-sapphire shadow-sm' 
+                  : 'bg-white text-charcoal border-govborder hover:border-sapphire hover:text-sapphire'
               }`}
             >
               {label}
@@ -379,14 +379,14 @@ export default function SchemeDirectory({ onOpenQuestionnaire }) {
         {/* Showing Count Status Bar */}
         <div className="flex items-center justify-between text-xs text-govmuted pb-4 border-b border-govborder">
           <span>
-            Showing <strong className="text-navy">{filtered.length}</strong> of <strong className="text-navy">{schemeCatalog.length}</strong> schemes
-            {category && <span> in <strong className="text-navy">{category.toUpperCase()}</strong></span>}
-            {query && <span> matching &quot;<strong className="text-navy">{query}</strong>&quot;</span>}
+            Showing <strong className="text-teal font-semibold">{filtered.length}</strong> of <strong className="text-teal font-semibold">{schemeCatalog.length}</strong> schemes
+            {category && <span> in <strong className="text-charcoal">{category.toUpperCase()}</strong></span>}
+            {query && <span> matching &quot;<strong className="text-charcoal">{query}</strong>&quot;</span>}
           </span>
           {query && (
             <button 
               onClick={() => setSearchParams(category ? { cat: category } : {})}
-              className="text-navy hover:text-saffron-dark underline font-semibold cursor-pointer"
+              className="text-sapphire hover:text-sapphire-dark underline font-semibold cursor-pointer"
             >
               Clear Search
             </button>
@@ -399,23 +399,23 @@ export default function SchemeDirectory({ onOpenQuestionnaire }) {
         {filtered.map((scheme) => (
           <article 
             key={scheme.id || scheme.name} 
-            className="bg-white border border-govborder rounded-lg p-8 transition-colors flex flex-col justify-between space-y-6 hover:border-navy/40 min-w-0"
+            className="bg-white border border-govborder rounded-xl shadow-sm p-8 transition-colors flex flex-col justify-between space-y-6 hover:border-sapphire/40 min-w-0"
           >
             <div className="space-y-5">
               
               {/* Category & Verified Label */}
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold text-navy uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-sapphire uppercase tracking-wider">
                   {scheme.category}
                 </span>
-                <span className="text-[11px] font-medium text-heritage-green">
+                <span className="text-[11px] font-semibold text-teal bg-teal-soft border border-teal/25 px-2.5 py-0.5 rounded-full">
                   Verified Official Source
                 </span>
               </div>
 
               {/* Title & Department */}
               <div>
-                <h2 className="font-heading text-lg sm:text-xl font-bold text-navy tracking-[-0.02em] leading-snug">
+                <h2 className="font-heading text-lg sm:text-xl font-bold text-charcoal tracking-[-0.02em] leading-snug">
                   {scheme.name}
                 </h2>
                 {scheme.department && (
@@ -433,10 +433,10 @@ export default function SchemeDirectory({ onOpenQuestionnaire }) {
               {/* Key Benefits */}
               {scheme.benefits && (
                 <div className="space-y-1 text-sm">
-                  <span className="font-semibold text-navy text-xs block">
+                  <span className="font-semibold text-charcoal text-xs block">
                     Key Benefits
                   </span>
-                  <p className="text-charcoal leading-relaxed">
+                  <p className="text-charcoal-light leading-relaxed">
                     {scheme.benefits}
                   </p>
                 </div>
@@ -445,7 +445,7 @@ export default function SchemeDirectory({ onOpenQuestionnaire }) {
               {/* Eligibility Criteria */}
               {scheme.eligibility && (
                 <div className="space-y-1 text-sm">
-                  <span className="font-semibold text-navy text-xs block">
+                  <span className="font-semibold text-charcoal text-xs block">
                     Eligibility Criteria
                   </span>
                   <p className="text-charcoal-light leading-relaxed">
@@ -457,7 +457,7 @@ export default function SchemeDirectory({ onOpenQuestionnaire }) {
               {/* Required Documents Checklist (Clean inline separated list) */}
               {scheme.documents && scheme.documents.length > 0 && (
                 <div className="space-y-1 text-xs">
-                  <span className="font-semibold text-navy block">
+                  <span className="font-semibold text-charcoal block">
                     Required Documents
                   </span>
                   <p className="text-govmuted leading-relaxed">
@@ -474,7 +474,7 @@ export default function SchemeDirectory({ onOpenQuestionnaire }) {
                 href={scheme.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center text-sm font-semibold text-navy hover:text-saffron-dark transition"
+                className="inline-flex items-center text-sm font-semibold text-sapphire hover:text-sapphire-dark transition"
               >
                 <span>Visit Official Portal</span>
                 <ExternalLink className="w-3.5 h-3.5 ml-1.5" />
@@ -482,7 +482,7 @@ export default function SchemeDirectory({ onOpenQuestionnaire }) {
 
               <Link
                 to="/questionnaire"
-                className="text-sm font-semibold text-navy hover:text-saffron-dark transition"
+                className="text-sm font-semibold text-sapphire hover:text-sapphire-dark transition"
               >
                 Apply online →
               </Link>
@@ -493,13 +493,13 @@ export default function SchemeDirectory({ onOpenQuestionnaire }) {
       </div>
 
       {filtered.length === 0 && (
-        <div className="bg-white p-12 rounded-2xl border border-govborder text-center space-y-3">
+        <div className="bg-white p-12 rounded-xl border border-govborder shadow-sm text-center space-y-3">
           <p className="text-sm font-semibold text-charcoal">
             No government schemes found matching your search.
           </p>
           <button
             onClick={() => setSearchParams({})}
-            className="px-4 py-2 bg-navy text-white text-xs font-bold rounded-lg"
+            className="px-4 py-2 bg-sapphire hover:bg-sapphire-dark text-white text-xs font-bold rounded-xl shadow-sm transition cursor-pointer"
           >
             View All {schemeCatalog.length} Schemes
           </button>

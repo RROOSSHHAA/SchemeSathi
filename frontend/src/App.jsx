@@ -86,8 +86,8 @@ function HomePage() {
       />
 
       {notification && (
-        <div className="bg-saffron text-navy px-4 py-2.5 text-xs font-semibold text-center border-b border-navy/20 animate-fade-in flex items-center justify-center space-x-2">
-          <Bell className="w-4 h-4 text-navy shrink-0" />
+        <div className="bg-sapphire-soft text-sapphire px-4 py-2.5 text-xs font-semibold text-center border-b border-sapphire/20 animate-fade-in flex items-center justify-center space-x-2">
+          <Bell className="w-4 h-4 text-sapphire shrink-0" />
           <span>{notification}</span>
         </div>
       )}
@@ -96,8 +96,8 @@ function HomePage() {
         onOpenQuestionnaire={() => setIsQuestionnaireOpen(true)} 
       />
 
-      <main className="max-w-[1440px] mx-auto px-3 sm:px-4 py-12 sm:py-16 flex-1 w-full space-y-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <main className="max-w-7xl mx-auto px-6 sm:px-8 py-20 flex-1 w-full space-y-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <div className="lg:col-span-7">
             <FeaturedSchemes 
               onSelectScheme={(scheme) => setSelectedScheme(scheme)} 

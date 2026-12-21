@@ -38,13 +38,13 @@ export default function ApplySchemeModal({ isOpen, onClose, onOpenChat }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-fade-in">
-      <div className="bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col border border-govborder overflow-hidden">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-charcoal/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
+      <div className="bg-white rounded-xl shadow-sm w-full max-w-4xl max-h-[90vh] flex flex-col border border-govborder overflow-hidden">
         
         {/* Header */}
-        <div className="bg-navy text-white px-5 py-4 flex items-center justify-between border-b-2 border-saffron">
+        <div className="bg-sapphire text-white px-6 py-4 flex items-center justify-between border-b border-sapphire-dark">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-lg bg-saffron/20 border border-saffron flex items-center justify-center text-saffron font-bold text-sm">
+            <div className="w-10 h-10 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center text-white font-bold text-sm">
               GOV
             </div>
             <div>
@@ -52,11 +52,11 @@ export default function ApplySchemeModal({ isOpen, onClose, onOpenChat }) {
                 <h2 className="font-heading text-base sm:text-lg font-bold tracking-[-0.02em] text-white">
                   Apply for Government Scheme
                 </h2>
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-heritage-green text-white uppercase">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-teal text-white uppercase">
                   Verified Portals
                 </span>
               </div>
-              <p className="text-xs text-gray-300">
+              <p className="text-xs text-blue-100">
                 Official Directory of Central & Maharashtra State Welfare Programs with Direct Application Links
               </p>
             </div>
@@ -80,10 +80,10 @@ export default function ApplySchemeModal({ isOpen, onClose, onOpenChat }) {
         )}
 
         {/* Modal Scrollable Body */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 bg-alabaster/30">
+        <div className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-8 bg-alabaster">
           
           {/* Section 1: Citizen Input Form */}
-          <div className="bg-white p-4 sm:p-5 rounded-xl border border-govborder shadow-xs space-y-4">
+          <div className="bg-white p-6 sm:p-7 rounded-xl border border-govborder space-y-5">
             <div className="flex items-center justify-between border-b border-govborder pb-2.5">
               <h3 className="text-xs sm:text-sm font-bold text-navy uppercase tracking-wider flex items-center space-x-2">
                 <Sparkles className="w-4 h-4 text-saffron" />
@@ -188,11 +188,11 @@ export default function ApplySchemeModal({ isOpen, onClose, onOpenChat }) {
             </div>
 
             {/* Schemes Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {schemesList.map((scheme) => (
                 <div 
                   key={scheme.id}
-                  className="bg-white rounded-xl border border-govborder p-4 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between space-y-3.5 hover:border-saffron"
+                  className="bg-white rounded-xl border border-govborder p-6 transition-colors flex flex-col justify-between space-y-4 hover:border-navy/40"
                 >
                   {/* Top Bar & Department */}
                   <div className="space-y-2">
@@ -206,7 +206,7 @@ export default function ApplySchemeModal({ isOpen, onClose, onOpenChat }) {
                       </span>
                     </div>
 
-                    <h4 className="font-bold text-navy text-sm font-serif leading-snug">
+                    <h4 className="font-heading font-bold text-navy text-base leading-snug tracking-[-0.02em]">
                       {scheme.name}
                     </h4>
 
@@ -265,10 +265,10 @@ export default function ApplySchemeModal({ isOpen, onClose, onOpenChat }) {
                       href={scheme.officialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full sm:flex-1 bg-navy hover:bg-navy-light text-white px-3 py-2 rounded-lg text-xs font-semibold flex items-center justify-center space-x-1.5 shadow-xs transition group cursor-pointer"
+                      className="w-full sm:flex-1 bg-sapphire hover:bg-sapphire-dark text-white px-4 py-2.5 rounded-xl shadow-sm text-xs font-semibold flex items-center justify-center space-x-1.5 transition group cursor-pointer"
                     >
                       <span>Apply on {scheme.portalName.split('.')[0]} Portal</span>
-                      <ExternalLink className="w-3.5 h-3.5 text-saffron group-hover:translate-x-0.5 transition" />
+                      <ExternalLink className="w-3.5 h-3.5 text-white group-hover:translate-x-0.5 transition" />
                     </a>
 
                     {/* Secondary Button: Ask Live Sahayak */}

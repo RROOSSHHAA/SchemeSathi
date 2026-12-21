@@ -93,15 +93,15 @@ export default function AboutUsPage() {
       />
 
       {/* Main Container */}
-      <main className="max-w-[1440px] mx-auto px-3 sm:px-4 py-10 sm:py-14 flex-1 w-full space-y-12">
+      <main className="max-w-7xl mx-auto px-6 sm:px-8 py-20 flex-1 w-full space-y-16">
         
         {/* Open-Canvas Header */}
-        <div className="pb-10 border-b border-govborder space-y-5">
-          <p className="text-xs font-bold text-navy uppercase tracking-widest">
+        <div className="pb-12 border-b border-govborder space-y-5">
+          <p className="text-xs font-bold text-teal uppercase tracking-widest">
             Project Mission &amp; Technical Architecture
           </p>
 
-          <h1 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-navy leading-tight">
+          <h1 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-charcoal border-l-4 border-sapphire pl-4 leading-tight">
             About Scheme Saathi
           </h1>
 
@@ -112,14 +112,14 @@ export default function AboutUsPage() {
           <div className="pt-2 flex flex-wrap items-center gap-8">
             <Link 
               to="/questionnaire" 
-              className="inline-flex items-center space-x-1.5 text-sm font-semibold text-navy hover:text-saffron-dark underline-offset-4 hover:underline transition"
+              className="inline-flex items-center space-x-1.5 text-sm font-semibold text-sapphire hover:text-sapphire-dark underline-offset-4 hover:underline transition"
             >
               <span>Apply for Schemes</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link 
               to="/schemes" 
-              className="inline-flex items-center space-x-1.5 text-sm font-semibold text-navy hover:text-saffron-dark underline-offset-4 hover:underline transition"
+              className="inline-flex items-center space-x-1.5 text-sm font-semibold text-sapphire hover:text-sapphire-dark underline-offset-4 hover:underline transition"
             >
               <span>Browse Schemes Directory</span>
               <ArrowRight className="w-4 h-4" />
@@ -130,7 +130,7 @@ export default function AboutUsPage() {
         {/* 6 Core Pillars Grid */}
         <div className="space-y-8">
           <div className="border-b border-govborder pb-4">
-            <h2 className="font-heading text-xl sm:text-2xl font-bold tracking-[-0.02em] text-navy">
+            <h2 className="font-heading text-xl sm:text-2xl font-bold tracking-[-0.02em] text-charcoal">
               Key Features &amp; Architectural Pillars
             </h2>
             <p className="text-sm text-govmuted mt-1.5 leading-relaxed">
@@ -144,15 +144,15 @@ export default function AboutUsPage() {
               return (
                 <div 
                   key={idx}
-                  className="bg-white p-8 rounded-lg border border-govborder transition-colors flex flex-col justify-between space-y-4 hover:border-navy/40"
+                  className="bg-white p-8 rounded-xl border border-govborder shadow-sm transition-colors flex flex-col justify-between space-y-4 hover:border-sapphire/40"
                 >
                   <div className="space-y-3">
-                    <div className="w-10 h-10 rounded-lg bg-navy/10 text-navy flex items-center justify-center">
-                      <Icon className="w-5 h-5 text-navy" />
+                    <div className="w-10 h-10 rounded-lg bg-sapphire-soft text-sapphire flex items-center justify-center">
+                      <Icon className="w-5 h-5 text-sapphire" />
                     </div>
                     <div>
-                      <h3 className="font-heading font-bold text-navy text-lg leading-snug">{pillar.title}</h3>
-                      <span className="text-xs font-semibold text-saffron-dark block mt-1">{pillar.subtitle}</span>
+                      <h3 className="font-heading font-bold text-charcoal text-lg leading-snug">{pillar.title}</h3>
+                      <span className="text-xs font-semibold text-teal block mt-1">{pillar.subtitle}</span>
                     </div>
                     <p className="text-sm sm:text-base text-charcoal-light leading-relaxed">
                       {pillar.description}
@@ -165,17 +165,17 @@ export default function AboutUsPage() {
         </div>
 
         {/* Target Beneficiaries */}
-        <div className="bg-white p-8 sm:p-10 rounded-lg border border-govborder space-y-6">
-          <h2 className="font-heading text-xl sm:text-2xl font-bold tracking-[-0.02em] text-navy flex items-center space-x-2">
-            <Users className="w-5 h-5 text-heritage-green" />
+        <div className="bg-white p-8 rounded-xl border border-govborder shadow-sm space-y-6">
+          <h2 className="font-heading text-xl sm:text-2xl font-bold tracking-[-0.02em] text-charcoal flex items-center space-x-2">
+            <Users className="w-5 h-5 text-teal" />
             <span>Who Scheme Saathi Serves</span>
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
             {targetBeneficiaries.map((b, idx) => (
-              <div key={idx} className="bg-alabaster p-6 rounded-lg border border-govborder space-y-2">
-                <span className="font-heading font-bold text-sm sm:text-base text-navy block flex items-center space-x-2">
-                  <CheckCircle2 className="w-4 h-4 text-heritage-green shrink-0" />
+              <div key={idx} className="bg-alabaster p-6 rounded-xl border border-govborder space-y-2">
+                <span className="font-heading font-bold text-sm sm:text-base text-charcoal block flex items-center space-x-2">
+                  <CheckCircle2 className="w-4 h-4 text-teal shrink-0" />
                   <span>{b.label}</span>
                 </span>
                 <p className="text-sm text-charcoal-light leading-relaxed">
@@ -187,9 +187,9 @@ export default function AboutUsPage() {
         </div>
 
         {/* Legal & Neutrality Disclaimer */}
-        <div className="bg-white border border-govborder p-8 rounded-lg text-sm sm:text-base space-y-2.5">
-          <div className="flex items-center space-x-2 text-navy font-bold uppercase tracking-wider text-xs">
-            <ShieldCheck className="w-4 h-4 text-heritage-green" />
+        <div className="bg-white border border-govborder shadow-sm p-8 rounded-xl text-sm sm:text-base space-y-2.5">
+          <div className="flex items-center space-x-2 text-charcoal font-bold uppercase tracking-wider text-xs">
+            <ShieldCheck className="w-4 h-4 text-teal" />
             <span>Public Service Transparency Note</span>
           </div>
           <p className="text-charcoal-light leading-relaxed">

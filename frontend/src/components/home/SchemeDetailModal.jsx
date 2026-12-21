@@ -5,17 +5,17 @@ export default function SchemeDetailModal({ scheme, onClose, onCheckEligibility,
   if (!scheme) return null;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white rounded-lg shadow-2xl max-w-2xl w-full border border-govborder overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="bg-white rounded-xl shadow-sm max-w-2xl w-full border border-govborder overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         
         {/* Modal Header */}
-        <div className="bg-navy text-white px-6 py-4 flex items-center justify-between border-b-2 border-saffron">
+        <div className="bg-sapphire text-white px-6 py-4 flex items-center justify-between border-b border-sapphire-dark">
           <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 rounded bg-saffron text-navy font-bold flex items-center justify-center text-xs">
+            <div className="w-8 h-8 rounded-lg bg-white text-sapphire font-bold flex items-center justify-center text-xs">
               GOV
             </div>
             <div>
-              <span className="text-xs text-saffron font-semibold uppercase tracking-wider block">
+              <span className="text-xs text-blue-100 font-semibold uppercase tracking-wider block">
                 {scheme.category || 'Government Scheme'}
               </span>
               <h3 className="font-heading text-lg font-bold tracking-[-0.02em] text-white">
@@ -120,14 +120,14 @@ export default function SchemeDetailModal({ scheme, onClose, onCheckEligibility,
                   onClose();
                   onOpenChat(scheme);
                 }}
-                className="w-1/3 sm:w-auto px-3.5 py-2 border border-saffron bg-saffron/10 text-navy rounded text-xs font-semibold hover:bg-saffron/20 transition flex items-center justify-center space-x-1"
+                className="w-1/3 sm:w-auto px-3.5 py-2 border border-sapphire/30 bg-sapphire-soft text-sapphire rounded-xl text-xs font-semibold hover:bg-sapphire hover:text-white transition flex items-center justify-center space-x-1 cursor-pointer"
               >
                 <span>Live Sahayak</span>
               </button>
             )}
             <button
               onClick={onClose}
-              className="w-1/3 sm:w-auto px-4 py-2 border border-govborder rounded text-xs font-semibold text-charcoal hover:bg-white transition"
+              className="w-1/3 sm:w-auto px-4 py-2 border border-govborder rounded-xl text-xs font-semibold text-charcoal hover:bg-alabaster transition cursor-pointer"
             >
               Close
             </button>
@@ -136,10 +136,10 @@ export default function SchemeDetailModal({ scheme, onClose, onCheckEligibility,
                 onClose();
                 onCheckEligibility(scheme);
               }}
-              className="w-1/3 sm:w-auto bg-navy hover:bg-navy-light text-white px-5 py-2 rounded text-xs font-semibold shadow transition flex items-center justify-center space-x-1.5"
+              className="w-1/3 sm:w-auto bg-sapphire hover:bg-sapphire-dark text-white px-5 py-2 rounded-xl text-xs font-semibold shadow-sm transition flex items-center justify-center space-x-1.5 cursor-pointer"
             >
               <span>Check Eligibility</span>
-              <ArrowRight className="w-3.5 h-3.5 text-saffron" />
+              <ArrowRight className="w-3.5 h-3.5 text-white" />
             </button>
           </div>
         </div>

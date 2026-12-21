@@ -21,9 +21,16 @@ export default function TopHeader({ searchQuery, setSearchQuery, onSearchSubmit,
     : [];
 
   return (
-    <header className="bg-navy text-white border-b border-navy-light/40 sticky top-0 z-50 shadow-md">
+    <header className="bg-gradient-to-r from-[#0F172A] via-[#13234E] to-[#172554] text-white border-b border-white/10 shadow-sm sticky top-0 z-50">
+      {/* Subtle 3px Indian Tricolour Institutional Strip */}
+      <div className="h-[3px] w-full flex" aria-hidden="true">
+        <span className="flex-1 bg-[#FF9933]" />
+        <span className="flex-1 bg-white" />
+        <span className="flex-1 bg-[#138808]" />
+      </div>
+
       {/* Main Header Container */}
-      <div className="max-w-[1440px] mx-auto px-3 sm:px-4 py-2 sm:py-2.5">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 py-4 sm:py-[18px]">
         <div className="flex items-center justify-between gap-4">
           
           {/* Left Brand: State Emblem + Scheme Saathi Logo (Static non-link brand block) */}
@@ -38,14 +45,14 @@ export default function TopHeader({ searchQuery, setSearchQuery, onSearchSubmit,
               <img
                 src="/assets/scheme-saathi-logo.png"
                 alt="Scheme Saathi logo"
-                className="w-9 h-9 sm:w-10 sm:h-10 aspect-square object-cover rounded-lg border border-white/20 shrink-0"
+                className="w-9 h-9 sm:w-10 sm:h-10 aspect-square object-cover rounded-lg border border-white/25 shrink-0"
               />
               <div className="flex flex-col leading-tight">
                 {activeLang !== 'en' && (
-                  <span className="font-heading text-base sm:text-lg font-bold tracking-tight text-white">भारत सरकार</span>
+                  <span className="font-heading text-sm sm:text-base font-bold tracking-tight text-white">भारत सरकार</span>
                 )}
                 <span className="font-heading text-sm sm:text-base font-bold tracking-wide text-white whitespace-nowrap">Scheme Saathi</span>
-                <span className="text-[10px] sm:text-[11px] text-saffron font-medium tracking-wider uppercase mt-0.5 whitespace-nowrap">
+                <span className="text-[10px] sm:text-[11px] text-blue-200 font-semibold tracking-wider uppercase mt-0.5 whitespace-nowrap">
                   Government of India
                 </span>
               </div>
@@ -53,98 +60,98 @@ export default function TopHeader({ searchQuery, setSearchQuery, onSearchSubmit,
           </div>
 
           {/* Center Desktop Navigation: Centered with Even Breathing Space */}
-          <nav className="hidden lg:flex flex-1 items-center justify-center gap-4 xl:gap-5 2xl:gap-7 px-3 xl:px-4 text-[13px] xl:text-sm font-medium text-gray-200 min-w-0">
+          <nav className="hidden lg:flex flex-1 items-center justify-center gap-4 xl:gap-6 px-4 text-[13px] font-medium text-slate-200 min-w-0">
             <Link
               to="/"
-              className={`whitespace-nowrap transition py-1 ${pathname === '/' ? 'text-white font-semibold border-b-2 border-saffron hover:text-saffron' : 'hover:text-white'}`}
+              className={`whitespace-nowrap transition py-1 ${pathname === '/' ? 'text-white font-semibold border-b-2 border-[#60A5FA]' : 'hover:text-white'}`}
             >
               Home
             </Link>
             <Link
               to="/schemes"
-              className={`whitespace-nowrap transition py-1 ${pathname === '/schemes' ? 'text-white font-semibold border-b-2 border-saffron hover:text-saffron' : 'hover:text-white'}`}
+              className={`whitespace-nowrap transition py-1 ${pathname === '/schemes' ? 'text-white font-semibold border-b-2 border-[#60A5FA]' : 'hover:text-white'}`}
             >
               Schemes
             </Link>
             <Link
               to="/questionnaire"
-              className={`whitespace-nowrap transition py-1 ${pathname === '/questionnaire' || pathname === '/apply' ? 'text-white font-semibold border-b-2 border-saffron hover:text-saffron' : 'hover:text-white'}`}
+              className={`whitespace-nowrap transition py-1 ${pathname === '/questionnaire' || pathname === '/apply' ? 'text-white font-semibold border-b-2 border-[#60A5FA]' : 'hover:text-white'}`}
             >
               Apply for Scheme
             </Link>
             <Link
               to="/documents"
-              className={`whitespace-nowrap transition py-1 ${pathname === '/documents' ? 'text-white font-semibold border-b-2 border-saffron hover:text-saffron' : 'hover:text-white'}`}
+              className={`whitespace-nowrap transition py-1 ${pathname === '/documents' ? 'text-white font-semibold border-b-2 border-[#60A5FA]' : 'hover:text-white'}`}
             >
               Documents
             </Link>
             <Link
               to="/tracker"
-              className={`whitespace-nowrap transition py-1 ${pathname === '/tracker' ? 'text-white font-semibold border-b-2 border-saffron hover:text-saffron' : 'hover:text-white'}`}
+              className={`whitespace-nowrap transition py-1 ${pathname === '/tracker' ? 'text-white font-semibold border-b-2 border-[#60A5FA]' : 'hover:text-white'}`}
             >
               Track Status
             </Link>
             <Link
               to="/about"
-              className={`whitespace-nowrap transition py-1 ${pathname === '/about' ? 'text-white font-semibold border-b-2 border-saffron hover:text-saffron' : 'hover:text-white'}`}
+              className={`whitespace-nowrap transition py-1 ${pathname === '/about' ? 'text-white font-semibold border-b-2 border-[#60A5FA]' : 'hover:text-white'}`}
             >
               About Us
             </Link>
           </nav>
 
           {/* Desktop Right Controls: Language and Search Input */}
-          <div className="hidden lg:flex items-center gap-2.5 xl:gap-3 shrink-0">
+          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
 
             {/* Language Selector (Google Translate Auto Switcher) */}
-            <div className="flex items-center space-x-1 text-xs text-gray-200 bg-white/10 px-2 py-1.5 rounded-md border border-white/20 shrink-0 whitespace-nowrap">
-              <Globe className="w-3.5 h-3.5 text-saffron" />
+            <div className="flex items-center space-x-1 text-xs text-slate-200 bg-white/10 px-2.5 py-1.5 rounded-lg border border-white/20 shrink-0 whitespace-nowrap">
+              <Globe className="w-3.5 h-3.5 text-blue-300" />
               <button 
                 onClick={() => handleLangSelect('en')} 
-                className={`hover:text-white transition cursor-pointer ${activeLang === 'en' ? 'font-bold text-white underline underline-offset-4 decoration-saffron' : 'text-gray-300'}`}
+                className={`hover:text-white transition cursor-pointer ${activeLang === 'en' ? 'font-bold text-white underline underline-offset-4 decoration-[#60A5FA]' : 'text-slate-300'}`}
               >
                 English
               </button>
               <span className="text-white/30">|</span>
               <button 
                 onClick={() => handleLangSelect('hi')} 
-                className={`hover:text-white transition cursor-pointer ${activeLang === 'hi' ? 'font-bold text-white underline underline-offset-4 decoration-saffron' : 'text-gray-300'}`}
+                className={`hover:text-white transition cursor-pointer ${activeLang === 'hi' ? 'font-bold text-white underline underline-offset-4 decoration-[#60A5FA]' : 'text-slate-300'}`}
               >
                 हिन्दी
               </button>
               <span className="text-white/30">|</span>
               <button 
                 onClick={() => handleLangSelect('mr')} 
-                className={`hover:text-white transition cursor-pointer ${activeLang === 'mr' ? 'font-bold text-white underline underline-offset-4 decoration-saffron' : 'text-gray-300'}`}
+                className={`hover:text-white transition cursor-pointer ${activeLang === 'mr' ? 'font-bold text-white underline underline-offset-4 decoration-[#60A5FA]' : 'text-slate-300'}`}
               >
                 मराठी
               </button>
             </div>
 
             {/* Search Bar Input */}
-            <form onSubmit={onSearchSubmit} className="relative w-36 xl:w-40 shrink-0">
+            <form onSubmit={onSearchSubmit} className="relative w-36 xl:w-44 shrink-0">
               <input
                 type="text"
                 placeholder="Search schemes..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-white text-charcoal text-xs pl-3.5 pr-9 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-saffron shadow-sm"
+                className="w-full bg-white/10 text-white placeholder-slate-300 text-xs pl-3.5 pr-9 py-1.5 rounded-lg border border-white/20 focus:bg-white/15 focus:outline-none focus:ring-2 focus:ring-[#60A5FA] transition"
               />
               <button 
                 type="submit" 
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-navy hover:text-saffron transition"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-blue-200 hover:text-white transition cursor-pointer"
                 title="Search Schemes"
               >
                 <Search className="w-4 h-4" />
               </button>
               {suggestions.length > 0 && (
-                <div className="absolute z-[60] left-0 right-0 top-full mt-1 bg-white rounded-md border border-govborder shadow-xl overflow-hidden">
+                <div className="absolute z-[60] left-0 right-0 top-full mt-1 bg-white rounded-xl border border-govborder shadow-sm overflow-hidden">
                   {suggestions.map((scheme) => (
                     <Link
                       key={scheme.name}
                       to={`/schemes?q=${encodeURIComponent(scheme.name)}`}
                       className="block px-3 py-2.5 border-b border-govborder last:border-b-0 hover:bg-alabaster"
                     >
-                      <span className="block text-xs font-bold text-navy">{scheme.name}</span>
+                      <span className="block text-xs font-bold text-charcoal">{scheme.name}</span>
                       <span className="block text-[10px] text-govmuted mt-0.5 line-clamp-1">{scheme.description}</span>
                     </Link>
                   ))}
@@ -157,7 +164,7 @@ export default function TopHeader({ searchQuery, setSearchQuery, onSearchSubmit,
           <div className="flex items-center space-x-3 lg:hidden">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-md bg-white/10 text-white hover:bg-white/20 transition"
+              className="p-2 rounded-lg bg-white/10 border border-white/20 text-white hover:bg-white/20 transition"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -176,16 +183,16 @@ export default function TopHeader({ searchQuery, setSearchQuery, onSearchSubmit,
                 placeholder="Search schemes, benefits..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-white text-charcoal text-xs pl-3.5 pr-9 py-2.5 rounded-md focus:outline-none focus:ring-2 focus:ring-saffron"
+                className="w-full bg-white/10 text-white placeholder-slate-300 text-xs pl-3.5 pr-9 py-2.5 rounded-lg border border-white/20 focus:bg-white/15 focus:outline-none focus:ring-2 focus:ring-[#60A5FA] transition"
               />
               <button 
                 type="submit" 
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-navy"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-blue-200 hover:text-white"
               >
                 <Search className="w-4 h-4" />
               </button>
               {suggestions.length > 0 && (
-                <div className="absolute z-[60] left-0 right-0 top-full mt-1 bg-white rounded-md border border-govborder shadow-xl overflow-hidden">
+                <div className="absolute z-[60] left-0 right-0 top-full mt-1 bg-white rounded-xl border border-govborder shadow-sm overflow-hidden">
                   {suggestions.map((scheme) => (
                     <Link
                       key={scheme.name}
@@ -193,7 +200,7 @@ export default function TopHeader({ searchQuery, setSearchQuery, onSearchSubmit,
                       onClick={() => setMobileMenuOpen(false)}
                       className="block px-3 py-2.5 border-b border-govborder last:border-b-0"
                     >
-                      <span className="block text-xs font-bold text-navy">{scheme.name}</span>
+                      <span className="block text-xs font-bold text-charcoal">{scheme.name}</span>
                       <span className="block text-[10px] text-govmuted mt-0.5">{scheme.description}</span>
                     </Link>
                   ))}
@@ -202,73 +209,73 @@ export default function TopHeader({ searchQuery, setSearchQuery, onSearchSubmit,
             </form>
 
             {/* Mobile Nav Links */}
-            <nav className="flex flex-col space-y-2.5 text-sm font-medium">
+            <nav className="flex flex-col space-y-2 text-sm font-medium">
               <Link 
                 to="/" 
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2 rounded hover:bg-white/10 text-white font-semibold"
+                className={`px-3 py-2 rounded-lg ${pathname === '/' ? 'bg-white/15 text-white font-semibold' : 'text-slate-200 hover:bg-white/10'}`}
               >
                 Home
               </Link>
               <Link 
                 to="/schemes" 
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2 rounded hover:bg-white/10 text-gray-200"
+                className={`px-3 py-2 rounded-lg ${pathname === '/schemes' ? 'bg-white/15 text-white font-semibold' : 'text-slate-200 hover:bg-white/10'}`}
               >
                 Schemes Catalogue
               </Link>
               <Link 
                 to="/questionnaire" 
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2 rounded hover:bg-white/10 text-gray-200"
+                className={`px-3 py-2 rounded-lg ${pathname === '/questionnaire' || pathname === '/apply' ? 'bg-white/15 text-white font-semibold' : 'text-slate-200 hover:bg-white/10'}`}
               >
                 Apply for Scheme
               </Link>
               <Link 
                 to="/documents" 
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2 rounded hover:bg-white/10 text-gray-200"
+                className={`px-3 py-2 rounded-lg ${pathname === '/documents' ? 'bg-white/15 text-white font-semibold' : 'text-slate-200 hover:bg-white/10'}`}
               >
                 Required Documents
               </Link>
               <Link 
                 to="/tracker" 
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2 rounded hover:bg-white/10 text-gray-200"
+                className={`px-3 py-2 rounded-lg ${pathname === '/tracker' ? 'bg-white/15 text-white font-semibold' : 'text-slate-200 hover:bg-white/10'}`}
               >
                 Track Status
               </Link>
               <Link 
                 to="/about" 
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2 rounded hover:bg-white/10 text-gray-200"
+                className={`px-3 py-2 rounded-lg ${pathname === '/about' ? 'bg-white/15 text-white font-semibold' : 'text-slate-200 hover:bg-white/10'}`}
               >
                 About Us
               </Link>
             </nav>
 
             {/* Language Selector on Mobile */}
-            <div className="pt-2 border-t border-white/10 flex items-center justify-between text-xs px-2">
-              <span className="text-gray-300 flex items-center space-x-1.5">
-                <Globe className="w-3.5 h-3.5 text-saffron" />
+            <div className="pt-2 border-t border-white/15 flex items-center justify-between text-xs px-2">
+              <span className="text-slate-300 flex items-center space-x-1.5">
+                <Globe className="w-3.5 h-3.5 text-blue-300" />
                 <span>Select Language:</span>
               </span>
               <div className="flex space-x-2">
                 <button 
                   onClick={() => handleLangSelect('en')} 
-                  className={`px-2 py-1 rounded cursor-pointer ${activeLang === 'en' ? 'bg-saffron text-navy font-bold' : 'text-gray-300'}`}
+                  className={`px-2 py-1 rounded cursor-pointer ${activeLang === 'en' ? 'bg-sapphire text-white font-bold' : 'text-slate-300'}`}
                 >
                   EN
                 </button>
                 <button 
                   onClick={() => handleLangSelect('hi')} 
-                  className={`px-2 py-1 rounded cursor-pointer ${activeLang === 'hi' ? 'bg-saffron text-navy font-bold' : 'text-gray-300'}`}
+                  className={`px-2 py-1 rounded cursor-pointer ${activeLang === 'hi' ? 'bg-sapphire text-white font-bold' : 'text-slate-300'}`}
                 >
                   हिन्दी
                 </button>
                 <button 
                   onClick={() => handleLangSelect('mr')} 
-                  className={`px-2 py-1 rounded cursor-pointer ${activeLang === 'mr' ? 'bg-saffron text-navy font-bold' : 'text-gray-300'}`}
+                  className={`px-2 py-1 rounded cursor-pointer ${activeLang === 'mr' ? 'bg-sapphire text-white font-bold' : 'text-slate-300'}`}
                 >
                   मराठी
                 </button>

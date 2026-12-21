@@ -78,7 +78,7 @@ export default function ImportantLinks({ onAction }) {
       </div>
 
       {/* Grid of 2-column tiles with generous padding & tap targets */}
-      <div className="grid grid-cols-2 gap-3 sm:gap-3.5">
+      <div className="grid grid-cols-2 gap-4">
         {links.map((link) => {
           const IconComponent = link.icon;
           
@@ -89,13 +89,13 @@ export default function ImportantLinks({ onAction }) {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="gov-card p-3 rounded-lg border border-govborder hover:border-navy hover:bg-alabaster/40 transition flex items-center space-x-2.5 text-left group shadow-xs min-h-[56px]"
+                className="gov-card p-5 rounded-xl border border-govborder shadow-sm hover:border-sapphire hover:bg-alabaster transition flex items-center space-x-3 text-left group min-h-[60px]"
               >
-                <div className="w-8 h-8 rounded-md bg-navy/5 text-navy flex items-center justify-center flex-shrink-0 group-hover:bg-navy group-hover:text-white transition">
+                <div className="w-8 h-8 rounded-lg bg-sapphire-soft text-sapphire flex items-center justify-center flex-shrink-0 group-hover:bg-sapphire group-hover:text-white transition">
                   <IconComponent className="w-4 h-4" />
                 </div>
                 <div className="overflow-hidden">
-                  <h4 className="text-xs font-semibold text-navy truncate group-hover:text-navy-light">
+                  <h4 className="font-heading text-xs font-semibold text-charcoal truncate group-hover:text-sapphire">
                     {link.label}
                   </h4>
                   <span className="text-[10px] text-govmuted truncate block">Official Portal</span>
@@ -108,13 +108,13 @@ export default function ImportantLinks({ onAction }) {
             <button
               key={link.id}
               onClick={() => onAction(link.action)}
-              className="gov-card p-3 rounded-lg border border-govborder hover:border-navy hover:bg-alabaster/40 transition flex items-center space-x-2.5 text-left group shadow-xs min-h-[56px]"
+              className="gov-card p-5 rounded-xl border border-govborder shadow-sm hover:border-sapphire hover:bg-alabaster transition flex items-center space-x-3 text-left group min-h-[60px]"
             >
-              <div className="w-8 h-8 rounded-md bg-navy/5 text-navy flex items-center justify-center flex-shrink-0 group-hover:bg-navy group-hover:text-white transition">
+              <div className="w-8 h-8 rounded-lg bg-sapphire-soft text-sapphire flex items-center justify-center flex-shrink-0 group-hover:bg-sapphire group-hover:text-white transition">
                 <IconComponent className="w-4 h-4" />
               </div>
               <div className="overflow-hidden">
-                <h4 className="text-xs font-semibold text-navy truncate group-hover:text-navy-light">
+                <h4 className="font-heading text-xs font-semibold text-charcoal truncate group-hover:text-sapphire">
                   {link.label}
                 </h4>
                 <span className="text-[10px] text-govmuted truncate block">{link.desc}</span>

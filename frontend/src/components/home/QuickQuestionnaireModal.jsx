@@ -119,20 +119,20 @@ export default function QuickQuestionnaireModal({ isOpen, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white rounded-lg shadow-2xl max-w-2xl w-full border border-govborder overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="bg-white rounded-xl shadow-sm max-w-2xl w-full border border-govborder overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         
         {/* Modal Header */}
-        <div className="bg-navy text-white px-6 py-4 flex items-center justify-between border-b-2 border-saffron">
+        <div className="bg-sapphire text-white px-6 py-5 flex items-center justify-between border-b border-sapphire-dark">
           <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 rounded bg-saffron text-navy font-bold flex items-center justify-center text-xs">
+            <div className="w-8 h-8 rounded-lg bg-white text-sapphire font-bold flex items-center justify-center text-xs">
               SS
             </div>
             <div>
-              <span className="text-xs text-saffron font-semibold uppercase tracking-wider block">
+              <span className="text-xs text-blue-100 font-semibold uppercase tracking-wider block">
                 Citizen Welfare Portal
               </span>
-              <h3 className="text-base font-bold text-white font-serif">
+              <h3 className="font-heading text-base font-bold tracking-[-0.02em] text-white">
                 Instant Scheme Eligibility Evaluator
               </h3>
             </div>
@@ -288,9 +288,9 @@ export default function QuickQuestionnaireModal({ isOpen, onClose }) {
                 </span>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-4">
                 {evaluationResult.map((res, idx) => (
-                  <div key={idx} className="p-3 rounded border border-govborder bg-white shadow-sm space-y-2">
+                  <div key={idx} className="p-5 rounded-lg border border-govborder bg-white space-y-2.5">
                     <div className="flex justify-between items-start">
                       <h4 className="font-bold text-navy text-xs">{res.name}</h4>
                       <span className="text-[9px] bg-heritage-green text-white font-bold px-1.5 py-0.5 rounded">
@@ -362,7 +362,7 @@ export default function QuickQuestionnaireModal({ isOpen, onClose }) {
           {step === 1 && (
             <button
               onClick={() => setStep(2)}
-              className="bg-navy hover:bg-navy-light text-white px-5 py-2 rounded font-semibold flex items-center space-x-1"
+              className="bg-sapphire hover:bg-sapphire-dark text-white px-5 py-2 rounded-xl shadow-sm font-semibold flex items-center space-x-1 cursor-pointer transition"
             >
               <span>Next: Income Details</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -372,7 +372,7 @@ export default function QuickQuestionnaireModal({ isOpen, onClose }) {
           {step === 2 && (
             <button
               onClick={handleEvaluate}
-              className="bg-saffron hover:bg-saffron-light text-navy px-6 py-2 rounded font-bold shadow flex items-center space-x-1.5"
+              className="bg-sapphire hover:bg-sapphire-dark text-white px-6 py-2 rounded-xl shadow-sm font-bold flex items-center space-x-1.5 cursor-pointer transition"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>Evaluate Eligible Schemes</span>
@@ -382,7 +382,7 @@ export default function QuickQuestionnaireModal({ isOpen, onClose }) {
           {step === 3 && (
             <button
               onClick={onClose}
-              className="bg-navy hover:bg-navy-light text-white px-6 py-2 rounded font-semibold"
+              className="bg-sapphire hover:bg-sapphire-dark text-white px-6 py-2 rounded-xl shadow-sm font-semibold cursor-pointer transition"
             >
               Done / Close Evaluator
             </button>

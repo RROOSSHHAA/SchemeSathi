@@ -29,30 +29,30 @@ export default function NewsAnnouncements({ onSelectAnnouncement }) {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {/* Section Header */}
-      <div className="flex items-center justify-between border-b border-govborder pb-4">
-        <h2 className="font-heading text-2xl sm:text-[26px] font-bold text-navy tracking-[-0.02em] border-l-4 border-saffron pl-3">
+      <div className="flex items-center justify-between border-b border-govborder pb-5">
+        <h2 className="font-heading text-2xl sm:text-[26px] font-bold text-charcoal tracking-[-0.02em] border-l-4 border-sapphire pl-3.5">
           Latest News &amp; Announcements
         </h2>
       </div>
 
       {/* Announcements List Container with Roomy Padding */}
-      <div className="gov-card rounded-xl p-5 sm:p-6 border border-govborder bg-white divide-y divide-govborder">
+      <div className="bg-white rounded-xl p-8 border border-govborder shadow-sm divide-y divide-govborder">
         {announcements.map((item) => (
           <div 
             key={item.id} 
             onClick={() => onSelectAnnouncement && onSelectAnnouncement(item)}
-            className="py-4 first:pt-1 last:pb-1 hover:bg-alabaster/60 transition rounded-lg px-2.5 cursor-pointer group"
+            className="py-5 first:pt-1 last:pb-1 hover:bg-alabaster transition rounded-lg px-3 cursor-pointer group"
           >
             <div className="flex items-start space-x-3">
-              <span className="w-2 h-2 rounded-full bg-navy mt-2 flex-shrink-0 group-hover:bg-saffron transition"></span>
+              <span className="w-2 h-2 rounded-full bg-sapphire mt-2 flex-shrink-0 group-hover:bg-teal transition"></span>
               <div className="flex-1 min-w-0">
                 <div className="flex justify-between items-baseline gap-2">
-                  <h4 className="font-heading text-sm font-bold text-navy group-hover:text-navy-light transition line-clamp-1">
+                  <h4 className="font-heading text-sm font-bold text-charcoal group-hover:text-sapphire transition line-clamp-1">
                     {item.title}
                   </h4>
-                  <span className="text-xs text-govmuted whitespace-nowrap">
+                  <span className="text-xs font-mono font-medium text-teal whitespace-nowrap">
                     {item.date}
                   </span>
                 </div>

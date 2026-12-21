@@ -3,16 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --color-navy: #142B4A;
-  --color-saffron: #E09547;
-  --color-green: #28634A;
-  --color-alabaster: #F9F7F3;
-  --color-charcoal: #30343B;
-  --color-border: #DEDCD4;
-  --color-muted: #737982;
-  --color-success: #28634A;
-  --color-warning: #B47A29;
-  --color-error: #A33A32;
+  --color-navy: #0F172A;
+  --color-sapphire: #1E40AF;
+  --color-teal: #0F766E;
+  --color-alabaster: #F8FAFC;
+  --color-charcoal: #0F172A;
+  --color-border: #CBD5E1;
+  --color-muted: #64748B;
+  --color-success: #0F766E;
+  --color-warning: #B45309;
+  --color-error: #B91C1C;
 }
 
 body {
@@ -33,50 +33,52 @@ h1, h2, h3, h4 {
   letter-spacing: -0.02em;
 }
 
-/* Custom Government Portal Utilities */
+/* Crisp Editorial Card Utility */
 .gov-card {
   background-color: #FFFFFF;
-  border: 1px solid var(--color-border);
-  box-shadow: none;
+  border: 1px solid #CBD5E1;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px 0 rgb(15 23 42 / 0.05);
 }
 
 .gov-badge-success {
-  background-color: #EBF3EE;
-  color: #28634A;
-  border: 1px solid #C1DEC9;
+  background-color: #F0FDFA;
+  color: #0F766E;
+  border: 1px solid #99F6E4;
 }
 
 .gov-badge-warning {
-  background-color: #FDF6E8;
-  color: #B47A29;
-  border: 1px solid #F5DFB3;
+  background-color: #FFFBEB;
+  color: #B45309;
+  border: 1px solid #FDE68A;
 }
 
 .gov-badge-info {
-  background-color: #E8EEF5;
-  color: #142B4A;
-  border: 1px solid #C3D5EC;
+  background-color: #EFF6FF;
+  color: #1E40AF;
+  border: 1px solid #BFDBFE;
 }
 
 .gov-button-primary {
-  background-color: #142B4A;
+  background-color: #1E40AF;
   color: #FFFFFF;
   transition: all 0.15s ease-in-out;
 }
 
 .gov-button-primary:hover {
-  background-color: #1D3D68;
+  background-color: #1E3A8A;
 }
 
 .gov-button-secondary {
-  background-color: #E09547;
-  color: #142B4A;
+  background-color: #F0FDFA;
+  color: #0F766E;
+  border: 1px solid #99F6E4;
   font-weight: 600;
   transition: all 0.15s ease-in-out;
 }
 
 .gov-button-secondary:hover {
-  background-color: #E9AE6E;
+  background-color: #CCFBF1;
 }
 
 /* ========================================================
@@ -151,25 +153,74 @@ body {
   }
 }
 
+@keyframes tricolourOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes heroFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes civicPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 0.18;
+  }
+}
+
+.animate-tricolour-orbit {
+  transform-origin: 50% 50%;
+  animation: tricolourOrbit 18s linear infinite;
+  will-change: transform;
+}
+
+.animate-hero-float {
+  animation: heroFloat 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-civic-pulse {
+  transform-origin: 50% 50%;
+  animation: civicPulse 4.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
 .animate-odhani-saffron {
   transform-origin: 50% 50%;
-  animation: odhaniFlutterA 11s ease-in-out infinite alternate;
+  animation: odhaniFlutterA 9s ease-in-out infinite alternate;
   will-change: transform;
 }
 
 .animate-odhani-white {
   transform-origin: 50% 50%;
-  animation: odhaniFlutterB 13s ease-in-out infinite alternate;
+  animation: odhaniFlutterB 11s ease-in-out infinite alternate;
   will-change: transform;
 }
 
 .animate-odhani-green {
   transform-origin: 50% 50%;
-  animation: odhaniFlutterC 15s ease-in-out infinite alternate;
+  animation: odhaniFlutterC 13s ease-in-out infinite alternate;
   will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .animate-tricolour-orbit,
+  .animate-hero-float,
+  .animate-civic-pulse,
   .animate-odhani-saffron,
   .animate-odhani-white,
   .animate-odhani-green {

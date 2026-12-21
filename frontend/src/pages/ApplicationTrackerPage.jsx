@@ -152,20 +152,20 @@ export default function ApplicationTrackerPage() {
       />
 
       {/* Main Container */}
-      <main className="max-w-[1440px] mx-auto px-3 sm:px-4 py-10 sm:py-14 flex-1 w-full space-y-12">
+      <main className="max-w-7xl mx-auto px-6 sm:px-8 py-20 flex-1 w-full space-y-16">
         
         {/* Open-Canvas Header */}
         <div className="pb-12 border-b border-govborder space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs font-bold text-navy uppercase tracking-widest">
+            <p className="text-xs font-bold text-teal uppercase tracking-widest">
               Direct Benefit Application Follow-up
             </p>
-            <span className="text-[11px] font-mono text-govmuted">
+            <span className="text-[11px] font-mono text-teal bg-teal-soft border border-teal/25 px-2.5 py-0.5 rounded-full font-semibold">
               Official Status Integration
             </span>
           </div>
 
-          <h1 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-navy">
+          <h1 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-charcoal border-l-4 border-sapphire pl-4">
             Track Government Scheme Application
           </h1>
           <p className="text-sm text-charcoal-light max-w-[60ch] leading-relaxed">
@@ -180,24 +180,24 @@ export default function ApplicationTrackerPage() {
                 value={inputAppId}
                 onChange={(e) => setInputAppId(e.target.value)}
                 placeholder="Enter Application No. (e.g. MH-DBT-2026-4481, PMMY-MUM-9021)"
-                className="w-full bg-white border border-govborder rounded-lg pl-4 pr-10 py-3 text-sm text-charcoal font-mono uppercase placeholder-govmuted focus:outline-hidden focus:ring-2 focus:ring-navy"
+                className="w-full bg-white border border-govborder rounded-xl shadow-sm pl-4 pr-10 py-3 text-sm text-charcoal font-mono uppercase placeholder-govmuted focus:outline-hidden focus:ring-2 focus:ring-sapphire focus:border-sapphire"
               />
               <Search className="w-4 h-4 text-govmuted absolute right-3.5 top-1/2 -translate-y-1/2" />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="bg-navy hover:bg-navy-light text-white font-semibold px-6 py-3 rounded-lg text-sm transition flex items-center justify-center space-x-2 shrink-0 cursor-pointer"
+              className="bg-sapphire hover:bg-sapphire-dark text-white font-semibold px-6 py-3 rounded-xl shadow-sm text-sm transition flex items-center justify-center space-x-2 shrink-0 cursor-pointer"
             >
               {loading ? (
                 <>
-                  <RefreshCw className="w-4 h-4 animate-spin text-saffron" />
+                  <RefreshCw className="w-4 h-4 animate-spin text-white" />
                   <span>Checking Status...</span>
                 </>
               ) : (
                 <>
                   <span>Track Status</span>
-                  <ArrowRight className="w-4 h-4 text-saffron" />
+                  <ArrowRight className="w-4 h-4 text-white" />
                 </>
               )}
             </button>
@@ -215,15 +215,15 @@ export default function ApplicationTrackerPage() {
                   key={sample.id}
                   type="button"
                   onClick={() => handleSampleClick(sample.id)}
-                  className={`inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg border text-xs font-medium transition cursor-pointer ${
+                  className={`inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl border text-xs font-medium transition cursor-pointer ${
                     currentAppId === sample.id
-                      ? 'bg-navy text-white border-navy font-semibold'
-                      : 'bg-white hover:border-navy/40 text-charcoal border-govborder'
+                      ? 'bg-sapphire text-white border-sapphire font-semibold shadow-sm'
+                      : 'bg-white hover:border-sapphire/40 text-charcoal border-govborder shadow-sm'
                   }`}
                 >
                   <SampleIcon className="w-3.5 h-3.5 shrink-0" />
                   <span>{sample.scheme}</span>
-                  <span className="text-[11px] opacity-75">({sample.status})</span>
+                  <span className="text-[11px] opacity-80">({sample.status})</span>
                 </button>
               );
             })}
@@ -237,7 +237,7 @@ export default function ApplicationTrackerPage() {
                 <button
                   key={savedId}
                   onClick={() => handleSampleClick(savedId)}
-                  className="underline hover:text-navy font-mono cursor-pointer"
+                  className="underline hover:text-sapphire font-mono cursor-pointer"
                 >
                   {savedId}
                 </button>
@@ -251,7 +251,7 @@ export default function ApplicationTrackerPage() {
           <div className="space-y-8">
             
             {/* Primary Status Card */}
-            <div className="bg-white rounded-lg border border-govborder p-8 sm:p-10 space-y-8">
+            <div className="bg-white rounded-xl border border-govborder shadow-sm p-8 space-y-8">
               
               {/* Header Info */}
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 border-b border-govborder pb-6">
@@ -299,10 +299,10 @@ export default function ApplicationTrackerPage() {
               {/* 5-Step Visual Progress Stepper */}
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-heading text-sm font-bold text-navy">
+                  <h3 className="font-heading text-sm font-bold text-charcoal">
                     Application Lifecycle (Step {appData.currentStep} of {appData.totalSteps})
                   </h3>
-                  <span className="text-xs font-mono text-govmuted">
+                  <span className="text-xs font-mono font-semibold text-teal bg-teal-soft border border-teal/25 px-2.5 py-0.5 rounded-full">
                     {Math.round((appData.currentStep / appData.totalSteps) * 100)}% complete
                   </span>
                 </div>
@@ -312,14 +312,14 @@ export default function ApplicationTrackerPage() {
                   {appData.steps.map((st) => (
                     <div 
                       key={st.step} 
-                      className={`p-4 sm:p-5 rounded-lg border flex flex-col justify-between space-y-3 transition-colors ${
+                      className={`p-4 sm:p-5 rounded-xl border flex flex-col justify-between space-y-3 transition-colors ${
                         st.hasError
                           ? 'bg-goverror/5 border-goverror/40'
                           : st.inProgress
-                          ? 'bg-alabaster-card border-navy'
+                          ? 'bg-sapphire-soft border-sapphire'
                           : st.completed
                           ? 'bg-white border-govborder'
-                          : 'bg-alabaster/50 border-govborder opacity-60'
+                          : 'bg-alabaster border-govborder opacity-60'
                       }`}
                     >
                       <div className="flex items-center justify-between">
@@ -327,18 +327,18 @@ export default function ApplicationTrackerPage() {
                           st.hasError
                             ? 'text-goverror'
                             : st.inProgress
-                            ? 'text-navy'
+                            ? 'text-sapphire'
                             : st.completed
-                            ? 'text-heritage-green'
+                            ? 'text-teal'
                             : 'text-govmuted'
                         }`}>
                           Step {st.step}
                         </span>
                         {st.completed && !st.hasError && !st.inProgress && (
-                          <CheckCircle2 className="w-4 h-4 text-heritage-green" />
+                          <CheckCircle2 className="w-4 h-4 text-teal" />
                         )}
                         {st.inProgress && (
-                          <Clock className="w-4 h-4 text-navy" />
+                          <Clock className="w-4 h-4 text-sapphire" />
                         )}
                         {st.hasError && (
                           <AlertCircle className="w-4 h-4 text-goverror" />
@@ -396,10 +396,10 @@ export default function ApplicationTrackerPage() {
                   href={appData.officialPortalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto bg-navy hover:bg-navy-light text-white px-5 py-2.5 rounded-lg text-sm font-semibold inline-flex items-center justify-center space-x-2 transition"
+                  className="w-full sm:w-auto bg-sapphire hover:bg-sapphire-dark text-white px-5 py-2.5 rounded-xl shadow-sm text-sm font-semibold inline-flex items-center justify-center space-x-2 transition"
                 >
                   <span>Verify on {appData.portalName}</span>
-                  <ExternalLink className="w-4 h-4 text-saffron" />
+                  <ExternalLink className="w-4 h-4 text-white" />
                 </a>
 
                 <button
@@ -411,7 +411,7 @@ export default function ApplicationTrackerPage() {
                     });
                     setIsNexconnChatOpen(true);
                   }}
-                  className="text-sm font-semibold text-navy hover:text-saffron-dark transition cursor-pointer"
+                  className="text-sm font-semibold text-sapphire hover:text-sapphire-dark transition cursor-pointer"
                 >
                   Ask Sahayak about this Application →
                 </button>

@@ -43,10 +43,10 @@ export default function FeaturedSchemes({ onSelectScheme }) {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {/* Header bar with generous breathing room */}
-      <div className="flex items-center justify-between border-b border-govborder pb-4">
-        <h2 className="font-heading text-2xl sm:text-[26px] font-bold text-navy tracking-[-0.02em] border-l-4 border-saffron pl-3">
+      <div className="flex items-center justify-between border-b border-govborder pb-5">
+        <h2 className="font-heading text-2xl sm:text-[26px] font-bold text-charcoal tracking-[-0.02em] border-l-4 border-sapphire pl-3.5">
           Featured Schemes
         </h2>
       </div>
@@ -56,9 +56,9 @@ export default function FeaturedSchemes({ onSelectScheme }) {
         {schemes.map((scheme) => (
           <div 
             key={scheme.id}
-            className="gov-card rounded-xl p-6 sm:p-8 border border-govborder flex flex-col justify-between hover:border-navy/40 transition-colors duration-200 bg-white"
+            className="bg-white rounded-xl p-8 border border-govborder shadow-sm flex flex-col justify-between hover:border-sapphire/40 transition-colors duration-200"
           >
-            <div className="space-y-5">
+            <div className="space-y-6">
               {/* Card Top: Scheme Logo & Verified Badge */}
               <div className="flex items-center justify-between">
                 <div className="w-14 h-14 rounded-full bg-white border border-govborder flex items-center justify-center p-1">
@@ -70,14 +70,14 @@ export default function FeaturedSchemes({ onSelectScheme }) {
                   />
                 </div>
 
-                <span className="text-heritage-green bg-heritage-green/10 px-2.5 py-1 rounded-full text-xs font-semibold">
+                <span className="text-teal bg-teal-soft border border-teal/25 px-3 py-1 rounded-full text-xs font-semibold">
                   Verified
                 </span>
               </div>
 
               {/* Title & Description */}
               <div>
-                <h3 className="font-heading text-lg font-bold text-navy leading-snug line-clamp-1 mb-2.5">
+                <h3 className="font-heading text-lg font-bold text-charcoal leading-snug line-clamp-1 mb-2.5">
                   {scheme.name}
                 </h3>
                 
@@ -88,10 +88,10 @@ export default function FeaturedSchemes({ onSelectScheme }) {
             </div>
 
             {/* Bottom Action Button with comfortable tap target */}
-            <div className="pt-5 mt-5 border-t border-govborder">
+            <div className="pt-6 mt-6 border-t border-govborder">
               <button
                 onClick={() => onSelectScheme(scheme)}
-                className="w-full sm:w-auto bg-saffron hover:bg-saffron-light text-navy font-bold text-sm px-6 py-2.5 rounded-md transition"
+                className="w-full sm:w-auto bg-sapphire hover:bg-sapphire-dark text-white font-semibold text-sm px-6 py-2.5 rounded-lg shadow-sm transition cursor-pointer"
               >
                 Learn More
               </button>

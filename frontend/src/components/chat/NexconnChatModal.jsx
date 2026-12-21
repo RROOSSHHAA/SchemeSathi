@@ -347,13 +347,13 @@ export default function NexconnChatModal({ isOpen, onClose, initialScheme = null
   const currentMessages = messagesByPersona[activePersona.id] || [];
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-fade-in">
-      <div className="bg-white rounded-xl shadow-2xl w-full max-w-4xl h-[90vh] max-h-[760px] flex flex-col border border-govborder overflow-hidden">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-charcoal/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
+      <div className="bg-white rounded-xl shadow-sm w-full max-w-4xl h-[90vh] max-h-[760px] flex flex-col border border-govborder overflow-hidden">
         
         {/* Government Top Bar with Voice Assistant Logo next to title */}
-        <div className="bg-navy text-white px-4 py-3 sm:px-6 flex items-center justify-between border-b border-navy-light">
+        <div className="bg-sapphire text-white px-4 py-3 sm:px-6 flex items-center justify-between border-b border-sapphire-dark">
           <div className="flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-full bg-saffron/20 border border-saffron flex items-center justify-center text-saffron shrink-0">
+            <div className="w-9 h-9 rounded-full bg-white/15 border border-white/25 flex items-center justify-center text-white shrink-0">
               <MessageSquare className="w-5 h-5" />
             </div>
             <div>
@@ -366,7 +366,7 @@ export default function NexconnChatModal({ isOpen, onClose, initialScheme = null
                 <button
                   type="button"
                   onClick={toggleVoiceListening}
-                  className={`inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold transition-all shadow-xs cursor-pointer border ${
+                  className={`inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold transition-all cursor-pointer border ${
                     isListening
                       ? 'bg-red-500 text-white border-red-600 animate-pulse ring-2 ring-red-400'
                       : 'bg-saffron text-navy border-saffron-dark hover:bg-saffron-light'
@@ -428,8 +428,8 @@ export default function NexconnChatModal({ isOpen, onClose, initialScheme = null
                 onClick={() => setActivePersona(persona)}
                 className={`flex items-center space-x-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all shrink-0 ${
                   isSelected
-                    ? 'bg-navy text-white shadow-xs'
-                    : 'bg-white text-charcoal hover:bg-gray-100 border border-govborder'
+                    ? 'bg-sapphire text-white shadow-sm'
+                    : 'bg-white text-charcoal hover:bg-alabaster border border-govborder'
                 }`}
               >
                 <img 
@@ -449,10 +449,10 @@ export default function NexconnChatModal({ isOpen, onClose, initialScheme = null
         </div>
 
         {/* Chat Body */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-alabaster/40">
+        <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5 bg-alabaster">
           
           {/* Active Persona Profile Card */}
-          <div className="bg-white p-3.5 rounded-lg border border-govborder shadow-2xs flex items-center space-x-3.5">
+          <div className="bg-white p-4 rounded-lg border border-govborder flex items-center space-x-3.5">
             <img 
               src={activePersona.avatar} 
               alt={activePersona.name} 
@@ -490,8 +490,8 @@ export default function NexconnChatModal({ isOpen, onClose, initialScheme = null
                 <div 
                   className={`max-w-[85%] sm:max-w-[75%] px-4 py-3 rounded-xl text-xs sm:text-sm leading-relaxed relative group ${
                     msg.isUser
-                      ? 'bg-navy text-white rounded-br-xs shadow-xs'
-                      : 'bg-white text-charcoal border border-govborder rounded-bl-xs shadow-2xs'
+                      ? 'bg-navy text-white rounded-br-xs'
+                      : 'bg-white text-charcoal border border-govborder rounded-bl-xs'
                   }`}
                 >
                   <p className="whitespace-pre-line">{msg.text}</p>
@@ -611,9 +611,9 @@ export default function NexconnChatModal({ isOpen, onClose, initialScheme = null
             <button
               type="submit"
               disabled={!inputText.trim() || isSending}
-              className={`px-4 py-2.5 rounded-lg font-semibold text-xs sm:text-sm flex items-center space-x-1.5 transition-all shrink-0 ${
+              className={`px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center space-x-1.5 transition-all shrink-0 ${
                 inputText.trim() && !isSending
-                  ? 'bg-navy text-white hover:bg-navy-light shadow-xs cursor-pointer'
+                  ? 'bg-sapphire text-white hover:bg-sapphire-dark shadow-sm cursor-pointer'
                   : 'bg-gray-200 text-gray-400 cursor-not-allowed'
               }`}
             >

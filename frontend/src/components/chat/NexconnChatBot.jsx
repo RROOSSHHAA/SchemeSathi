@@ -168,12 +168,12 @@ export default function NexconnChatBot() {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-6 right-6 z-50 flex items-center space-x-2.5 bg-navy hover:bg-navy-light text-white px-5 py-3.5 rounded-full transition-colors duration-200 border border-saffron/40 group"
+          className="fixed bottom-6 right-6 z-50 flex items-center space-x-2.5 bg-sapphire hover:bg-sapphire-dark text-white px-5 py-3.5 rounded-full shadow-sm transition-colors duration-200 border border-sapphire-light/40 group cursor-pointer"
           title="Open Sahayak"
         >
           <div className="relative">
-            <Bot className="w-5 h-5 text-saffron" />
-            <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-heritage-green rounded-full"></span>
+            <Bot className="w-5 h-5 text-white" />
+            <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-teal-light rounded-full"></span>
           </div>
           <span className="text-sm font-semibold tracking-wide">Sahayak</span>
         </button>
@@ -181,23 +181,23 @@ export default function NexconnChatBot() {
 
       {/* Floating Chat Modal */}
       {isOpen && (
-        <div className="fixed bottom-6 right-6 z-50 w-[95vw] sm:w-[440px] h-[640px] max-h-[85vh] bg-white rounded-2xl border border-govborder flex flex-col overflow-hidden">
+        <div className="fixed bottom-6 right-6 z-50 w-[95vw] sm:w-[440px] h-[640px] max-h-[85vh] bg-white rounded-xl border border-govborder shadow-sm flex flex-col overflow-hidden">
           
           {/* Header */}
-          <div className="bg-navy text-white p-4 flex items-center justify-between border-b border-saffron/40">
+          <div className="bg-sapphire text-white p-4 flex items-center justify-between border-b border-sapphire-dark">
             <div className="flex items-center space-x-2.5">
-              <div className="w-9 h-9 rounded-full bg-white/10 border border-saffron/50 flex items-center justify-center">
-                <Bot className="w-5 h-5 text-saffron" />
+              <div className="w-9 h-9 rounded-full bg-white/15 border border-white/25 flex items-center justify-center">
+                <Bot className="w-5 h-5 text-white" />
               </div>
               <div>
                 <div className="flex items-center space-x-1.5">
                   <h3 className="font-heading font-bold text-sm tracking-wide">Sahayak</h3>
-                  <span className="bg-heritage-green/30 text-white text-[9px] font-bold px-1.5 py-0.5 rounded border border-heritage-light/40">ONLINE</span>
+                  <span className="bg-teal text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full border border-teal-light/40">ONLINE</span>
                 </div>
-                <p className="text-[11px] text-gray-300 flex items-center space-x-1">
+                <p className="text-[11px] text-blue-100 flex items-center space-x-1">
                   <span>Citizen Assistance Desk</span>
                   <span>•</span>
-                  <span className="text-saffron">3 Personas Active</span>
+                  <span className="text-teal-soft font-semibold">3 Personas Active</span>
                 </p>
               </div>
             </div>

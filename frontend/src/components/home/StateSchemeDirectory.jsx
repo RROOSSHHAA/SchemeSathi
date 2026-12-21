@@ -44,13 +44,13 @@ export default function StateSchemeDirectory() {
   }, [normalized, showAll]);
 
   return (
-    <section id="states" className="gov-card bg-white rounded-xl border border-govborder p-6 sm:p-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-govborder pb-5 mb-6">
+    <section id="states" className="bg-white rounded-xl border border-govborder shadow-sm p-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 border-b border-govborder pb-6 mb-7">
         <div>
-          <h2 className="font-heading text-2xl sm:text-[26px] font-bold text-navy tracking-[-0.02em] border-l-4 border-saffron pl-3">
+          <h2 className="font-heading text-2xl sm:text-[26px] font-bold text-charcoal tracking-[-0.02em] border-l-4 border-sapphire pl-3.5">
             State &amp; Union Territory Schemes
           </h2>
-          <p className="text-sm text-govmuted mt-1.5 leading-relaxed">
+          <p className="text-sm text-charcoal-light mt-1.5 leading-relaxed">
             Explore flagship welfare schemes across India or search any State / UT
           </p>
         </div>
@@ -60,29 +60,29 @@ export default function StateSchemeDirectory() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search any of 36 States / UTs..."
-            className="w-full rounded-lg border border-govborder pl-9 pr-3 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-saffron"
+            className="w-full rounded-lg border border-govborder bg-alabaster pl-9 pr-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sapphire"
           />
         </label>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredStates.map(([state, scheme]) => (
-          <div key={state} className="border border-govborder rounded-lg p-4 sm:p-5 bg-alabaster/60 hover:border-navy/40 transition">
-            <h3 className="font-heading text-sm font-bold text-navy leading-snug">{state}</h3>
-            <p className="text-xs sm:text-sm text-govmuted mt-1 leading-relaxed">{scheme}</p>
+          <div key={state} className="border border-govborder rounded-xl p-6 bg-alabaster hover:border-sapphire/40 transition">
+            <h3 className="font-heading text-sm font-bold text-charcoal leading-snug">{state}</h3>
+            <p className="text-xs sm:text-sm text-charcoal-light mt-1.5 leading-relaxed">{scheme}</p>
           </div>
         ))}
       </div>
 
       {!normalized && (
-        <div className="mt-6 pt-4 border-t border-govborder flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
-          <span className="text-govmuted">
-            Showing {filteredStates.length} of {statesAndUnionTerritories.length} States &amp; Union Territories
+        <div className="mt-7 pt-5 border-t border-govborder flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+          <span className="text-charcoal-light">
+            Showing <strong className="text-teal font-semibold">{filteredStates.length}</strong> of <strong className="text-teal font-semibold">{statesAndUnionTerritories.length}</strong> States &amp; Union Territories
           </span>
           <button
             type="button"
             onClick={() => setShowAll((prev) => !prev)}
-            className="font-semibold text-navy hover:text-saffron-dark transition cursor-pointer"
+            className="font-semibold text-sapphire hover:text-sapphire-dark transition cursor-pointer"
           >
             {showAll ? 'Show Fewer States ↑' : `View All ${statesAndUnionTerritories.length} States & UTs →`}
           </button>

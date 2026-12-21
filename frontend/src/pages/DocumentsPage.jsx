@@ -199,15 +199,15 @@ export default function DocumentsPage() {
       />
 
       {/* Main Container */}
-      <main className="max-w-[1440px] mx-auto px-3 sm:px-4 py-10 sm:py-14 flex-1 w-full space-y-12">
+      <main className="max-w-7xl mx-auto px-6 sm:px-8 py-20 flex-1 w-full space-y-16">
         
         {/* Open-Canvas Header */}
-        <div className="pb-10 border-b border-govborder space-y-5">
-          <p className="text-xs font-bold text-navy uppercase tracking-widest">
+        <div className="pb-12 border-b border-govborder space-y-5">
+          <p className="text-xs font-bold text-teal uppercase tracking-widest">
             Standard Verification Manual
           </p>
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <h1 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-navy">
+            <h1 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-charcoal border-l-4 border-sapphire pl-4">
               Documents Required for Government Schemes
             </h1>
             <div className="flex flex-wrap items-center gap-3 shrink-0 self-start lg:self-auto">
@@ -215,16 +215,16 @@ export default function DocumentsPage() {
                 href="https://www.digilocker.gov.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2.5 bg-white hover:bg-alabaster-dark border border-govborder text-navy rounded-lg text-sm font-semibold inline-flex items-center space-x-1.5 transition"
+                className="px-4 py-2.5 bg-white hover:bg-alabaster-dark border border-govborder text-charcoal rounded-xl shadow-sm text-sm font-semibold inline-flex items-center space-x-1.5 transition"
               >
                 <span>DigiLocker Portal</span>
-                <ExternalLink className="w-3.5 h-3.5 text-navy" />
+                <ExternalLink className="w-3.5 h-3.5 text-sapphire" />
               </a>
               <button
                 onClick={() => setIsNexconnChatOpen(true)}
-                className="px-5 py-2.5 bg-navy hover:bg-navy-light text-white rounded-lg text-sm font-semibold inline-flex items-center space-x-1.5 transition cursor-pointer"
+                className="px-5 py-2.5 bg-sapphire hover:bg-sapphire-dark text-white rounded-xl shadow-sm text-sm font-semibold inline-flex items-center space-x-1.5 transition cursor-pointer"
               >
-                <MessageSquare className="w-3.5 h-3.5 text-saffron" />
+                <MessageSquare className="w-3.5 h-3.5 text-white" />
                 <span>Ask Document Sahayak</span>
               </button>
             </div>
@@ -239,7 +239,7 @@ export default function DocumentsPage() {
           {DOCUMENT_CATEGORIES.map((cat, idx) => (
             <section key={idx} className="space-y-6">
               <div className="border-b border-govborder pb-4">
-                <h2 className="font-heading text-xl sm:text-2xl font-bold tracking-[-0.02em] text-navy">
+                <h2 className="font-heading text-xl sm:text-2xl font-bold tracking-[-0.02em] text-charcoal">
                   {cat.categoryTitle}
                 </h2>
                 <p className="text-sm text-govmuted mt-1.5">
@@ -251,14 +251,14 @@ export default function DocumentsPage() {
                 {cat.documents.map((doc, dIdx) => (
                   <div 
                     key={dIdx}
-                    className="bg-white rounded-lg border border-govborder p-8 transition-colors flex flex-col justify-between space-y-5 hover:border-navy/40"
+                    className="bg-white rounded-xl border border-govborder shadow-sm p-8 transition-colors flex flex-col justify-between space-y-5 hover:border-sapphire/40"
                   >
                     <div className="space-y-2.5">
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="font-heading font-bold text-navy text-base sm:text-lg leading-snug">
+                        <h3 className="font-heading font-bold text-charcoal text-base sm:text-lg leading-snug">
                           {doc.name}
                         </h3>
-                        <span className="text-[11px] font-medium text-heritage-green shrink-0">
+                        <span className="text-[11px] font-semibold text-teal bg-teal-soft border border-teal/25 px-2.5 py-0.5 rounded-full shrink-0">
                           Verified Format
                         </span>
                       </div>
@@ -269,16 +269,16 @@ export default function DocumentsPage() {
                     </div>
 
                     {/* Metadata Specs */}
-                    <div className="space-y-2.5 bg-alabaster p-4 rounded-lg border border-govborder text-sm">
+                    <div className="space-y-2.5 bg-alabaster p-4 rounded-xl border border-govborder text-sm">
                       <div>
-                        <span className="font-semibold text-navy text-xs block">
+                        <span className="font-semibold text-charcoal text-xs block">
                           Issuing Authority
                         </span>
                         <span className="text-charcoal-light text-sm">{doc.issuingAuthority}</span>
                       </div>
 
                       <div>
-                        <span className="font-semibold text-navy text-xs block">
+                        <span className="font-semibold text-charcoal text-xs block">
                           How to Obtain
                         </span>
                         <span className="text-charcoal-light font-mono text-xs break-words">{doc.howToGet}</span>
@@ -287,8 +287,8 @@ export default function DocumentsPage() {
 
                     {/* Crucial Tip */}
                     <div className="pt-4 border-t border-govborder text-xs text-charcoal-light flex items-start space-x-2">
-                      <AlertCircle className="w-4 h-4 text-saffron-dark shrink-0 mt-0.5" />
-                      <span className="leading-relaxed"><strong className="text-navy">Key Tip:</strong> {doc.crucialTip}</span>
+                      <AlertCircle className="w-4 h-4 text-sapphire shrink-0 mt-0.5" />
+                      <span className="leading-relaxed"><strong className="text-charcoal">Key Tip:</strong> {doc.crucialTip}</span>
                     </div>
 
                   </div>
@@ -299,9 +299,9 @@ export default function DocumentsPage() {
         </div>
 
         {/* Official Portals for Document Services */}
-        <div className="bg-white p-8 sm:p-10 rounded-lg border border-govborder space-y-6">
-          <h2 className="font-heading text-xl font-bold tracking-[-0.02em] text-navy flex items-center space-x-2">
-            <Building2 className="w-5 h-5 text-heritage-green" />
+        <div className="bg-white p-8 rounded-xl border border-govborder shadow-sm space-y-6">
+          <h2 className="font-heading text-xl font-bold tracking-[-0.02em] text-charcoal flex items-center space-x-2">
+            <Building2 className="w-5 h-5 text-teal" />
             <span>Authorized Portals to Apply for Certificates in Maharashtra &amp; India</span>
           </h2>
 
