@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import indianCitizensImage from '../../../../images/indians.webp';
 
 export default function HeroBanner({ onOpenQuestionnaire }) {
@@ -98,14 +98,13 @@ export default function HeroBanner({ onOpenQuestionnaire }) {
           
           {/* Left Text & Action Column with Generous Negative Space */}
           <div className="md:col-span-1 lg:col-span-6 space-y-6 sm:space-y-8 text-left">
-            <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-saffron/40 text-saffron-light text-xs font-semibold backdrop-blur-xs">
-              <ShieldCheck className="w-4 h-4 text-saffron" />
+            <div className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/10 border border-saffron/40 text-saffron-light text-xs font-semibold backdrop-blur-xs">
               <span>National Welfare Eligibility &amp; Citations System</span>
             </div>
 
-            <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.02em] text-white leading-[1.15]">
+            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[50px] xl:text-[54px] font-bold tracking-[-0.02em] text-white leading-[1.2] sm:leading-[1.2]">
               Welcome to the <br />
-              <span className="text-white">Citizen Services Portal</span>
+              <span className="text-saffron-light">Citizen Services Portal</span>
             </h1>
 
             <div className="pt-1">
@@ -120,7 +119,7 @@ export default function HeroBanner({ onOpenQuestionnaire }) {
 
             <div className="pt-2 space-y-3.5">
               <p className="font-heading text-base sm:text-lg font-bold text-white tracking-wide">
-                Secure &bull; Transparent &bull; Efficient Governance.
+                Secure &bull; Transparent &bull; Efficient Governance
               </p>
               <p className="text-xs sm:text-sm text-gray-300 max-w-[58ch] leading-relaxed">
                 Empowering Indian citizens with deterministic scheme eligibility verification, official gov.in source citations, and verified step-by-step application guidance.

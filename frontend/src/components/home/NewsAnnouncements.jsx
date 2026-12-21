@@ -1,5 +1,4 @@
 import React from 'react';
-import { Bell, Calendar } from 'lucide-react';
 
 export default function NewsAnnouncements({ onSelectAnnouncement }) {
   const announcements = [
@@ -33,9 +32,8 @@ export default function NewsAnnouncements({ onSelectAnnouncement }) {
     <div className="space-y-6">
       {/* Section Header */}
       <div className="flex items-center justify-between border-b border-govborder pb-4">
-        <h2 className="font-heading text-xl sm:text-2xl font-bold text-navy tracking-[-0.02em] flex items-center space-x-2">
-          <Bell className="w-5 h-5 text-saffron" />
-          <span>Latest News &amp; Announcements</span>
+        <h2 className="font-heading text-2xl sm:text-[26px] font-bold text-navy tracking-[-0.02em] border-l-4 border-saffron pl-3">
+          Latest News &amp; Announcements
         </h2>
       </div>
 
@@ -54,9 +52,8 @@ export default function NewsAnnouncements({ onSelectAnnouncement }) {
                   <h4 className="font-heading text-sm font-bold text-navy group-hover:text-navy-light transition line-clamp-1">
                     {item.title}
                   </h4>
-                  <span className="text-xs text-govmuted whitespace-nowrap flex items-center space-x-1">
-                    <Calendar className="w-3 h-3" />
-                    <span>{item.date}</span>
+                  <span className="text-xs text-govmuted whitespace-nowrap">
+                    {item.date}
                   </span>
                 </div>
                 <p className="text-sm text-charcoal-light mt-1.5 line-clamp-2 leading-relaxed">

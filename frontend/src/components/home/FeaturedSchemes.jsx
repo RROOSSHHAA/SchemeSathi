@@ -1,5 +1,4 @@
 import React from 'react';
-import { ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 export default function FeaturedSchemes({ onSelectScheme }) {
   const schemes = [
@@ -47,8 +46,8 @@ export default function FeaturedSchemes({ onSelectScheme }) {
     <div className="space-y-6">
       {/* Header bar with generous breathing room */}
       <div className="flex items-center justify-between border-b border-govborder pb-4">
-        <h2 className="font-heading text-xl sm:text-2xl font-bold text-navy tracking-[-0.02em] flex items-center space-x-2">
-          <span>Featured Schemes</span>
+        <h2 className="font-heading text-2xl sm:text-[26px] font-bold text-navy tracking-[-0.02em] border-l-4 border-saffron pl-3">
+          Featured Schemes
         </h2>
       </div>
 
@@ -71,10 +70,9 @@ export default function FeaturedSchemes({ onSelectScheme }) {
                   />
                 </div>
 
-                <div className="flex items-center space-x-1.5 text-heritage-green bg-heritage-green/10 px-2.5 py-1 rounded-full text-xs font-semibold">
-                  <CheckCircle2 className="w-4 h-4 text-heritage-green" />
-                  <span className="text-xs">Verified</span>
-                </div>
+                <span className="text-heritage-green bg-heritage-green/10 px-2.5 py-1 rounded-full text-xs font-semibold">
+                  Verified
+                </span>
               </div>
 
               {/* Title & Description */}

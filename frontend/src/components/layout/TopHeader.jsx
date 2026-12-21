@@ -26,13 +26,19 @@ export default function TopHeader({ searchQuery, setSearchQuery, onSearchSubmit,
       <div className="max-w-[1440px] mx-auto px-3 sm:px-4 py-2 sm:py-2.5">
         <div className="flex items-center justify-between gap-4">
           
-          {/* Left Brand: Scheme Saathi Logo (Static non-link brand block) */}
+          {/* Left Brand: State Emblem + Scheme Saathi Logo (Static non-link brand block) */}
           <div className="flex items-center shrink-0 select-none">
-            <div className="flex items-center space-x-2.5">
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <img
+                src="/assets/satyameva-jayate.webp"
+                alt="State Emblem of India"
+                className="w-8 h-9 sm:w-9 sm:h-10 object-contain bg-white rounded-md p-0.5 shrink-0"
+              />
+              <span className="h-7 sm:h-8 w-px bg-white/25 shrink-0" aria-hidden="true" />
               <img
                 src="/assets/scheme-saathi-logo.png"
                 alt="Scheme Saathi logo"
-                className="w-11 h-11 sm:w-12 sm:h-12 aspect-square object-cover rounded-lg border border-white/20 shrink-0"
+                className="w-9 h-9 sm:w-10 sm:h-10 aspect-square object-cover rounded-lg border border-white/20 shrink-0"
               />
               <div className="flex flex-col leading-tight">
                 {activeLang !== 'en' && (

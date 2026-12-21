@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { MapPin, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 
 const statesAndUnionTerritories = [
   ['Andhra Pradesh', 'YSR Navasakam'], ['Arunachal Pradesh', 'CMLADA'],
@@ -23,29 +23,43 @@ const statesAndUnionTerritories = [
   ['Puducherry', 'Pudhu Vaazhvu']
 ];
 
+const FEATURED_STATES = ['Maharashtra', 'Uttar Pradesh', 'Gujarat', 'Tamil Nadu', 'Karnataka', 'Rajasthan'];
+
 export default function StateSchemeDirectory() {
   const [query, setQuery] = useState('');
+  const [showAll, setShowAll] = useState(false);
+
+  const normalized = query.trim().toLowerCase();
+
   const filteredStates = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
-    if (!normalized) return statesAndUnionTerritories;
+    if (!normalized) {
+      if (showAll) return statesAndUnionTerritories;
+      return FEATURED_STATES.map((name) =>
+        statesAndUnionTerritories.find(([state]) => state === name)
+      ).filter(Boolean);
+    }
     return statesAndUnionTerritories.filter(([state, scheme]) =>
       `${state} ${scheme}`.toLowerCase().includes(normalized)
     );
-  }, [query]);
+  }, [normalized, showAll]);
 
   return (
     <section id="states" className="gov-card bg-white rounded-xl border border-govborder p-6 sm:p-8">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-govborder pb-5 mb-6">
         <div>
-          <h2 className="font-heading text-xl sm:text-2xl font-bold text-navy tracking-[-0.02em]">State &amp; Union Territory Schemes</h2>
-          <p className="text-sm text-govmuted mt-1 leading-relaxed">Explore welfare schemes available across India</p>
+          <h2 className="font-heading text-2xl sm:text-[26px] font-bold text-navy tracking-[-0.02em] border-l-4 border-saffron pl-3">
+            State &amp; Union Territory Schemes
+          </h2>
+          <p className="text-sm text-govmuted mt-1.5 leading-relaxed">
+            Explore flagship welfare schemes across India or search any State / UT
+          </p>
         </div>
         <label className="relative block w-full sm:w-72">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-govmuted" />
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search state or scheme"
+            placeholder="Search any of 36 States / UTs..."
             className="w-full rounded-lg border border-govborder pl-9 pr-3 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-saffron"
           />
         </label>
@@ -54,18 +68,27 @@ export default function StateSchemeDirectory() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
         {filteredStates.map(([state, scheme]) => (
           <div key={state} className="border border-govborder rounded-lg p-4 sm:p-5 bg-alabaster/60 hover:border-navy/40 transition">
-            <div className="flex items-start space-x-3">
-              <div className="w-8 h-8 rounded-full bg-navy text-saffron flex items-center justify-center flex-shrink-0 mt-0.5">
-                <MapPin className="w-4 h-4" />
-              </div>
-              <div className="min-w-0">
-                <h3 className="font-heading text-sm font-bold text-navy leading-snug">{state}</h3>
-                <p className="text-xs sm:text-sm text-govmuted mt-1 leading-relaxed">{scheme}</p>
-              </div>
-            </div>
+            <h3 className="font-heading text-sm font-bold text-navy leading-snug">{state}</h3>
+            <p className="text-xs sm:text-sm text-govmuted mt-1 leading-relaxed">{scheme}</p>
           </div>
         ))}
       </div>
+
+      {!normalized && (
+        <div className="mt-6 pt-4 border-t border-govborder flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+          <span className="text-govmuted">
+            Showing {filteredStates.length} of {statesAndUnionTerritories.length} States &amp; Union Territories
+          </span>
+          <button
+            type="button"
+            onClick={() => setShowAll((prev) => !prev)}
+            className="font-semibold text-navy hover:text-saffron-dark transition cursor-pointer"
+          >
+            {showAll ? 'Show Fewer States ↑' : `View All ${statesAndUnionTerritories.length} States & UTs →`}
+          </button>
+        </div>
+      )}
+
       {filteredStates.length === 0 && (
         <p className="text-sm text-govmuted text-center py-8">No matching state or scheme found.</p>
       )}

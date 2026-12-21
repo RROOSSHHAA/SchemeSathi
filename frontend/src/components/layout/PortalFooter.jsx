@@ -10,11 +10,17 @@ export default function PortalFooter() {
           
           {/* Left Column: Emblem & Portal Mission */}
           <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center space-x-3">
+            <div className="flex items-center gap-3">
+              <img
+                src="/assets/satyameva-jayate.webp"
+                alt="State Emblem of India"
+                className="h-11 w-auto object-contain bg-white rounded-md p-1 shrink-0"
+              />
+              <span className="h-8 w-px bg-white/25 shrink-0" aria-hidden="true" />
               <img
                 src="/assets/scheme-saathi-logo.png"
                 alt="Scheme Saathi logo"
-                className="w-14 h-14 aspect-square object-cover rounded-lg border border-white/20 shrink-0"
+                className="w-11 h-11 aspect-square object-cover rounded-lg border border-white/20 shrink-0"
               />
               <div>
                 <h3 className="font-heading text-sm font-bold text-white tracking-wide">
