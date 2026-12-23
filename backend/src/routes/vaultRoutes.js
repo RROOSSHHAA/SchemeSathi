@@ -13,7 +13,7 @@ setInterval(() => {
       ephemeralVault.delete(key);
     }
   }
-}, 60 * 1000);
+}, 60 * 1000).unref();
 
 /**
  * POST /api/v1/vault/assist

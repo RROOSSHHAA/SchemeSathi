@@ -26,4 +26,17 @@ describe('Health & Security Endpoints', () => {
     assert.ok(res.headers['x-content-type-options'] === 'nosniff');
     assert.ok(res.headers['x-frame-options'] === 'SAMEORIGIN');
   });
+
+  test('GET /api/v1/tracker/:id returns 200 for valid ID and 404 for unknown ID', async () => {
+    const validRes = await request(app).get('/api/v1/tracker/MH-DBT-2026-4481');
+    assert.strictEqual(validRes.status, 200);
+    assert.strictEqual(validRes.body.success, true);
+    assert.strictEqual(validRes.body.found, true);
+
+    const invalidRes = await request(app).get('/api/v1/tracker/INVALID-9999');
+    assert.strictEqual(invalidRes.status, 404);
+    assert.strictEqual(invalidRes.body.success, false);
+    assert.strictEqual(invalidRes.body.found, false);
+    assert.strictEqual(invalidRes.body.error.code, 'APPLICATION_NOT_FOUND');
+  });
 });

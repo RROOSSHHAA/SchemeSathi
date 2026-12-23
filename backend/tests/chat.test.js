@@ -7,6 +7,7 @@ import {
   collectQuestionEvidence
 } from '../src/services/questionAnswerService.js';
 import { normalizeOfficialSearchResult } from '../src/services/officialSources.js';
+import { extractStructuredSignals, extractTextFromHtml } from '../src/services/webResearchService.js';
 
 describe('SchemeSathi evidence-based chat', () => {
   test('classifies Hindi and Hinglish requests for new schemes', () => {
@@ -181,12 +182,22 @@ describe('SchemeSathi evidence-based chat', () => {
     assert.equal(evidence.results.length, 1);
   });
 
-  test('accepts only HTTPS government and NIC search results', () => {
+  test('accepts only HTTPS government, NIC, and verified statutory portals (rejecting UAT/staging)', () => {
     assert.equal(normalizeOfficialSearchResult({
       title: 'Official result',
       url: 'https://pib.gov.in/example',
       snippet: 'Official text'
     }).source, 'pib.gov.in');
+    assert.equal(normalizeOfficialSearchResult({
+      title: 'Mudra portal',
+      url: 'https://www.mudra.org.in/offerings',
+      snippet: 'PMMY loan details'
+    }).source, 'www.mudra.org.in');
+    assert.equal(normalizeOfficialSearchResult({
+      title: 'Staging portal',
+      url: 'https://uat.nsp.gov.in/All-Scholarships',
+      snippet: 'Staging link'
+    }), null);
     assert.equal(normalizeOfficialSearchResult({
       title: 'Fake result',
       url: 'https://gov.in.attacker.example/fake',
@@ -197,5 +208,65 @@ describe('SchemeSathi evidence-based chat', () => {
       url: 'http://www.pib.gov.in/example',
       snippet: 'Insecure text'
     }), null);
+  });
+
+  test('matches Hinglish farmer and housing queries against English official results', () => {
+    const kisanAnswer = buildQuestionAnswer('Kisan ke liye koi yojana batao', {
+      sourceStatus: { youcom: 'unconfigured', serpapi: 'ok' },
+      results: [{
+        title: 'PM Kisan Samman Nidhi',
+        url: 'https://pmkisan.gov.in/',
+        source: 'pmkisan.gov.in',
+        snippet: 'Direct income support of ₹6,000 per year for eligible farmer families.'
+      }]
+    }, 'SCHEME_PMKISAN');
+    assert.match(kisanAnswer.text, /PM Kisan Samman Nidhi/);
+    assert.equal(kisanAnswer.citations.length, 1);
+
+    const housingAnswer = buildQuestionAnswer('ghar banane ke liye yojana', {
+      sourceStatus: { youcom: 'unconfigured', serpapi: 'ok' },
+      results: [{
+        title: 'Pradhan Mantri Awas Yojana - Urban',
+        url: 'https://pmaymis.gov.in/',
+        source: 'pmaymis.gov.in',
+        snippet: 'Affordable housing assistance for eligible families.'
+      }]
+    }, 'SCHEME_HOUSING');
+    assert.match(housingAnswer.text, /Pradhan Mantri Awas Yojana/);
+  });
+
+  test('extracts clean text and structured benefits, eligibility, and documents from official HTML', () => {
+    const html = `
+      <html>
+        <head><title>PM Mudra Yojana</title><meta name="description" content="Collateral free MSME loans"></head>
+        <body>
+          <!-- Owl Stylesheets Custom styles for this template -->
+          <nav>Home Login Menu</nav>
+          <main>
+            <p>Pradhan Mantri Mudra Yojana provides collateral-free loan up to ₹10 lakh for micro and small enterprises.</p>
+            <p>Eligibility criteria: Any Indian citizen aged 18 years or above with a non-farm business plan is eligible.</p>
+            <p>Mandatory documents include Aadhaar Card, PAN Card, Udyam Registration, and Bank Passbook. Apply online via JanSamarth portal.</p>
+          </main>
+        </body>
+      </html>
+    `;
+    const parsed = extractTextFromHtml(html);
+    assert.equal(parsed.title, 'PM Mudra Yojana');
+    assert.doesNotMatch(parsed.bodyText, /Owl Stylesheets/);
+    const signals = extractStructuredSignals(`${parsed.description}. ${parsed.bodyText}`);
+    assert.ok(signals.benefits.length >= 1);
+    assert.ok(signals.eligibility.length >= 1);
+    assert.ok(signals.documents.includes('Aadhaar Card'));
+    assert.ok(signals.documents.includes('PAN Card'));
+    assert.ok(signals.documents.includes('Udyam / Business Registration'));
+  });
+
+  test('strips leaked HTML comment tail fragments from search snippets', () => {
+    const clean = normalizeOfficialSearchResult({
+      title: 'National Scholarship Portal',
+      url: 'https://scholarships.gov.in/',
+      snippet: 'Owl Stylesheets Custom styles for this template --> . National Scholarship Portal is live.'
+    });
+    assert.equal(clean.snippet, 'National Scholarship Portal is live.');
   });
 });

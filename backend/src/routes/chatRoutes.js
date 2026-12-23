@@ -1,7 +1,7 @@
 import express from 'express';
 import { issueNexconnToken } from '../services/nexconnService.js';
 import { classifyIntent } from '../services/chatIntent.js';
-import { buildQuestionAnswer, collectQuestionEvidence } from '../services/questionAnswerService.js';
+import { researchQuestionAndBuildCouncil } from '../services/questionAnswerService.js';
 
 const router = express.Router();
 
@@ -85,6 +85,8 @@ router.post('/multi-agent', async (req, res, next) => {
   try {
     const userMessage = typeof req.body?.userMessage === 'string' ? req.body.userMessage.trim() : '';
     const schemeTitle = typeof req.body?.schemeTitle === 'string' ? req.body.schemeTitle.trim() : '';
+    const pincode = typeof req.body?.pincode === 'string' ? req.body.pincode.trim() : '400072';
+    const district = typeof req.body?.district === 'string' ? req.body.district.trim() : 'Mumbai';
     const query = userMessage || schemeTitle;
     if (!query) {
       return res.status(400).json({
@@ -103,6 +105,7 @@ router.post('/multi-agent', async (req, res, next) => {
     let sourceStatus = {};
 
     if (intent === 'GREETING') {
+      const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
       councilResponses = [
         {
           id: `msg-${Date.now()}-1`,
@@ -110,27 +113,37 @@ router.post('/multi-agent', async (req, res, next) => {
           role: 'Compliance & Verification Officer',
           avatarBadge: '🛡️ Officer',
           themeColor: 'cyan',
-          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-          text: 'Namaste! 🙏 Main SchemeSathi se hoon. Aap scheme ka naam, apna state, ya kis tarah ki madad chahiye batayein. Main jawab official sources se mili jaankari aur citations ke saath dunga.'
+          timestamp: now,
+          text: 'Namaste! 🙏 Main SchemeSathi se hoon. Aap kisi bhi Central ya State yojana (Mudra, PM Kisan, Ladki Bahin, Ayushman Bharat, PMAY, Scholarship, etc.) ke baare me pooch sakte hain — main live official websites research karke eligibility, documents aur official links dunga.'
+        },
+        {
+          id: `msg-${Date.now()}-2`,
+          sender: 'Ramesh Patel',
+          role: 'Verified Beneficiary Mentor',
+          avatarBadge: '✅ Mentor',
+          themeColor: 'emerald',
+          timestamp: now,
+          text: 'Aur agar bank branch, collateral, ya NPCI Aadhaar seeding me koi dikkat ho toh mujhse poochiye!'
+        },
+        {
+          id: `msg-${Date.now()}-3`,
+          sender: 'Anand Verma',
+          role: 'Jan Seva Kendra (CSC) Lead',
+          avatarBadge: '📍 CSC Desk',
+          themeColor: 'amber',
+          timestamp: now,
+          text: 'Biometric e-KYC ya nazdeeki Jan Seva Kendra (CSC) dhundhne ke liye apna pincode ya shehar batayein.'
         }
       ];
     } else {
-      const evidence = await collectQuestionEvidence(query, intent);
-      const answer = buildQuestionAnswer(query, evidence, intent);
-      citations = answer.citations;
-      sourceStatus = evidence.sourceStatus;
-
-      councilResponses = [
-        {
-          id: `msg-${Date.now()}-1`,
-          sender: 'Priya Sharma',
-          role: 'Compliance & Verification Officer',
-          avatarBadge: '🛡️ Officer',
-          themeColor: 'cyan',
-          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-          text: answer.text
-        }
-      ];
+      const council = await researchQuestionAndBuildCouncil(query, intent, {
+        pincode,
+        district,
+        schemeTitle: userMessage ? schemeTitle : ''
+      });
+      councilResponses = council.messages;
+      citations = council.citations;
+      sourceStatus = council.sourceStatus;
     }
 
     return res.status(200).json({

@@ -5,6 +5,27 @@ import { verifySchemeWithYouCom } from '../services/youService.js';
 import { getNearestCSCCenters, findOfficialSchemePDF } from '../services/serpService.js';
 
 const router = express.Router();
+let supabaseSkipUntil = 0;
+
+async function fetchSchemesWithFastFallback() {
+  if (!supabase || Date.now() < supabaseSkipUntil) {
+    return { schemes: FALLBACK_SCHEMES, source: 'demoshield_cache' };
+  }
+  try {
+    const timeoutPromise = new Promise((_, reject) =>
+      setTimeout(() => reject(new Error('Supabase query timed out')), 1200)
+    );
+    const queryPromise = supabase.from('schemes').select('*').order('created_at', { ascending: false });
+    const { data, error } = await Promise.race([queryPromise, timeoutPromise]);
+    if (!error && data && data.length > 0) {
+      return { schemes: data, source: 'supabase' };
+    }
+    supabaseSkipUntil = Date.now() + 60 * 1000;
+  } catch {
+    supabaseSkipUntil = Date.now() + 60 * 1000;
+  }
+  return { schemes: FALLBACK_SCHEMES, source: 'demoshield_cache' };
+}
 
 /**
  * GET /api/v1/schemes
@@ -12,13 +33,8 @@ const router = express.Router();
  */
 router.get('/', async (req, res, next) => {
   try {
-    if (supabase) {
-      const { data, error } = await supabase.from('schemes').select('*').order('created_at', { ascending: false });
-      if (!error && data && data.length > 0) {
-        return res.status(200).json({ success: true, count: data.length, source: 'supabase', data });
-      }
-    }
-    return res.status(200).json({ success: true, count: FALLBACK_SCHEMES.length, source: 'demoshield_cache', data: FALLBACK_SCHEMES });
+    const { schemes, source } = await fetchSchemesWithFastFallback();
+    return res.status(200).json({ success: true, count: schemes.length, source, data: schemes });
   } catch (err) {
     return res.status(200).json({ success: true, count: FALLBACK_SCHEMES.length, source: 'demoshield_fallback', data: FALLBACK_SCHEMES });
   }
@@ -33,18 +49,7 @@ router.post('/match', async (req, res, next) => {
   try {
     const { age = 25, income = 200000, state = 'Maharashtra', gender = 'ALL', occupation = 'Small Business', pincode = '400072' } = req.body;
 
-    let allSchemes = FALLBACK_SCHEMES;
-
-    if (supabase) {
-      try {
-        const { data, error } = await supabase.from('schemes').select('*');
-        if (!error && data && data.length > 0) {
-          allSchemes = data;
-        }
-      } catch (e) {
-        console.warn('Supabase query error, fallback active:', e.message);
-      }
-    }
+    const { schemes: allSchemes } = await fetchSchemesWithFastFallback();
 
     const numAge = Number(age) || 25;
     const numIncome = Number(income) || 200000;
