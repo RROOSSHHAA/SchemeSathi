@@ -4,7 +4,7 @@ import { CheckCircle2 } from 'lucide-react';
 
 export default function HeroBanner({ onOpenQuestionnaire }) {
   return (
-    <section className="bg-gradient-to-br from-[#0F172A] via-[#172554] to-[#1E40AF] text-white relative overflow-hidden min-h-[calc(100vh-60px)] flex items-center py-20 lg:py-24 border-b-4 border-sapphire">
+    <section className="bg-gradient-to-br from-[#0F172A] via-[#172554] to-[#1E40AF] text-white relative overflow-hidden min-h-[calc(100dvh-68px)] lg:min-h-[calc(100dvh-78px)] flex items-center py-12 sm:py-16 lg:py-20 border-b-4 border-sapphire">
       {/* Softly Fluttering Indian Tricolour Odhani / Silk Ribbon Breeze */}
       <div
         className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0"
@@ -89,54 +89,54 @@ export default function HeroBanner({ onOpenQuestionnaire }) {
         </svg>
       </div>
 
-      <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
-        <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
           
           {/* Left Text & Action Column with Generous Negative Space */}
-          <div className="md:col-span-1 lg:col-span-6 space-y-6 sm:space-y-8 text-left">
-            <div className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-teal/25 border border-teal-light/40 text-teal-soft text-xs font-semibold backdrop-blur-xs">
+          <div className="md:col-span-7 lg:col-span-6 space-y-5 sm:space-y-7 text-center md:text-left">
+            <div className="inline-flex items-center px-3 sm:px-3.5 py-1.5 rounded-full bg-teal/25 border border-teal-light/40 text-teal-soft text-[11px] sm:text-xs font-semibold backdrop-blur-xs">
               <span>National Welfare Eligibility &amp; Citations System</span>
             </div>
 
-            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[42px] xl:text-[44px] font-bold tracking-[-0.02em] text-white leading-[1.2] sm:leading-[1.2]">
+            <h1 className="font-heading text-[28px] sm:text-4xl md:text-[34px] lg:text-[42px] xl:text-[46px] font-bold tracking-[-0.02em] text-white leading-[1.18]">
               Welcome to the <br />
               <span className="text-blue-200">Citizen Services Portal</span>
             </h1>
 
-            <div className="pt-1">
+            <div className="pt-1 flex justify-center md:justify-start">
               <button
                 onClick={onOpenQuestionnaire}
-                className="bg-sapphire-light hover:bg-sapphire text-white font-semibold border border-white/25 text-sm sm:text-base px-8 py-4 rounded-xl shadow-sm transition inline-flex items-center justify-center cursor-pointer"
+                className="w-full sm:w-auto bg-sapphire-light hover:bg-sapphire text-white font-semibold border border-white/25 text-sm sm:text-base px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl shadow-sm transition inline-flex items-center justify-center cursor-pointer"
               >
                 <span>Access Your Services Instantly</span>
               </button>
             </div>
 
-            <div className="pt-2 space-y-3.5">
-              <p className="font-heading text-base sm:text-lg font-bold text-white tracking-wide">
+            <div className="pt-1 sm:pt-2 space-y-3">
+              <p className="font-heading text-sm sm:text-base lg:text-lg font-bold text-white tracking-wide">
                 Secure &bull; Transparent &bull; Efficient Governance
               </p>
-              <p className="text-xs sm:text-sm text-slate-200 max-w-[58ch] leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-200 max-w-[56ch] mx-auto md:mx-0 leading-relaxed">
                 Empowering Indian citizens with deterministic scheme eligibility verification, official gov.in source citations, and verified step-by-step application guidance.
               </p>
             </div>
           </div>
 
           {/* Right Citizen Showcase Column with Floating Tricolour Arc Orbit & Aura (No Box Behind) */}
-          <div className="md:col-span-1 lg:col-span-6">
+          <div className="md:col-span-5 lg:col-span-6">
             <div className="relative space-y-6">
-              <div className="flex justify-center py-6">
-                <div className="relative w-64 sm:w-72 md:w-80 lg:w-96 aspect-square animate-hero-float">
+              <div className="flex justify-center py-4 sm:py-6">
+                <div className="relative w-52 sm:w-64 md:w-56 lg:w-80 xl:w-96 max-w-full aspect-square animate-hero-float">
                   {/* Soft Civic Aura Pulse Ring */}
                   <div
-                    className="absolute -inset-5 rounded-full border border-teal-light/45 animate-civic-pulse pointer-events-none"
+                    className="absolute -inset-3.5 sm:-inset-4 lg:-inset-5 rounded-full border border-teal-light/45 animate-civic-pulse pointer-events-none"
                     aria-hidden="true"
                   />
 
                   {/* Smooth Dual Tricolour Sweeping Orbital Arcs */}
                   <svg
                     viewBox="0 0 240 240"
-                    className="absolute -inset-7 sm:-inset-8 w-[calc(100%+3.5rem)] sm:w-[calc(100%+4rem)] h-[calc(100%+3.5rem)] sm:h-[calc(100%+4rem)] pointer-events-none animate-tricolour-orbit"
+                    className="absolute -inset-5 sm:-inset-6 lg:-inset-8 w-[calc(100%+2.5rem)] sm:w-[calc(100%+3rem)] lg:w-[calc(100%+4rem)] h-[calc(100%+2.5rem)] sm:h-[calc(100%+3rem)] lg:h-[calc(100%+4rem)] pointer-events-none animate-tricolour-orbit"
                     aria-hidden="true"
                   >
                     {/* Subtle Circular Track */}
@@ -181,9 +181,9 @@ export default function HeroBanner({ onOpenQuestionnaire }) {
               </div>
 
               {/* Citizen Showcase Montage Container */}
-              <div className="md:hidden bg-white border border-govborder rounded-xl p-6 shadow-sm">
+              <div className="md:hidden bg-white border border-govborder rounded-xl p-4 sm:p-6 shadow-sm">
                 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
                   
                   {/* Figure 1: Indian Farmer */}
                   <Link

@@ -44,17 +44,17 @@ export default function StateSchemeDirectory() {
   }, [normalized, showAll]);
 
   return (
-    <section id="states" className="bg-white rounded-xl border border-govborder shadow-sm p-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 border-b border-govborder pb-6 mb-7">
-        <div>
-          <h2 className="font-heading text-2xl sm:text-[26px] font-bold text-charcoal tracking-[-0.02em] border-l-4 border-sapphire pl-3.5">
+    <section id="states" className="bg-white rounded-xl border border-govborder shadow-sm p-5 sm:p-6 lg:p-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-5 border-b border-govborder pb-5 sm:pb-6 mb-6 sm:mb-7">
+        <div className="min-w-0">
+          <h2 className="font-heading text-xl sm:text-2xl lg:text-[26px] font-bold text-charcoal tracking-[-0.02em] border-l-4 border-sapphire pl-3.5">
             State &amp; Union Territory Schemes
           </h2>
           <p className="text-sm text-charcoal-light mt-1.5 leading-relaxed">
             Explore flagship welfare schemes across India or search any State / UT
           </p>
         </div>
-        <label className="relative block w-full sm:w-72">
+        <label className="relative block w-full sm:w-64 lg:w-72 shrink-0">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-govmuted" />
           <input
             value={query}
@@ -65,9 +65,9 @@ export default function StateSchemeDirectory() {
         </label>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         {filteredStates.map(([state, scheme]) => (
-          <div key={state} className="border border-govborder rounded-xl p-6 bg-alabaster hover:border-sapphire/40 transition">
+          <div key={state} className="border border-govborder rounded-xl p-4 sm:p-5 lg:p-6 bg-alabaster hover:border-sapphire/40 transition min-w-0">
             <h3 className="font-heading text-sm font-bold text-charcoal leading-snug">{state}</h3>
             <p className="text-xs sm:text-sm text-charcoal-light mt-1.5 leading-relaxed">{scheme}</p>
           </div>

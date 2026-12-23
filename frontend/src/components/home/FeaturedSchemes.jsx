@@ -43,20 +43,20 @@ export default function FeaturedSchemes({ onSelectScheme }) {
   ];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       {/* Header bar with generous breathing room */}
-      <div className="flex items-center justify-between border-b border-govborder pb-5">
-        <h2 className="font-heading text-2xl sm:text-[26px] font-bold text-charcoal tracking-[-0.02em] border-l-4 border-sapphire pl-3.5">
+      <div className="flex items-center justify-between border-b border-govborder pb-4 sm:pb-5">
+        <h2 className="font-heading text-xl sm:text-2xl lg:text-[26px] font-bold text-charcoal tracking-[-0.02em] border-l-4 border-sapphire pl-3.5">
           Featured Schemes
         </h2>
       </div>
 
       {/* Grid of Scheme Cards with Roomy Padding */}
-      <div className="grid sm:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
         {schemes.map((scheme) => (
           <div 
             key={scheme.id}
-            className="bg-white rounded-xl p-8 border border-govborder shadow-sm flex flex-col justify-between hover:border-sapphire/40 transition-colors duration-200"
+            className="bg-white rounded-xl p-5 sm:p-6 lg:p-8 border border-govborder shadow-sm flex flex-col justify-between hover:border-sapphire/40 transition-colors duration-200 min-w-0"
           >
             <div className="space-y-6">
               {/* Card Top: Scheme Logo & Verified Badge */}

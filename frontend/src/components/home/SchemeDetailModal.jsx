@@ -35,9 +35,9 @@ export default function SchemeDetailModal({ scheme, onClose, onCheckEligibility,
         <div className="p-6 space-y-5 text-charcoal text-sm max-h-[75vh] overflow-y-auto">
           
           {/* Department Source Badge */}
-          <div className="bg-alabaster p-3 rounded border border-govborder text-xs flex items-center justify-between">
+          <div className="bg-alabaster p-3 rounded border border-govborder text-xs flex flex-wrap items-center justify-between gap-2">
             <span className="text-govmuted font-medium">Department:</span>
-            <span className="font-semibold text-navy text-right">{scheme.department}</span>
+            <span className="font-semibold text-navy sm:text-right">{scheme.department}</span>
           </div>
 
           {/* Overview */}

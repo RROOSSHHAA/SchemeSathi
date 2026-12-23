@@ -93,15 +93,15 @@ export default function AboutUsPage() {
       />
 
       {/* Main Container */}
-      <main className="max-w-7xl mx-auto px-6 sm:px-8 py-20 flex-1 w-full space-y-16">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-20 flex-1 w-full space-y-12 sm:space-y-16">
         
         {/* Open-Canvas Header */}
-        <div className="pb-12 border-b border-govborder space-y-5">
+        <div className="pb-8 sm:pb-10 lg:pb-12 border-b border-govborder space-y-4 sm:space-y-5">
           <p className="text-xs font-bold text-teal uppercase tracking-widest">
             Project Mission &amp; Technical Architecture
           </p>
 
-          <h1 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-charcoal border-l-4 border-sapphire pl-4 leading-tight">
+          <h1 className="font-heading text-xl sm:text-2xl lg:text-3xl font-bold tracking-[-0.02em] text-charcoal border-l-4 border-sapphire pl-4 leading-tight">
             About Scheme Saathi
           </h1>
 
@@ -109,7 +109,7 @@ export default function AboutUsPage() {
             <strong>Scheme Saathi</strong> is a citizen-centric, AI-assisted public service discovery and eligibility evaluation platform. India hosts thousands of central and state welfare programs, yet millions of eligible citizens miss out due to information fragmentation, complex departmental jargon, and lack of verified procedural guidance.
           </p>
 
-          <div className="pt-2 flex flex-wrap items-center gap-8">
+          <div className="pt-2 flex flex-wrap items-center gap-4 sm:gap-8">
             <Link 
               to="/questionnaire" 
               className="inline-flex items-center space-x-1.5 text-sm font-semibold text-sapphire hover:text-sapphire-dark underline-offset-4 hover:underline transition"
@@ -138,13 +138,13 @@ export default function AboutUsPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {corePillars.map((pillar, idx) => {
               const Icon = pillar.icon;
               return (
                 <div 
                   key={idx}
-                  className="bg-white p-8 rounded-xl border border-govborder shadow-sm transition-colors flex flex-col justify-between space-y-4 hover:border-sapphire/40"
+                  className="bg-white p-5 sm:p-6 lg:p-8 rounded-xl border border-govborder shadow-sm transition-colors flex flex-col justify-between space-y-4 hover:border-sapphire/40 min-w-0"
                 >
                   <div className="space-y-3">
                     <div className="w-10 h-10 rounded-lg bg-sapphire-soft text-sapphire flex items-center justify-center">
@@ -165,15 +165,15 @@ export default function AboutUsPage() {
         </div>
 
         {/* Target Beneficiaries */}
-        <div className="bg-white p-8 rounded-xl border border-govborder shadow-sm space-y-6">
+        <div className="bg-white p-5 sm:p-6 lg:p-8 rounded-xl border border-govborder shadow-sm space-y-6">
           <h2 className="font-heading text-xl sm:text-2xl font-bold tracking-[-0.02em] text-charcoal flex items-center space-x-2">
-            <Users className="w-5 h-5 text-teal" />
+            <Users className="w-5 h-5 text-teal shrink-0" />
             <span>Who Scheme Saathi Serves</span>
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 pt-2">
             {targetBeneficiaries.map((b, idx) => (
-              <div key={idx} className="bg-alabaster p-6 rounded-xl border border-govborder space-y-2">
+              <div key={idx} className="bg-alabaster p-4 sm:p-5 lg:p-6 rounded-xl border border-govborder space-y-2 min-w-0">
                 <span className="font-heading font-bold text-sm sm:text-base text-charcoal block flex items-center space-x-2">
                   <CheckCircle2 className="w-4 h-4 text-teal shrink-0" />
                   <span>{b.label}</span>

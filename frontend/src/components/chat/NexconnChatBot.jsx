@@ -168,20 +168,20 @@ export default function NexconnChatBot() {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-6 right-6 z-50 flex items-center space-x-2.5 bg-sapphire hover:bg-sapphire-dark text-white px-5 py-3.5 rounded-full shadow-sm transition-colors duration-200 border border-sapphire-light/40 group cursor-pointer"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center space-x-2 sm:space-x-2.5 bg-sapphire hover:bg-sapphire-dark text-white px-4 py-2.5 sm:px-5 sm:py-3.5 rounded-full shadow-sm transition-colors duration-200 border border-sapphire-light/40 group cursor-pointer"
           title="Open Sahayak"
         >
           <div className="relative">
             <Bot className="w-5 h-5 text-white" />
             <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-teal-light rounded-full"></span>
           </div>
-          <span className="text-sm font-semibold tracking-wide">Sahayak</span>
+          <span className="text-xs sm:text-sm font-semibold tracking-wide">Sahayak</span>
         </button>
       )}
 
       {/* Floating Chat Modal */}
       {isOpen && (
-        <div className="fixed bottom-6 right-6 z-50 w-[95vw] sm:w-[440px] h-[640px] max-h-[85vh] bg-white rounded-xl border border-govborder shadow-sm flex flex-col overflow-hidden">
+        <div className="fixed bottom-3 left-3 right-3 sm:left-auto sm:bottom-6 sm:right-6 z-50 w-auto sm:w-[440px] h-[640px] max-h-[85dvh] bg-white rounded-xl border border-govborder shadow-sm flex flex-col overflow-hidden">
           
           {/* Header */}
           <div className="bg-sapphire text-white p-4 flex items-center justify-between border-b border-sapphire-dark">
@@ -236,7 +236,7 @@ export default function NexconnChatBot() {
           )}
 
           {/* Personas Bar */}
-          <div className="bg-alabaster-card px-3 py-1.5 border-b border-govborder flex items-center justify-between text-[11px]">
+          <div className="bg-alabaster-card px-3 py-1.5 border-b border-govborder flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
             <span className="text-govmuted font-medium">Active Council:</span>
             <div className="flex items-center space-x-1.5">
               <span className="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded bg-navy/10 text-navy text-[10px] font-medium">

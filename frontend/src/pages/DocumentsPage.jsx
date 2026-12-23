@@ -199,18 +199,18 @@ export default function DocumentsPage() {
       />
 
       {/* Main Container */}
-      <main className="max-w-7xl mx-auto px-6 sm:px-8 py-20 flex-1 w-full space-y-16">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-20 flex-1 w-full space-y-12 sm:space-y-16">
         
         {/* Open-Canvas Header */}
-        <div className="pb-12 border-b border-govborder space-y-5">
+        <div className="pb-8 sm:pb-10 lg:pb-12 border-b border-govborder space-y-4 sm:space-y-5">
           <p className="text-xs font-bold text-teal uppercase tracking-widest">
             Standard Verification Manual
           </p>
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <h1 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-charcoal border-l-4 border-sapphire pl-4">
+            <h1 className="font-heading text-xl sm:text-2xl lg:text-3xl font-bold tracking-[-0.02em] text-charcoal border-l-4 border-sapphire pl-4">
               Documents Required for Government Schemes
             </h1>
-            <div className="flex flex-wrap items-center gap-3 shrink-0 self-start lg:self-auto">
+            <div className="flex flex-wrap items-center gap-3 shrink-0 self-start lg:self-auto w-full sm:w-auto">
               <a 
                 href="https://www.digilocker.gov.in"
                 target="_blank"
@@ -247,11 +247,11 @@ export default function DocumentsPage() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
                 {cat.documents.map((doc, dIdx) => (
                   <div 
                     key={dIdx}
-                    className="bg-white rounded-xl border border-govborder shadow-sm p-8 transition-colors flex flex-col justify-between space-y-5 hover:border-sapphire/40"
+                    className="bg-white rounded-xl border border-govborder shadow-sm p-5 sm:p-6 lg:p-8 transition-colors flex flex-col justify-between space-y-5 hover:border-sapphire/40 min-w-0"
                   >
                     <div className="space-y-2.5">
                       <div className="flex items-start justify-between gap-2">
@@ -281,7 +281,7 @@ export default function DocumentsPage() {
                         <span className="font-semibold text-charcoal text-xs block">
                           How to Obtain
                         </span>
-                        <span className="text-charcoal-light font-mono text-xs break-words">{doc.howToGet}</span>
+                        <span className="text-charcoal-light font-mono text-xs break-all sm:break-words">{doc.howToGet}</span>
                       </div>
                     </div>
 
@@ -299,13 +299,13 @@ export default function DocumentsPage() {
         </div>
 
         {/* Official Portals for Document Services */}
-        <div className="bg-white p-8 rounded-xl border border-govborder shadow-sm space-y-6">
-          <h2 className="font-heading text-xl font-bold tracking-[-0.02em] text-charcoal flex items-center space-x-2">
-            <Building2 className="w-5 h-5 text-teal" />
+        <div className="bg-white p-5 sm:p-6 lg:p-8 rounded-xl border border-govborder shadow-sm space-y-6">
+          <h2 className="font-heading text-lg sm:text-xl font-bold tracking-[-0.02em] text-charcoal flex items-center space-x-2">
+            <Building2 className="w-5 h-5 text-teal shrink-0" />
             <span>Authorized Portals to Apply for Certificates in Maharashtra &amp; India</span>
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm pt-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 text-sm pt-1">
             <a 
               href="https://aaplesarkar.mahaonline.gov.in"
               target="_blank"

@@ -324,20 +324,20 @@ export default function SchemeDirectory({ onOpenQuestionnaire }) {
   };
 
   return (
-    <main className="max-w-7xl mx-auto w-full px-6 sm:px-8 py-20 space-y-16">
+    <main className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-20 space-y-10 sm:space-y-14 lg:space-y-16">
       
       {/* Open-Canvas Header */}
-      <div className="pb-12 border-b border-govborder space-y-5">
+      <div className="pb-8 sm:pb-10 lg:pb-12 border-b border-govborder space-y-4 sm:space-y-5">
         <p className="text-xs font-bold text-teal uppercase tracking-widest">
           Official Directory • {schemeCatalog.length} Verified Schemes
         </p>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <h1 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-charcoal border-l-4 border-sapphire pl-4">
+          <h1 className="font-heading text-xl sm:text-2xl lg:text-3xl font-bold tracking-[-0.02em] text-charcoal border-l-4 border-sapphire pl-4">
             {categoryTitles[category] || 'All Verified Government Schemes'}
           </h1>
           <button
             onClick={onOpenQuestionnaire}
-            className="bg-sapphire hover:bg-sapphire-dark text-white font-semibold px-5 py-2.5 rounded-xl shadow-sm text-sm transition cursor-pointer shrink-0 self-start sm:self-auto"
+            className="w-full sm:w-auto bg-sapphire hover:bg-sapphire-dark text-white font-semibold px-5 py-2.5 rounded-xl shadow-sm text-sm transition cursor-pointer shrink-0 sm:self-auto"
           >
             Check Eligibility
           </button>
@@ -349,7 +349,7 @@ export default function SchemeDirectory({ onOpenQuestionnaire }) {
 
       {/* Filter Chips with Real-Time Counters (Aligned Edge-to-Edge) */}
       <div className="space-y-5">
-        <div className="flex flex-wrap lg:flex-nowrap items-center gap-2.5 w-full">
+        <div className="flex flex-wrap xl:flex-nowrap items-center gap-2 sm:gap-2.5 w-full">
           {[
             ['', `All Schemes (${categoryCounts.all})`],
             ['education', `Education (${categoryCounts.education})`],
@@ -395,11 +395,11 @@ export default function SchemeDirectory({ onOpenQuestionnaire }) {
       </div>
 
       {/* Schemes Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
         {filtered.map((scheme) => (
           <article 
             key={scheme.id || scheme.name} 
-            className="bg-white border border-govborder rounded-xl shadow-sm p-8 transition-colors flex flex-col justify-between space-y-6 hover:border-sapphire/40 min-w-0"
+            className="bg-white border border-govborder rounded-xl shadow-sm p-5 sm:p-6 lg:p-8 transition-colors flex flex-col justify-between space-y-5 sm:space-y-6 hover:border-sapphire/40 min-w-0"
           >
             <div className="space-y-5">
               
@@ -469,7 +469,7 @@ export default function SchemeDirectory({ onOpenQuestionnaire }) {
             </div>
 
             {/* Bottom Actions: Official Portal Link & Apply */}
-            <div className="pt-5 border-t border-govborder flex items-center justify-between gap-4">
+            <div className="pt-5 border-t border-govborder flex flex-wrap items-center justify-between gap-3 sm:gap-4">
               <a
                 href={scheme.url}
                 target="_blank"

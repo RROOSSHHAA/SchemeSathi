@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 export default function PortalFooter() {
   return (
-    <footer className="bg-gradient-to-br from-[#0F172A] via-[#13234E] to-[#172554] text-white border-t-4 border-sapphire mt-20 relative overflow-hidden">
+    <footer className="bg-gradient-to-br from-[#0F172A] via-[#13234E] to-[#172554] text-white border-t-4 border-sapphire mt-12 sm:mt-16 lg:mt-20 relative overflow-hidden">
       {/* Subtle Animated Indian Tricolour Silk Wave Backdrop */}
       <div
         className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0 opacity-50"
@@ -41,11 +41,11 @@ export default function PortalFooter() {
       </div>
 
       {/* Main Footer Content */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 py-16 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 border-b border-white/10 pb-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 lg:py-16 relative z-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-8 lg:gap-12 border-b border-white/10 pb-8 sm:pb-10">
           
           {/* Left Column: Emblem & Portal Mission */}
-          <div className="md:col-span-5 space-y-4">
+          <div className="sm:col-span-2 md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
               <img
                 src="/assets/satyameva-jayate.webp"
@@ -73,7 +73,7 @@ export default function PortalFooter() {
           </div>
 
           {/* Middle Column: Simple Vertical Portal Directory */}
-          <div className="md:col-span-3 space-y-3">
+          <div className="sm:col-span-1 md:col-span-3 space-y-3">
             <h4 className="font-heading text-xs font-semibold uppercase tracking-wider text-slate-200">
               Portal Directory
             </h4>
@@ -88,7 +88,7 @@ export default function PortalFooter() {
           </div>
 
           {/* Right Column: Official Verification Portals */}
-          <div className="md:col-span-4 space-y-3">
+          <div className="sm:col-span-1 md:col-span-4 space-y-3">
             <h4 className="font-heading text-xs font-semibold uppercase tracking-wider text-slate-200">
               Official Portals
             </h4>

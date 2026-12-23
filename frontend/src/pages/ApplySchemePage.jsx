@@ -57,15 +57,15 @@ export default function ApplySchemePage() {
       />
 
       {/* Main Container */}
-      <main className="max-w-7xl mx-auto px-6 sm:px-8 py-20 flex-1 w-full space-y-16">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-20 flex-1 w-full space-y-12 sm:space-y-16">
         
         {/* Open-Canvas Header */}
-        <div className="pb-12 border-b border-govborder space-y-5">
+        <div className="pb-8 sm:pb-10 lg:pb-12 border-b border-govborder space-y-4 sm:space-y-5">
           <p className="text-xs font-bold text-teal uppercase tracking-widest">
             Official Government Scheme Application Portal
           </p>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <h1 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-charcoal border-l-4 border-sapphire pl-4">
+            <h1 className="font-heading text-xl sm:text-2xl lg:text-3xl font-bold tracking-[-0.02em] text-charcoal border-l-4 border-sapphire pl-4">
               Apply for Welfare Schemes
             </h1>
             <button
@@ -73,7 +73,7 @@ export default function ApplySchemePage() {
                 setChatSchemeContext(null);
                 setIsNexconnChatOpen(true);
               }}
-              className="px-5 py-2.5 bg-sapphire hover:bg-sapphire-dark text-white text-sm font-semibold rounded-xl shadow-sm flex items-center space-x-2 transition cursor-pointer shrink-0 self-start sm:self-auto"
+              className="w-full sm:w-auto px-5 py-2.5 bg-sapphire hover:bg-sapphire-dark text-white text-sm font-semibold rounded-xl shadow-sm flex items-center justify-center space-x-2 transition cursor-pointer shrink-0 sm:self-auto"
             >
               <MessageSquare className="w-4 h-4 text-white" />
               <span>Live Sahayak Desk</span>
@@ -96,8 +96,8 @@ export default function ApplySchemePage() {
             </span>
           </div>
 
-          <div className="bg-white p-8 rounded-xl border border-govborder shadow-sm space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="bg-white p-5 sm:p-6 lg:p-8 rounded-xl border border-govborder shadow-sm space-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             
             {/* Name */}
             <div>
@@ -193,11 +193,11 @@ export default function ApplySchemePage() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {schemesList.map((scheme) => (
               <div 
                 key={scheme.id}
-                className="bg-white rounded-xl border border-govborder shadow-sm p-8 transition-colors flex flex-col justify-between space-y-6 hover:border-sapphire/40 min-w-0"
+                className="bg-white rounded-xl border border-govborder shadow-sm p-5 sm:p-6 lg:p-8 transition-colors flex flex-col justify-between space-y-5 sm:space-y-6 hover:border-sapphire/40 min-w-0"
               >
                 {/* Header of Scheme Card */}
                 <div className="space-y-2.5 min-w-0">

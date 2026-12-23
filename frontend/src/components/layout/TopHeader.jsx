@@ -30,29 +30,29 @@ export default function TopHeader({ searchQuery, setSearchQuery, onSearchSubmit,
       </div>
 
       {/* Main Header Container */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 py-4 sm:py-[18px]">
-        <div className="flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 lg:py-[18px]">
+        <div className="flex items-center justify-between gap-2 sm:gap-4 min-w-0">
           
           {/* Left Brand: State Emblem + Scheme Saathi Logo (Static non-link brand block) */}
-          <div className="flex items-center shrink-0 select-none">
-            <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center shrink-0 select-none min-w-0">
+            <div className="flex items-center gap-2 sm:gap-3">
               <img
                 src="/assets/satyameva-jayate.webp"
                 alt="State Emblem of India"
-                className="w-8 h-9 sm:w-9 sm:h-10 object-contain bg-white rounded-md p-0.5 shrink-0"
+                className="w-7 h-8 sm:w-9 sm:h-10 object-contain bg-white rounded-md p-0.5 shrink-0"
               />
-              <span className="h-7 sm:h-8 w-px bg-white/25 shrink-0" aria-hidden="true" />
+              <span className="h-6 sm:h-8 w-px bg-white/25 shrink-0" aria-hidden="true" />
               <img
                 src="/assets/scheme-saathi-logo.png"
                 alt="Scheme Saathi logo"
-                className="w-9 h-9 sm:w-10 sm:h-10 aspect-square object-cover rounded-lg border border-white/25 shrink-0"
+                className="w-8 h-8 sm:w-10 sm:h-10 aspect-square object-cover rounded-lg border border-white/25 shrink-0"
               />
-              <div className="flex flex-col leading-tight">
+              <div className="flex flex-col leading-tight min-w-0">
                 {activeLang !== 'en' && (
-                  <span className="font-heading text-sm sm:text-base font-bold tracking-tight text-white">भारत सरकार</span>
+                  <span className="font-heading text-xs sm:text-base font-bold tracking-tight text-white">भारत सरकार</span>
                 )}
                 <span className="font-heading text-sm sm:text-base font-bold tracking-wide text-white whitespace-nowrap">Scheme Saathi</span>
-                <span className="text-[10px] sm:text-[11px] text-blue-200 font-semibold tracking-wider uppercase mt-0.5 whitespace-nowrap">
+                <span className="text-[9px] sm:text-[11px] text-blue-200 font-semibold tracking-wider uppercase mt-0.5 whitespace-nowrap">
                   Government of India
                 </span>
               </div>
@@ -60,7 +60,7 @@ export default function TopHeader({ searchQuery, setSearchQuery, onSearchSubmit,
           </div>
 
           {/* Center Desktop Navigation: Centered with Even Breathing Space */}
-          <nav className="hidden lg:flex flex-1 items-center justify-center gap-4 xl:gap-6 px-4 text-[13px] font-medium text-slate-200 min-w-0">
+          <nav className="hidden xl:flex flex-1 items-center justify-center gap-5 2xl:gap-7 px-4 text-[13px] font-medium text-slate-200 min-w-0">
             <Link
               to="/"
               className={`whitespace-nowrap transition py-1 ${pathname === '/' ? 'text-white font-semibold border-b-2 border-[#60A5FA]' : 'hover:text-white'}`}
@@ -100,7 +100,7 @@ export default function TopHeader({ searchQuery, setSearchQuery, onSearchSubmit,
           </nav>
 
           {/* Desktop Right Controls: Language and Search Input */}
-          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+          <div className="hidden xl:flex items-center gap-2.5 shrink-0">
 
             {/* Language Selector (Google Translate Auto Switcher) */}
             <div className="flex items-center space-x-1 text-xs text-slate-200 bg-white/10 px-2.5 py-1.5 rounded-lg border border-white/20 shrink-0 whitespace-nowrap">
@@ -128,7 +128,7 @@ export default function TopHeader({ searchQuery, setSearchQuery, onSearchSubmit,
             </div>
 
             {/* Search Bar Input */}
-            <form onSubmit={onSearchSubmit} className="relative w-36 xl:w-44 shrink-0">
+            <form onSubmit={onSearchSubmit} className="relative w-40 2xl:w-44 shrink-0">
               <input
                 type="text"
                 placeholder="Search schemes..."
@@ -160,11 +160,11 @@ export default function TopHeader({ searchQuery, setSearchQuery, onSearchSubmit,
             </form>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex items-center space-x-3 lg:hidden">
+          {/* Mobile & Compact Screen Menu Button */}
+          <div className="flex items-center space-x-3 xl:hidden">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg bg-white/10 border border-white/20 text-white hover:bg-white/20 transition"
+              className="p-2 rounded-lg bg-white/10 border border-white/20 text-white hover:bg-white/20 transition cursor-pointer"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -173,9 +173,9 @@ export default function TopHeader({ searchQuery, setSearchQuery, onSearchSubmit,
 
         </div>
 
-        {/* Mobile Dropdown Menu with Full Responsive Controls */}
+        {/* Mobile & Compact Screen Dropdown Menu with Full Responsive Controls */}
         {mobileMenuOpen && (
-          <div className="lg:hidden mt-4 pt-4 border-t border-white/15 space-y-4 animate-in fade-in duration-200">
+          <div className="xl:hidden mt-4 pt-4 border-t border-white/15 space-y-4 animate-in fade-in duration-200">
             {/* Search Input on Mobile */}
             <form onSubmit={(e) => { onSearchSubmit(e); setMobileMenuOpen(false); }} className="relative w-full">
               <input

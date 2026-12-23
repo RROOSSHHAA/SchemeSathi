@@ -152,10 +152,10 @@ export default function ApplicationTrackerPage() {
       />
 
       {/* Main Container */}
-      <main className="max-w-7xl mx-auto px-6 sm:px-8 py-20 flex-1 w-full space-y-16">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-20 flex-1 w-full space-y-12 sm:space-y-16">
         
         {/* Open-Canvas Header */}
-        <div className="pb-12 border-b border-govborder space-y-6">
+        <div className="pb-8 sm:pb-10 lg:pb-12 border-b border-govborder space-y-5 sm:space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-xs font-bold text-teal uppercase tracking-widest">
               Direct Benefit Application Follow-up
@@ -165,7 +165,7 @@ export default function ApplicationTrackerPage() {
             </span>
           </div>
 
-          <h1 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-charcoal border-l-4 border-sapphire pl-4">
+          <h1 className="font-heading text-xl sm:text-2xl lg:text-3xl font-bold tracking-[-0.02em] text-charcoal border-l-4 border-sapphire pl-4">
             Track Government Scheme Application
           </h1>
           <p className="text-sm text-charcoal-light max-w-[60ch] leading-relaxed">
@@ -251,11 +251,11 @@ export default function ApplicationTrackerPage() {
           <div className="space-y-8">
             
             {/* Primary Status Card */}
-            <div className="bg-white rounded-xl border border-govborder shadow-sm p-8 space-y-8">
+            <div className="bg-white rounded-xl border border-govborder shadow-sm p-5 sm:p-6 lg:p-8 space-y-6 sm:space-y-8">
               
               {/* Header Info */}
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 border-b border-govborder pb-6">
-                <div>
+                <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono text-xs font-bold text-navy">
                       {appData.applicationId}
@@ -271,7 +271,7 @@ export default function ApplicationTrackerPage() {
                       {appData.statusLabel}
                     </span>
                   </div>
-                  <h2 className="font-heading text-xl sm:text-2xl font-bold tracking-[-0.02em] text-navy mt-2">
+                  <h2 className="font-heading text-lg sm:text-xl lg:text-2xl font-bold tracking-[-0.02em] text-navy mt-2">
                     {appData.schemeName}
                   </h2>
                   <p className="text-xs text-govmuted mt-1">
@@ -280,7 +280,7 @@ export default function ApplicationTrackerPage() {
                 </div>
 
                 {/* Citizen Details (Flat Key-Value Block) */}
-                <div className="text-xs space-y-2 shrink-0 min-w-[230px] border-l-0 md:border-l border-govborder md:pl-6">
+                <div className="text-xs space-y-2 shrink-0 w-full md:w-auto md:min-w-[230px] border-t md:border-t-0 md:border-l border-govborder pt-4 md:pt-0 md:pl-6">
                   <div className="flex items-center justify-between gap-6">
                     <span className="text-govmuted">Applicant</span>
                     <strong className="text-navy">{appData.applicantName}</strong>
@@ -308,7 +308,7 @@ export default function ApplicationTrackerPage() {
                 </div>
 
                 {/* Stepper Timeline Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 pt-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 pt-2">
                   {appData.steps.map((st) => (
                     <div 
                       key={st.step} 
